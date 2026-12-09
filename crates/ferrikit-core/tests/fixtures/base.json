@@ -1,0 +1,637 @@
+{
+ "clone": {
+  "has_fitted_attribute": false,
+  "nested_is_new_object": true,
+  "repr": "Meta(estimator=Leaf(alpha=0.5), n_rounds=5)"
+ },
+ "floats": [
+  {
+   "bits": 0,
+   "repr": "0.0"
+  },
+  {
+   "bits": 9223372036854775808,
+   "repr": "-0.0"
+  },
+  {
+   "bits": 4607182418800017408,
+   "repr": "1.0"
+  },
+  {
+   "bits": 13836183955189006336,
+   "repr": "-2.5"
+  },
+  {
+   "bits": 4591870180066957722,
+   "repr": "0.1"
+  },
+  {
+   "bits": 4599075939470750516,
+   "repr": "0.30000000000000004"
+  },
+  {
+   "bits": 4599676419421066581,
+   "repr": "0.3333333333333333"
+  },
+  {
+   "bits": 4547007122018943789,
+   "repr": "0.0001"
+  },
+  {
+   "bits": 4532020583610935537,
+   "repr": "1e-05"
+  },
+  {
+   "bits": 4504762867522569078,
+   "repr": "1.5e-07"
+  },
+  {
+   "bits": 4614256650576692846,
+   "repr": "3.14159"
+  },
+  {
+   "bits": 4668012722585352536,
+   "repr": "12345.678"
+  },
+  {
+   "bits": 4817745636528479808,
+   "repr": "123456789012345.0"
+  },
+  {
+   "bits": 4831355200913801216,
+   "repr": "1000000000000000.0"
+  },
+  {
+   "bits": 4846369599423283199,
+   "repr": "9999999999999998.0"
+  },
+  {
+   "bits": 4846369599423283200,
+   "repr": "1e+16"
+  },
+  {
+   "bits": 4848869599423283200,
+   "repr": "1.5e+16"
+  },
+  {
+   "bits": 4936209963552724370,
+   "repr": "1e+22"
+  },
+  {
+   "bits": 6103021453049119613,
+   "repr": "1e+100"
+  },
+  {
+   "bits": 9341994084744098649,
+   "repr": "-1e-300"
+  },
+  {
+   "bits": 1,
+   "repr": "5e-324"
+  },
+  {
+   "bits": 9218868437227405311,
+   "repr": "1.7976931348623157e+308"
+  },
+  {
+   "bits": 9218868437227405312,
+   "repr": "inf"
+  },
+  {
+   "bits": 18442240474082181120,
+   "repr": "-inf"
+  },
+  {
+   "bits": 9221120237041090560,
+   "repr": "nan"
+  }
+ ],
+ "get_params": {
+  "deep": [
+   [
+    "estimator__alpha",
+    "0.5"
+   ],
+   [
+    "estimator__fit_intercept",
+    "True"
+   ],
+   [
+    "estimator__hidden",
+    "(100,)"
+   ],
+   [
+    "estimator__max_iter",
+    "None"
+   ],
+   [
+    "estimator__solver",
+    "'auto'"
+   ],
+   [
+    "estimator__tol",
+    "0.0001"
+   ],
+   [
+    "estimator",
+    "Leaf(alpha=0.5)"
+   ],
+   [
+    "n_rounds",
+    "5"
+   ]
+  ],
+  "shallow": [
+   [
+    "estimator",
+    "Leaf(alpha=0.5)"
+   ],
+   [
+    "n_rounds",
+    "5"
+   ]
+  ]
+ },
+ "repr": {
+  "chain": "Chain(steps=[('a', Leaf()), ('b', Leaf(tol=0.1))])",
+  "chain_verbose": "Chain(steps=[], verbose=True)",
+  "leaf_changed": "Leaf(alpha=2.0, hidden=(50, 20), max_iter=100, solver='lbfgs')",
+  "leaf_default": "Leaf()",
+  "leaf_empty_tuple": "Leaf(hidden=())",
+  "leaf_nan": "Leaf(alpha=nan)",
+  "meta_default": "Meta()",
+  "meta_nested_changed": "Meta(estimator=Leaf(alpha=0.5), n_rounds=5)",
+  "meta_nested_default": "Meta(estimator=Leaf())"
+ },
+ "set_params": {
+  "nested": {
+   "error": null,
+   "message": null,
+   "repr": "Meta(estimator=Leaf(tol=0.01), n_rounds=7)"
+  },
+  "nested_after_replacement": {
+   "error": null,
+   "message": null,
+   "repr": "Meta(estimator=Leaf(alpha=3.0))"
+  },
+  "nested_on_int": {
+   "error": "AttributeError",
+   "message": "'int' object has no attribute 'set_params'",
+   "repr": "Meta()"
+  },
+  "nested_on_none": {
+   "error": "AttributeError",
+   "message": "'NoneType' object has no attribute 'set_params'",
+   "repr": "Meta()"
+  },
+  "simple": {
+   "error": null,
+   "message": null,
+   "repr": "Leaf(alpha=3.0, solver='saga')"
+  },
+  "unknown": {
+   "error": "ValueError",
+   "message": "Invalid parameter 'beta' for estimator Leaf(). Valid parameters are: ['alpha', 'fit_intercept', 'hidden', 'max_iter', 'solver', 'tol'].",
+   "repr": "Leaf()"
+  },
+  "unknown_after_partial_update": {
+   "error": "ValueError",
+   "message": "Invalid parameter 'bogus' for estimator Leaf(alpha=5.0). Valid parameters are: ['alpha', 'fit_intercept', 'hidden', 'max_iter', 'solver', 'tol'].",
+   "repr": "Leaf(alpha=5.0)"
+  },
+  "unknown_nested": {
+   "error": "ValueError",
+   "message": "Invalid parameter 'beta' for estimator Leaf(). Valid parameters are: ['alpha', 'fit_intercept', 'hidden', 'max_iter', 'solver', 'tol'].",
+   "repr": "Meta(estimator=Leaf())"
+  }
+ },
+ "sklearn_version": "1.9.1",
+ "strings": [
+  {
+   "repr": "'auto'",
+   "value": "auto"
+  },
+  {
+   "repr": "''",
+   "value": ""
+  },
+  {
+   "repr": "\"it's\"",
+   "value": "it's"
+  },
+  {
+   "repr": "'say \"hi\"'",
+   "value": "say \"hi\""
+  },
+  {
+   "repr": "'both \\' and \"'",
+   "value": "both ' and \""
+  },
+  {
+   "repr": "'back\\\\slash'",
+   "value": "back\\slash"
+  },
+  {
+   "repr": "'tab\\tnew\\nline\\rreturn'",
+   "value": "tab\tnew\nline\rreturn"
+  },
+  {
+   "repr": "'café'",
+   "value": "café"
+  },
+  {
+   "repr": "'\\x01\\x7f'",
+   "value": "\u0001"
+  }
+ ],
+ "tags": {
+  "base": {
+   "is_classifier": false,
+   "is_clusterer": false,
+   "is_outlier_detector": false,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": null,
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": false,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": null
+   }
+  },
+  "classifier": {
+   "is_classifier": true,
+   "is_clusterer": false,
+   "is_outlier_detector": false,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": {
+     "multi_class": true,
+     "multi_label": false,
+     "poor_score": false
+    },
+    "estimator_type": "classifier",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": true,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": null
+   }
+  },
+  "cluster_then_transformer": {
+   "is_classifier": false,
+   "is_clusterer": true,
+   "is_outlier_detector": false,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": "clusterer",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": false,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": {
+     "preserves_dtype": []
+    }
+   }
+  },
+  "clusterer": {
+   "is_classifier": false,
+   "is_clusterer": true,
+   "is_outlier_detector": false,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": "clusterer",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": false,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": null
+   }
+  },
+  "density": {
+   "is_classifier": false,
+   "is_clusterer": false,
+   "is_outlier_detector": false,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": "density_estimator",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": false,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": null
+   }
+  },
+  "multi_output_regressor": {
+   "is_classifier": false,
+   "is_clusterer": false,
+   "is_outlier_detector": false,
+   "is_regressor": true,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": "regressor",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": {
+     "poor_score": false
+    },
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": true,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": true,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": null
+   }
+  },
+  "outlier": {
+   "is_classifier": false,
+   "is_clusterer": false,
+   "is_outlier_detector": true,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": "outlier_detector",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": false,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": null
+   }
+  },
+  "regressor": {
+   "is_classifier": false,
+   "is_clusterer": false,
+   "is_outlier_detector": false,
+   "is_regressor": true,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": "regressor",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": {
+     "poor_score": false
+    },
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": true,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": null
+   }
+  },
+  "transformer": {
+   "is_classifier": false,
+   "is_clusterer": false,
+   "is_outlier_detector": false,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": null,
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": false,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": {
+     "preserves_dtype": [
+      "float64"
+     ]
+    }
+   }
+  },
+  "transformer_then_cluster": {
+   "is_classifier": false,
+   "is_clusterer": true,
+   "is_outlier_detector": false,
+   "is_regressor": false,
+   "tags": {
+    "_skip_test": false,
+    "array_api_support": false,
+    "classifier_tags": null,
+    "estimator_type": "clusterer",
+    "input_tags": {
+     "allow_nan": false,
+     "categorical": false,
+     "dict": false,
+     "one_d_array": false,
+     "pairwise": false,
+     "positive_only": false,
+     "sparse": false,
+     "string": false,
+     "three_d_array": false,
+     "two_d_array": true
+    },
+    "no_validation": false,
+    "non_deterministic": false,
+    "regressor_tags": null,
+    "requires_fit": true,
+    "target_tags": {
+     "multi_output": false,
+     "one_d_labels": false,
+     "positive_only": false,
+     "required": false,
+     "single_output": true,
+     "two_d_labels": false
+    },
+    "transformer_tags": {
+     "preserves_dtype": [
+      "float64"
+     ]
+    }
+   }
+  }
+ }
+}

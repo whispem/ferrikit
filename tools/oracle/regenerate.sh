@@ -5,3 +5,4 @@ set -eu
 python="${PYTHON:-python3}"
 cd "$(dirname "$0")/../.."
 "$python" tools/oracle/exceptions.py crates/ferrikit-core/tests/fixtures/exceptions.json
+"$python" tools/oracle/base.py crates/ferrikit-core/tests/fixtures/base.json
