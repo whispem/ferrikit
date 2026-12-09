@@ -215,7 +215,11 @@ configuration of the calling thread.
   written with shortest round-trip representation.
 - Fixtures are committed. The Rust test suite reads them and does not need
   Python.
-- CI regenerates the fixtures and checks that they are unchanged.
+- CI regenerates the fixtures and compares them with the committed ones
+  using `tools/oracle/compare_fixtures.py`. Strings, integers and structure
+  must be identical. Floats may differ by a relative 1e-12, because
+  scikit-learn uses BLAS for some reductions and BLAS sums in an order that
+  depends on the CPU.
 
 ## CI
 
