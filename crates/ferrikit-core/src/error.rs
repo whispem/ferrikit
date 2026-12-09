@@ -71,6 +71,16 @@ pub enum Error {
         message: String,
     },
 
+    /// A division by zero in a normalisation, such as weights that sum to
+    /// zero.
+    ///
+    /// Corresponds to `ZeroDivisionError`.
+    #[error("{message}")]
+    ZeroDivision {
+        /// Full error message.
+        message: String,
+    },
+
     /// An operation that scikit-learn itself does not implement.
     ///
     /// Corresponds to `NotImplementedError`.
@@ -139,6 +149,13 @@ impl Error {
         }
     }
 
+    /// Builds a [`Error::ZeroDivision`] error.
+    pub fn zero_division(message: impl Into<String>) -> Self {
+        Self::ZeroDivision {
+            message: message.into(),
+        }
+    }
+
     /// Builds a [`Error::NotImplemented`] error.
     pub fn not_implemented(message: impl Into<String>) -> Self {
         Self::NotImplemented {
@@ -166,6 +183,7 @@ impl Error {
             Self::InvalidType { .. } => Some("TypeError"),
             Self::Attribute { .. } => Some("AttributeError"),
             Self::Overflow { .. } => Some("OverflowError"),
+            Self::ZeroDivision { .. } => Some("ZeroDivisionError"),
             Self::NotImplemented { .. } => Some("NotImplementedError"),
             Self::Unsupported { .. } => None,
         }
@@ -231,6 +249,7 @@ mod tests {
             (Error::invalid_type("m"), "TypeError"),
             (Error::attribute("m"), "AttributeError"),
             (Error::overflow("m"), "OverflowError"),
+            (Error::zero_division("m"), "ZeroDivisionError"),
             (Error::not_implemented("m"), "NotImplementedError"),
         ];
         for (error, expected) in cases {

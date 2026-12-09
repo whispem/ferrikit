@@ -142,6 +142,22 @@ pub fn check_array<F: Float>(x: ArrayView2<'_, F>, options: &CheckOptions) -> Re
     Ok(())
 }
 
+/// Validates an array of one or two dimensions, as
+/// `sklearn.utils.check_array` with `ensure_2d=False` and dense input.
+///
+/// Checks are made in the order of scikit-learn: number of dimensions,
+/// finiteness, number of samples, and number of features for
+/// two-dimensional input. `ensure_non_negative` is ignored.
+pub fn check_array_1d_or_2d<T: Label, D: Dimension>(
+    x: ArrayView<'_, T, D>,
+    options: &CheckOptions,
+) -> Result<()> {
+    check_dim_at_most_2(x.ndim(), &options.context())?;
+    check_finiteness(x.view(), options)?;
+    check_min_samples(x.shape(), options)?;
+    check_min_features(x.shape(), options)
+}
+
 fn check_finiteness<T: Label, D: Dimension>(
     x: ArrayView<'_, T, D>,
     options: &CheckOptions,
