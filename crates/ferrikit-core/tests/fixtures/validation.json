@@ -1,0 +1,2808 @@
+{
+ "assert_all_finite": [
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {},
+   "name": "finite",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input y contains NaN."
+   },
+   "kwargs": {
+    "input_name": "y"
+   },
+   "name": "nan_y",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input X contains NaN.\nSVC does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+   },
+   "kwargs": {
+    "estimator_name": "SVC",
+    "input_name": "X"
+   },
+   "name": "nan_x_estimator",
+   "warnings": [],
+   "x": {
+    "data": [
+     "nan"
+    ],
+    "shape": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input y contains NaN."
+   },
+   "kwargs": {
+    "estimator_name": "SVC",
+    "input_name": "y"
+   },
+   "name": "nan_y_estimator",
+   "warnings": [],
+   "x": {
+    "data": [
+     "nan"
+    ],
+    "shape": [
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input X contains infinity or a value too large for dtype('float64')."
+   },
+   "kwargs": {
+    "estimator_name": "SVC",
+    "input_name": "X"
+   },
+   "name": "inf_estimator",
+   "warnings": [],
+   "x": {
+    "data": [
+     "inf"
+    ],
+    "shape": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {
+    "allow_nan": true
+   },
+   "name": "nan_allowed",
+   "warnings": [],
+   "x": {
+    "data": [
+     "nan"
+    ],
+    "shape": [
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "float32",
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains infinity or a value too large for dtype('float32')."
+   },
+   "kwargs": {},
+   "name": "neg_inf_float32",
+   "warnings": [],
+   "x": {
+    "data": [
+     "-inf"
+    ],
+    "shape": [
+     1
+    ]
+   }
+  }
+ ],
+ "check_array": [
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {},
+   "name": "valid",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains NaN."
+   },
+   "kwargs": {},
+   "name": "nan",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input X contains NaN."
+   },
+   "kwargs": {
+    "input_name": "X"
+   },
+   "name": "nan_named_x",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input X contains NaN.\nRidge does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+   },
+   "kwargs": {
+    "estimator": "Ridge",
+    "input_name": "X"
+   },
+   "name": "nan_named_x_estimator",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains NaN."
+   },
+   "kwargs": {
+    "estimator": "Ridge"
+   },
+   "name": "nan_estimator_unnamed",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {
+    "ensure_all_finite": "allow-nan"
+   },
+   "name": "nan_allowed",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains infinity or a value too large for dtype('float64')."
+   },
+   "kwargs": {
+    "ensure_all_finite": "allow-nan"
+   },
+   "name": "inf_with_nan_allowed",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "inf"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {
+    "ensure_all_finite": false
+   },
+   "name": "inf_not_checked",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "inf",
+     "nan"
+    ],
+    "shape": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "float32",
+   "error": {
+    "class": "ValueError",
+    "message": "Input X contains infinity or a value too large for dtype('float32')."
+   },
+   "kwargs": {
+    "input_name": "X"
+   },
+   "name": "inf_float32",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     "inf"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 sample(s) (shape=(0, 3)) while a minimum of 1 is required."
+   },
+   "kwargs": {},
+   "name": "no_samples",
+   "warnings": [],
+   "x": {
+    "data": [],
+    "shape": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 sample(s) (shape=(0, 3)) while a minimum of 1 is required by Ridge."
+   },
+   "kwargs": {
+    "estimator": "Ridge"
+   },
+   "name": "no_samples_estimator",
+   "warnings": [],
+   "x": {
+    "data": [],
+    "shape": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 feature(s) (shape=(3, 0)) while a minimum of 1 is required by Ridge."
+   },
+   "kwargs": {
+    "estimator": "Ridge"
+   },
+   "name": "no_features",
+   "warnings": [],
+   "x": {
+    "data": [],
+    "shape": [
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 2 sample(s) (shape=(2, 1)) while a minimum of 3 is required."
+   },
+   "kwargs": {
+    "ensure_min_samples": 3
+   },
+   "name": "min_samples",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "shape": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 1 feature(s) (shape=(2, 1)) while a minimum of 2 is required by PCA."
+   },
+   "kwargs": {
+    "ensure_min_features": 2,
+    "estimator": "PCA"
+   },
+   "name": "min_features",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "shape": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {
+    "ensure_min_features": 0,
+    "ensure_min_samples": 0
+   },
+   "name": "min_disabled",
+   "warnings": [],
+   "x": {
+    "data": [],
+    "shape": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 sample(s) (shape=(0, 2)) while a minimum of 1 is required."
+   },
+   "kwargs": {},
+   "name": "nan_before_min_samples",
+   "warnings": [],
+   "x": {
+    "data": [],
+    "shape": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Negative values in data passed to ."
+   },
+   "kwargs": {
+    "ensure_non_negative": true
+   },
+   "name": "negative",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     -2.0
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Negative values in data passed to X."
+   },
+   "kwargs": {
+    "ensure_non_negative": true,
+    "input_name": "X"
+   },
+   "name": "negative_named",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     -2.0
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Negative values in data passed to X in NMF."
+   },
+   "kwargs": {
+    "ensure_non_negative": true,
+    "estimator": "NMF",
+    "input_name": "X"
+   },
+   "name": "negative_named_estimator",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     -2.0
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Negative values in data passed to  in NMF."
+   },
+   "kwargs": {
+    "ensure_non_negative": true,
+    "estimator": "NMF"
+   },
+   "name": "negative_unnamed_estimator",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     -2.0
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {
+    "ensure_all_finite": "allow-nan",
+    "ensure_non_negative": true
+   },
+   "name": "negative_next_to_nan",
+   "warnings": [],
+   "x": {
+    "data": [
+     -1.0,
+     "nan"
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "kwargs": {
+    "ensure_non_negative": true
+   },
+   "name": "non_negative",
+   "warnings": [],
+   "x": {
+    "data": [
+     0.0,
+     2.0
+    ],
+    "shape": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "check_consistent_length": [
+  {
+   "error": null,
+   "lengths": [
+    3,
+    3
+   ],
+   "warnings": []
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 4]"
+   },
+   "lengths": [
+    3,
+    4
+   ],
+   "warnings": []
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [2, 3, 2]"
+   },
+   "lengths": [
+    2,
+    3,
+    2
+   ],
+   "warnings": []
+  },
+  {
+   "error": null,
+   "lengths": [
+    5
+   ],
+   "warnings": []
+  }
+ ],
+ "check_scalar": [
+  {
+   "bound_type": {
+    "max_val": "float",
+    "min_val": "float"
+   },
+   "error": null,
+   "kwargs": {
+    "max_val": 1.0,
+    "min_val": 0.0
+   },
+   "name": "in_range",
+   "scalar_name": "alpha",
+   "warnings": [],
+   "x": 0.5,
+   "x_type": "float"
+  },
+  {
+   "bound_type": {
+    "min_val": "int"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "alpha == -1.0, must be >= 0."
+   },
+   "kwargs": {
+    "min_val": 0
+   },
+   "name": "below_min",
+   "scalar_name": "alpha",
+   "warnings": [],
+   "x": -1.0,
+   "x_type": "float"
+  },
+  {
+   "bound_type": {
+    "min_val": "float"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "alpha == -1.5, must be >= 0.0."
+   },
+   "kwargs": {
+    "min_val": 0.0
+   },
+   "name": "below_min_float",
+   "scalar_name": "alpha",
+   "warnings": [],
+   "x": -1.5,
+   "x_type": "float"
+  },
+  {
+   "bound_type": {
+    "max_val": "float",
+    "min_val": "float"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "alpha == 0.0, must be > 0.0."
+   },
+   "kwargs": {
+    "include_boundaries": "right",
+    "max_val": 1.0,
+    "min_val": 0.0
+   },
+   "name": "equal_min_excluded",
+   "scalar_name": "alpha",
+   "warnings": [],
+   "x": 0.0,
+   "x_type": "float"
+  },
+  {
+   "bound_type": {
+    "min_val": "float"
+   },
+   "error": null,
+   "kwargs": {
+    "min_val": 0.0
+   },
+   "name": "equal_min_included",
+   "scalar_name": "alpha",
+   "warnings": [],
+   "x": 0.0,
+   "x_type": "float"
+  },
+  {
+   "bound_type": {
+    "max_val": "int"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "n_iter == 11, must be <= 10."
+   },
+   "kwargs": {
+    "max_val": 10
+   },
+   "name": "above_max",
+   "scalar_name": "n_iter",
+   "warnings": [],
+   "x": 11,
+   "x_type": "int"
+  },
+  {
+   "bound_type": {
+    "max_val": "int",
+    "min_val": "int"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "n_iter == 10, must be < 10."
+   },
+   "kwargs": {
+    "include_boundaries": "left",
+    "max_val": 10,
+    "min_val": 1
+   },
+   "name": "equal_max_excluded",
+   "scalar_name": "n_iter",
+   "warnings": [],
+   "x": 10,
+   "x_type": "int"
+  },
+  {
+   "bound_type": {
+    "max_val": "int",
+    "min_val": "int"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "k == 1, must be > 1."
+   },
+   "kwargs": {
+    "include_boundaries": "neither",
+    "max_val": 5,
+    "min_val": 1
+   },
+   "name": "neither_low",
+   "scalar_name": "k",
+   "warnings": [],
+   "x": 1,
+   "x_type": "int"
+  },
+  {
+   "bound_type": {
+    "max_val": "int",
+    "min_val": "int"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "k == 5, must be < 5."
+   },
+   "kwargs": {
+    "include_boundaries": "neither",
+    "max_val": 5,
+    "min_val": 1
+   },
+   "name": "neither_high",
+   "scalar_name": "k",
+   "warnings": [],
+   "x": 5,
+   "x_type": "int"
+  },
+  {
+   "bound_type": {},
+   "error": {
+    "class": "ValueError",
+    "message": "`include_boundaries`='right' without specifying explicitly `max_val` is inconsistent."
+   },
+   "kwargs": {
+    "include_boundaries": "right"
+   },
+   "name": "right_without_max",
+   "scalar_name": "k",
+   "warnings": [],
+   "x": 1,
+   "x_type": "int"
+  },
+  {
+   "bound_type": {},
+   "error": {
+    "class": "ValueError",
+    "message": "`include_boundaries`='left' without specifying explicitly `min_val` is inconsistent."
+   },
+   "kwargs": {
+    "include_boundaries": "left"
+   },
+   "name": "left_without_min",
+   "scalar_name": "k",
+   "warnings": [],
+   "x": 1,
+   "x_type": "int"
+  },
+  {
+   "bound_type": {
+    "min_val": "float"
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "tol == 1e-07, must be >= 1e-05."
+   },
+   "kwargs": {
+    "min_val": 1e-05
+   },
+   "name": "small_float",
+   "scalar_name": "tol",
+   "warnings": [],
+   "x": 1e-07,
+   "x_type": "float"
+  }
+ ],
+ "check_symmetric": [
+  {
+   "array": {
+    "data": [
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": null,
+   "kwargs": {},
+   "name": "symmetric",
+   "result": {
+    "data": [
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "warnings": []
+  },
+  {
+   "array": {
+    "data": [
+     1.0,
+     2.0,
+     2.000000000001,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": null,
+   "kwargs": {},
+   "name": "within_tol",
+   "result": {
+    "data": [
+     1.0,
+     2.0,
+     2.000000000001,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "warnings": []
+  },
+  {
+   "array": {
+    "data": [
+     1.0,
+     2.0,
+     4.0,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": null,
+   "kwargs": {},
+   "name": "asymmetric_warn",
+   "result": {
+    "data": [
+     1.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "Array is not symmetric, and will be converted to symmetric by average with its transpose."
+    }
+   ]
+  },
+  {
+   "array": {
+    "data": [
+     1.0,
+     2.0,
+     4.0,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": null,
+   "kwargs": {
+    "raise_warning": false
+   },
+   "name": "asymmetric_silent",
+   "result": {
+    "data": [
+     1.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "warnings": []
+  },
+  {
+   "array": {
+    "data": [
+     1.0,
+     2.0,
+     4.0,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "Array must be symmetric"
+   },
+   "kwargs": {
+    "raise_exception": true
+   },
+   "name": "asymmetric_raise",
+   "result": null,
+   "warnings": []
+  },
+  {
+   "array": {
+    "data": [
+     1.0,
+     2.0,
+     2.1,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": null,
+   "kwargs": {
+    "tol": 0.2
+   },
+   "name": "loose_tol",
+   "result": {
+    "data": [
+     1.0,
+     2.0,
+     2.1,
+     3.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "warnings": []
+  },
+  {
+   "array": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     2,
+     3
+    ]
+   },
+   "error": {
+    "class": "ValueError",
+    "message": "array must be 2-dimensional and square. shape = (2, 3)"
+   },
+   "kwargs": {},
+   "name": "not_square",
+   "result": null,
+   "warnings": []
+  },
+  {
+   "array": {
+    "data": [
+     "nan",
+     1.0,
+     1.0,
+     0.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": null,
+   "kwargs": {},
+   "name": "nan",
+   "result": {
+    "data": [
+     "nan",
+     1.0,
+     1.0,
+     0.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "Array is not symmetric, and will be converted to symmetric by average with its transpose."
+    }
+   ]
+  },
+  {
+   "array": {
+    "data": [
+     "inf",
+     1.0,
+     1.0,
+     0.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "error": null,
+   "kwargs": {},
+   "name": "infinite",
+   "result": {
+    "data": [
+     "inf",
+     1.0,
+     1.0,
+     0.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "warnings": []
+  }
+ ],
+ "check_x_y": [
+  {
+   "error": null,
+   "kwargs": {},
+   "name": "valid",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0,
+     1,
+     0
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "y_dtype": "int64"
+  },
+  {
+   "error": null,
+   "kwargs": {},
+   "name": "strings",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     "a",
+     "b",
+     "a"
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "y_dtype": "str"
+  },
+  {
+   "error": null,
+   "kwargs": {},
+   "name": "column_y",
+   "warnings": [
+    {
+     "category": "DataConversionWarning",
+     "message": "A column-vector y was passed when a 1d array was expected. Please change the shape of y to (n_samples, ), for example using ravel()."
+    }
+   ],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0,
+     1,
+     0
+    ],
+    "shape": [
+     3,
+     1
+    ]
+   },
+   "y_dtype": "int64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y should be a 1d array, got an array of shape (3, 2) instead."
+   },
+   "kwargs": {},
+   "name": "matrix_y",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_dtype": "int64"
+  },
+  {
+   "error": null,
+   "kwargs": {
+    "multi_output": true
+   },
+   "name": "matrix_y_multi_output",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_dtype": "int64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 2]"
+   },
+   "kwargs": {},
+   "name": "length_mismatch",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0,
+     1
+    ],
+    "shape": [
+     2
+    ]
+   },
+   "y_dtype": "int64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input y contains NaN."
+   },
+   "kwargs": {
+    "estimator": "Ridge"
+   },
+   "name": "nan_y",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0.0,
+     "nan",
+     1.0
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "y_dtype": "float64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input y contains infinity or a value too large for dtype('float64')."
+   },
+   "kwargs": {},
+   "name": "inf_y",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0.0,
+     "inf",
+     1.0
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "y_dtype": "float64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input y contains NaN."
+   },
+   "kwargs": {
+    "estimator": "Ridge",
+    "multi_output": true
+   },
+   "name": "nan_y_multi_output",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     "nan",
+     0.0,
+     1.0,
+     1.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_dtype": "float64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input X contains NaN.\nRidge does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+   },
+   "kwargs": {
+    "estimator": "Ridge"
+   },
+   "name": "nan_x",
+   "warnings": [],
+   "x": {
+    "data": [
+     "nan",
+     1.0,
+     1.0,
+     1.0,
+     2.0,
+     2.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0,
+     1,
+     0
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "y_dtype": "int64"
+  },
+  {
+   "error": null,
+   "kwargs": {
+    "ensure_all_finite": "allow-nan"
+   },
+   "name": "nan_x_allowed",
+   "warnings": [],
+   "x": {
+    "data": [
+     "nan",
+     1.0,
+     1.0,
+     1.0,
+     2.0,
+     2.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0,
+     1,
+     0
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "y_dtype": "int64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 sample(s) (shape=(0, 2)) while a minimum of 1 is required by Ridge."
+   },
+   "kwargs": {
+    "estimator": "Ridge"
+   },
+   "name": "empty_x",
+   "warnings": [],
+   "x": {
+    "data": [],
+    "shape": [
+     0,
+     2
+    ]
+   },
+   "y": {
+    "data": [],
+    "shape": [
+     0
+    ]
+   },
+   "y_dtype": "float64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with dim 3, while dim <= 2 is required."
+   },
+   "kwargs": {},
+   "name": "cube_y",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shape": [
+     3,
+     1,
+     1
+    ]
+   },
+   "y_dtype": "float64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with dim 3, while dim <= 2 is required by Ridge."
+   },
+   "kwargs": {
+    "estimator": "Ridge",
+    "multi_output": true
+   },
+   "name": "cube_y_multi_output",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shape": [
+     3,
+     1,
+     1
+    ]
+   },
+   "y_dtype": "float64"
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 feature(s) (shape=(3, 0)) while a minimum of 1 is required."
+   },
+   "kwargs": {
+    "multi_output": true
+   },
+   "name": "empty_columns_y_multi_output",
+   "warnings": [],
+   "x": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y": {
+    "data": [],
+    "shape": [
+     3,
+     0
+    ]
+   },
+   "y_dtype": "float64"
+  }
+ ],
+ "column_or_1d": [
+  {
+   "dtype": "int64",
+   "error": null,
+   "name": "vector",
+   "result": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "warn": true,
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "name": "column_warn",
+   "result": {
+    "data": [
+     1,
+     2
+    ],
+    "shape": [
+     2
+    ]
+   },
+   "warn": true,
+   "warnings": [
+    {
+     "category": "DataConversionWarning",
+     "message": "A column-vector y was passed when a 1d array was expected. Please change the shape of y to (n_samples, ), for example using ravel()."
+    }
+   ],
+   "y": {
+    "data": [
+     1,
+     2
+    ],
+    "shape": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "name": "column_silent",
+   "result": {
+    "data": [
+     1,
+     2
+    ],
+    "shape": [
+     2
+    ]
+   },
+   "warn": false,
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2
+    ],
+    "shape": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": {
+    "class": "ValueError",
+    "message": "y should be a 1d array, got an array of shape (3, 2) instead."
+   },
+   "name": "matrix",
+   "result": null,
+   "warn": false,
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with dim 3, while dim <= 2 is required."
+   },
+   "name": "cube",
+   "result": null,
+   "warn": false,
+   "warnings": [],
+   "y": {
+    "data": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shape": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "name": "empty_vector",
+   "result": {
+    "data": [],
+    "shape": [
+     0
+    ]
+   },
+   "warn": false,
+   "warnings": [],
+   "y": {
+    "data": [],
+    "shape": [
+     0
+    ]
+   }
+  }
+ ],
+ "sklearn_version": "1.9.1",
+ "type_of_target": [
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "empty",
+   "result": "binary",
+   "warnings": [],
+   "y": {
+    "data": [],
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "binary_int",
+   "result": "binary",
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "single_class",
+   "result": "binary",
+   "warnings": [],
+   "y": {
+    "data": [
+     3,
+     3,
+     3
+    ],
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "multiclass_int",
+   "result": "multiclass",
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "binary_float",
+   "result": "binary",
+   "warnings": [],
+   "y": {
+    "data": [
+     0.0,
+     1.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "multiclass_float",
+   "result": "multiclass",
+   "warnings": [],
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "continuous",
+   "result": "continuous",
+   "warnings": [],
+   "y": {
+    "data": [
+     0.5,
+     1.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float32",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "continuous_float32",
+   "result": "continuous",
+   "warnings": [],
+   "y": {
+    "data": [
+     0.5,
+     1.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "huge_float",
+   "result": "continuous",
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "y": {
+    "data": [
+     1e+20,
+     0.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains NaN."
+   },
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "nan",
+   "result": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "y": {
+    "data": [
+     "nan",
+     1.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input y contains NaN."
+   },
+   "is_multilabel": false,
+   "kwargs": {
+    "input_name": "y"
+   },
+   "name": "nan_named",
+   "result": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "y": {
+    "data": [
+     "nan",
+     1.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains infinity or a value too large for dtype('float64')."
+   },
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "inf",
+   "result": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "y": {
+    "data": [
+     "inf",
+     1.0
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "bool",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "binary_bool",
+   "result": "binary",
+   "warnings": [],
+   "y": {
+    "data": [
+     true,
+     false
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "str",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "binary_str",
+   "result": "binary",
+   "warnings": [],
+   "y": {
+    "data": [
+     "a",
+     "b"
+    ],
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "str",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "multiclass_str",
+   "result": "multiclass",
+   "warnings": [],
+   "y": {
+    "data": [
+     "a",
+     "b",
+     "c"
+    ],
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "column_multiclass",
+   "result": "multiclass",
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "shape": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "column_binary",
+   "result": "binary",
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2,
+     1
+    ],
+    "shape": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": true,
+   "kwargs": {},
+   "name": "indicator",
+   "result": "multilabel-indicator",
+   "warnings": [],
+   "y": {
+    "data": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": true,
+   "kwargs": {},
+   "name": "indicator_quirk",
+   "result": "multilabel-indicator",
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     1
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "is_multilabel": true,
+   "kwargs": {},
+   "name": "indicator_float",
+   "result": "multilabel-indicator",
+   "warnings": [],
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "bool",
+   "error": null,
+   "is_multilabel": true,
+   "kwargs": {},
+   "name": "indicator_bool",
+   "result": "multilabel-indicator",
+   "warnings": [],
+   "y": {
+    "data": [
+     true,
+     false,
+     false,
+     true
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "multiclass_multioutput",
+   "result": "multiclass-multioutput",
+   "warnings": [],
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     1
+    ],
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "str",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "multiclass_multioutput_str",
+   "result": "multiclass-multioutput",
+   "warnings": [],
+   "y": {
+    "data": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": true,
+   "kwargs": {},
+   "name": "single_value_two_columns",
+   "result": "multilabel-indicator",
+   "warnings": [],
+   "y": {
+    "data": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "continuous_multioutput",
+   "result": "continuous-multioutput",
+   "warnings": [],
+   "y": {
+    "data": [
+     0.5,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "cube",
+   "result": "unknown",
+   "warnings": [],
+   "y": {
+    "data": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "shape": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": true,
+   "kwargs": {},
+   "name": "empty_matrix",
+   "result": "multilabel-indicator",
+   "warnings": [],
+   "y": {
+    "data": [],
+    "shape": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": false,
+   "kwargs": {},
+   "name": "empty_columns",
+   "result": "unknown",
+   "warnings": [],
+   "y": {
+    "data": [],
+    "shape": [
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": {
+    "class": "ValueError",
+    "message": "Unknown label type for data: array([[[0, 0],\n        [0, 0]],\n\n       [[0, 0],\n        [0, 0]]])"
+   },
+   "is_multilabel": false,
+   "kwargs": {
+    "raise_unknown": true
+   },
+   "name": "cube_raise",
+   "result": null,
+   "warnings": [],
+   "y": {
+    "data": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "shape": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "is_multilabel": true,
+   "kwargs": {
+    "input_name": "y",
+    "raise_unknown": true
+   },
+   "name": "empty_matrix_raise_named",
+   "result": "multilabel-indicator",
+   "warnings": [],
+   "y": {
+    "data": [],
+    "shape": [
+     0,
+     2
+    ]
+   }
+  }
+ ],
+ "unique_labels": [
+  {
+   "dtype": "int64",
+   "error": null,
+   "name": "single",
+   "result": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      3,
+      1,
+      2,
+      1
+     ],
+     "shape": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "name": "union",
+   "result": {
+    "data": [
+     1,
+     2,
+     5
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      1,
+      2
+     ],
+     "shape": [
+      2
+     ]
+    },
+    {
+     "data": [
+      2,
+      5
+     ],
+     "shape": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "name": "binary_and_multiclass",
+   "result": {
+    "data": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "shape": [
+     5
+    ]
+   },
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      1,
+      2
+     ],
+     "shape": [
+      2
+     ]
+    },
+    {
+     "data": [
+      3,
+      4,
+      5
+     ],
+     "shape": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "str",
+   "error": null,
+   "name": "strings",
+   "result": {
+    "data": [
+     "a",
+     "b",
+     "c"
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      "b",
+      "a"
+     ],
+     "shape": [
+      2
+     ]
+    },
+    {
+     "data": [
+      "c"
+     ],
+     "shape": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "float64",
+   "error": null,
+   "name": "floats",
+   "result": {
+    "data": [
+     -0.0,
+     1.0,
+     2.0
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      2.0,
+      1.0,
+      -0.0
+     ],
+     "shape": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "bool",
+   "error": null,
+   "name": "bools",
+   "result": {
+    "data": [
+     false,
+     true
+    ],
+    "shape": [
+     2
+    ]
+   },
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      true,
+      false,
+      true
+     ],
+     "shape": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "int64",
+   "error": null,
+   "name": "indicator",
+   "result": {
+    "data": [
+     0,
+     1,
+     2
+    ],
+    "shape": [
+     3
+    ]
+   },
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "shape": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "int64",
+   "error": {
+    "class": "ValueError",
+    "message": "Multi-label binary indicator input with different numbers of labels"
+   },
+   "name": "indicator_widths",
+   "result": null,
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      0,
+      1,
+      1,
+      0
+     ],
+     "shape": [
+      2,
+      2
+     ]
+    },
+    {
+     "data": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "shape": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "int64",
+   "error": {
+    "class": "ValueError",
+    "message": "Mix type of y not allowed, got types {'multiclass', 'multilabel-indicator'}"
+   },
+   "name": "mixed_types",
+   "result": null,
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      0,
+      1,
+      1,
+      0
+     ],
+     "shape": [
+      2,
+      2
+     ]
+    },
+    {
+     "data": [
+      1,
+      2,
+      3
+     ],
+     "shape": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Unknown label type: (array([0.5, 1.5]),)"
+   },
+   "name": "continuous",
+   "result": null,
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      0.5,
+      1.5
+     ],
+     "shape": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "int64",
+   "error": {
+    "class": "ValueError",
+    "message": "Unknown label type: (array([[1, 2],\n       [2, 3],\n       [3, 1]]),)"
+   },
+   "name": "multioutput",
+   "result": null,
+   "warnings": [],
+   "ys": [
+    {
+     "data": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      1
+     ],
+     "shape": [
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "float64",
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains NaN."
+   },
+   "name": "nan",
+   "result": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "ys": [
+    {
+     "data": [
+      "nan",
+      1.0
+     ],
+     "shape": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "dtype": "int64",
+   "error": {
+    "class": "ValueError",
+    "message": "No argument has been passed."
+   },
+   "name": "none",
+   "result": null,
+   "warnings": [],
+   "ys": []
+  }
+ ]
+}
