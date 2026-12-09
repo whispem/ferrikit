@@ -1,8 +1,8 @@
 //! Core abstractions of ferrikit.
 //!
 //! This crate holds the errors, warnings, estimator contract, parameters,
-//! tags, input validation and target types shared by every ferrikit crate.
-//! It will also hold configuration and random state. See
+//! tags, input validation, target types and NumPy-compatible random numbers
+//! shared by every ferrikit crate. It will also hold configuration. See
 //! `docs/architecture.md` in the repository.
 
 pub mod capability;
@@ -12,6 +12,7 @@ pub mod estimator;
 pub mod multiclass;
 pub mod params;
 pub mod pyfmt;
+pub mod random;
 pub mod tags;
 pub mod validation;
 pub mod warning;
@@ -23,6 +24,7 @@ pub use estimator::{
     Estimator, clone, get_tags, is_classifier, is_clusterer, is_outlier_detector, is_regressor,
 };
 pub use params::{Param, ParamValue};
+pub use random::{RandomState, Seed, SharedRandomState, check_random_state};
 pub use tags::{
     ClassifierTags, EstimatorType, InputTags, RegressorTags, Tags, TargetTags, TransformerTags,
 };

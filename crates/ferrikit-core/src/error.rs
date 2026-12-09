@@ -62,6 +62,15 @@ pub enum Error {
         message: String,
     },
 
+    /// A numeric value is out of the representable range.
+    ///
+    /// Corresponds to `OverflowError`.
+    #[error("{message}")]
+    Overflow {
+        /// Full error message.
+        message: String,
+    },
+
     /// An operation that scikit-learn itself does not implement.
     ///
     /// Corresponds to `NotImplementedError`.
@@ -123,6 +132,13 @@ impl Error {
         }
     }
 
+    /// Builds a [`Error::Overflow`] error.
+    pub fn overflow(message: impl Into<String>) -> Self {
+        Self::Overflow {
+            message: message.into(),
+        }
+    }
+
     /// Builds a [`Error::NotImplemented`] error.
     pub fn not_implemented(message: impl Into<String>) -> Self {
         Self::NotImplemented {
@@ -149,6 +165,7 @@ impl Error {
             Self::InvalidInput { .. } => Some("ValueError"),
             Self::InvalidType { .. } => Some("TypeError"),
             Self::Attribute { .. } => Some("AttributeError"),
+            Self::Overflow { .. } => Some("OverflowError"),
             Self::NotImplemented { .. } => Some("NotImplementedError"),
             Self::Unsupported { .. } => None,
         }
@@ -213,6 +230,7 @@ mod tests {
             (Error::invalid_input("m"), "ValueError"),
             (Error::invalid_type("m"), "TypeError"),
             (Error::attribute("m"), "AttributeError"),
+            (Error::overflow("m"), "OverflowError"),
             (Error::not_implemented("m"), "NotImplementedError"),
         ];
         for (error, expected) in cases {
