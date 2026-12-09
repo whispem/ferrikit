@@ -1,10 +1,11 @@
 //! Core abstractions of ferrikit.
 //!
-//! This crate holds the errors, warnings, estimator contract, parameters and
-//! tags shared by every ferrikit crate. It will also hold input validation,
-//! configuration and random state. See `docs/architecture.md` in the
-//! repository.
+//! This crate holds the errors, warnings, estimator contract, parameters,
+//! tags, input validation and target types shared by every ferrikit crate.
+//! It will also hold configuration and random state. See
+//! `docs/architecture.md` in the repository.
 
+pub mod data;
 pub mod error;
 pub mod estimator;
 pub mod params;
@@ -12,6 +13,7 @@ pub mod pyfmt;
 pub mod tags;
 pub mod warning;
 
+pub use data::{Float, Label, LabelKind};
 pub use error::{Error, Result};
 pub use estimator::{
     Estimator, clone, get_tags, is_classifier, is_clusterer, is_outlier_detector, is_regressor,

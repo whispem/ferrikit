@@ -13,6 +13,8 @@ publish = false
 
 [workspace.dependencies]
 ferrikit-core = { path = "crates/ferrikit-core", version = "0.0.0" }
+ndarray = { version = "0.17", default-features = false, features = ["std"] }
+num-traits = "0.2"
 serde_json = "1"
 thiserror = "2"
 

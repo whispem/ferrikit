@@ -100,6 +100,21 @@ pub fn format_bool(value: bool) -> &'static str {
     if value { "True" } else { "False" }
 }
 
+/// Formats an array shape as the Python tuple `array.shape`.
+pub fn format_shape(shape: &[usize]) -> String {
+    match shape {
+        [single] => format!("({single},)"),
+        _ => format!(
+            "({})",
+            shape
+                .iter()
+                .map(ToString::to_string)
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -139,6 +154,13 @@ mod tests {
     fn strings_escape_control_characters() {
         assert_eq!(format_str("a\tb\nc\\"), "'a\\tb\\nc\\\\'");
         assert_eq!(format_str("\u{1}"), "'\\x01'");
+    }
+
+    #[test]
+    fn shapes_are_python_tuples() {
+        assert_eq!(format_shape(&[]), "()");
+        assert_eq!(format_shape(&[3]), "(3,)");
+        assert_eq!(format_shape(&[3, 2]), "(3, 2)");
     }
 
     #[test]
