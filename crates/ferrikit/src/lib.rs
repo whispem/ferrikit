@@ -24,6 +24,7 @@ pub mod exceptions {
 
 /// Utilities, as `sklearn.utils`.
 pub mod utils {
+    pub use ferrikit_core::random::{RandomState, Seed, SharedRandomState, check_random_state};
     pub use ferrikit_core::validation::{
         assert_all_finite, check_array, check_consistent_length, check_scalar, check_x_y,
     };

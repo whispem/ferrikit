@@ -89,3 +89,13 @@ fn readme_example() {
     assert_eq!(scaled, array![[-1.0, -1.0], [1.0, 1.0]]);
     assert_eq!(scaler.inverse_transform(scaled.view()).unwrap(), x);
 }
+
+#[test]
+fn random_state_is_reachable_through_the_facade() {
+    use ferrikit::utils::{Seed, check_random_state};
+
+    let rng = check_random_state(&Seed::Int(0)).unwrap();
+    let value = rng.lock().unwrap().random_sample();
+    // numpy.random.RandomState(0).random_sample()
+    assert_eq!(value, 0.5488135039273248);
+}
