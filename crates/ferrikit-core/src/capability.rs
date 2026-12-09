@@ -1,0 +1,61 @@
+//! Capability traits of estimators.
+//!
+//! scikit-learn estimators expose methods such as `fit`, `transform` or
+//! `predict` depending on their kind. In ferrikit each of these methods is a
+//! trait, generic over the float type of the features. The traits are object
+//! safe so that meta-estimators can hold them as trait objects.
+//!
+//! [`Fit`] covers estimators that learn from the features only, such as
+//! transformers; `y` is not taken because scikit-learn ignores it for them.
+//! Estimators that learn from a target use a separate trait.
+
+use ndarray::{Array2, ArrayView2};
+
+use crate::data::Float;
+use crate::error::Result;
+use crate::estimator::Estimator;
+
+/// Learns from features only, as `fit(X, y=None)` of an unsupervised
+/// estimator.
+pub trait Fit<F: Float>: Estimator {
+    /// Fits the estimator, replacing any previous fitted state.
+    fn fit(&mut self, x: ArrayView2<'_, F>) -> Result<()>;
+}
+
+/// Updates the fitted state with a new batch, as `partial_fit`.
+pub trait PartialFit<F: Float>: Estimator {
+    /// Fits on one batch, keeping what was learned from previous batches.
+    fn partial_fit(&mut self, x: ArrayView2<'_, F>) -> Result<()>;
+}
+
+/// Transforms features, as `transform`.
+pub trait Transform<F: Float>: Estimator {
+    /// Returns the transformed features.
+    fn transform(&self, x: ArrayView2<'_, F>) -> Result<Array2<F>>;
+}
+
+/// Reverts a transformation, as `inverse_transform`.
+pub trait InverseTransform<F: Float>: Estimator {
+    /// Returns the features in the original space.
+    fn inverse_transform(&self, x: ArrayView2<'_, F>) -> Result<Array2<F>>;
+}
+
+/// Fits and transforms in one call, as `TransformerMixin.fit_transform`.
+///
+/// Implemented for every type that implements [`Fit`] and [`Transform`].
+pub trait FitTransform<F: Float>: Fit<F> + Transform<F> {
+    /// Fits on `x`, then transforms `x`.
+    fn fit_transform(&mut self, x: ArrayView2<'_, F>) -> Result<Array2<F>> {
+        self.fit(x)?;
+        self.transform(x)
+    }
+}
+
+impl<F: Float, T: Fit<F> + Transform<F> + ?Sized> FitTransform<F> for T {}
+
+/// Names of the output features, as `get_feature_names_out`.
+pub trait FeatureNamesOut: Estimator {
+    /// Returns the output feature names. `input_features` overrides the
+    /// names of the input features.
+    fn get_feature_names_out(&self, input_features: Option<&[String]>) -> Result<Vec<String>>;
+}

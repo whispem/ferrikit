@@ -5,6 +5,7 @@
 //! It will also hold configuration and random state. See
 //! `docs/architecture.md` in the repository.
 
+pub mod capability;
 pub mod data;
 pub mod error;
 pub mod estimator;
@@ -15,6 +16,7 @@ pub mod tags;
 pub mod validation;
 pub mod warning;
 
+pub use capability::{FeatureNamesOut, Fit, FitTransform, InverseTransform, PartialFit, Transform};
 pub use data::{Float, Label, LabelKind};
 pub use error::{Error, Result};
 pub use estimator::{

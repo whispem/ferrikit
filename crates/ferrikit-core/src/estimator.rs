@@ -50,6 +50,13 @@ pub trait Estimator: fmt::Debug + Send + Sync + 'static {
         Tags::base()
     }
 
+    /// Whether the estimator holds a fitted state, as
+    /// `__sklearn_is_fitted__`. Estimators without fitted state keep the
+    /// default and set the `requires_fit` tag to `false`.
+    fn is_fitted(&self) -> bool {
+        false
+    }
+
     /// Parameters by name, as `BaseEstimator.get_params`.
     ///
     /// Names are sorted. With `deep`, the parameters of nested estimators
