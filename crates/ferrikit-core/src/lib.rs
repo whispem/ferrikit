@@ -6,6 +6,7 @@
 //! repository.
 
 pub mod error;
+pub mod pyfmt;
 pub mod warning;
 
 pub use error::{Error, Result};
