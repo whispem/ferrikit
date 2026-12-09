@@ -1,0 +1,53 @@
+{
+ "classes": [
+  "ConvergenceWarning",
+  "DataConversionWarning",
+  "DataDimensionalityWarning",
+  "EfficiencyWarning",
+  "EstimatorCheckFailedWarning",
+  "FitFailedWarning",
+  "InconsistentVersionWarning",
+  "NotFittedError",
+  "PositiveSpectrumWarning",
+  "SkipTestWarning",
+  "UndefinedMetricWarning",
+  "UnsetMetadataPassedError"
+ ],
+ "estimator_check_failed": [
+  {
+   "estimator": "LinearSVC(C=2.0)",
+   "fields": {
+    "check_name": "check_fit2d_1sample",
+    "exception": "boom",
+    "expected_to_fail": true,
+    "expected_to_fail_reason": "known issue",
+    "status": "failed"
+   },
+   "str": "Test check_fit2d_1sample failed for estimator LinearSVC(C=2.0).\nExpected to fail reason: Expected to fail: known issue\nException: boom"
+  },
+  {
+   "estimator": "LinearSVC(C=2.0)",
+   "fields": {
+    "check_name": "check_fit2d_1sample",
+    "exception": "boom",
+    "expected_to_fail": false,
+    "expected_to_fail_reason": "known issue",
+    "status": "failed"
+   },
+   "str": "Test check_fit2d_1sample failed for estimator LinearSVC(C=2.0).\nExpected to fail reason: Not expected to fail\nException: boom"
+  }
+ ],
+ "inconsistent_version": {
+  "fields": {
+   "current_sklearn_version": "1.9.1",
+   "estimator_name": "StandardScaler",
+   "original_sklearn_version": "1.6.0"
+  },
+  "str": "Trying to unpickle estimator StandardScaler from version 1.6.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+ },
+ "not_fitted": {
+  "estimator": "LinearSVC",
+  "message": "This LinearSVC instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+ },
+ "sklearn_version": "1.9.1"
+}

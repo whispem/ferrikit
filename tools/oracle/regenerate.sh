@@ -1,0 +1,7 @@
+#!/bin/sh
+# Regenerates every differential test fixture from scikit-learn 1.9.1.
+# PYTHON selects the interpreter; it must have tools/inventory/requirements.txt installed.
+set -eu
+python="${PYTHON:-python3}"
+cd "$(dirname "$0")/../.."
+"$python" tools/oracle/exceptions.py crates/ferrikit-core/tests/fixtures/exceptions.json
