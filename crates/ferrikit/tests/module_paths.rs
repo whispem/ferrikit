@@ -128,3 +128,22 @@ fn dummy_regressor_is_reachable_through_the_facade() {
     assert_eq!(predicted, ndarray::array![2.5, 2.5, 2.5, 2.5].into_dyn());
     assert!(regressor.score(x.view(), y.view(), None).unwrap() < 0.0);
 }
+
+#[test]
+fn dummy_classifier_is_reachable_through_the_facade() {
+    use ferrikit::base::{FitSupervised, Predict, PredictProba, Score};
+    use ferrikit::dummy::{ClassifierStrategy, DummyClassifier};
+
+    let x = ndarray::Array2::<f64>::zeros((4, 2));
+    let y = ndarray::array![1_i64, 2, 2, 3].into_dyn();
+    let mut classifier = DummyClassifier::new().strategy(ClassifierStrategy::MostFrequent);
+    classifier.fit(x.view(), y.view()).unwrap();
+    let predicted: ndarray::ArrayD<i64> = classifier.predict(x.view()).unwrap();
+    assert_eq!(predicted, ndarray::array![2_i64, 2, 2, 2].into_dyn());
+    let probabilities = classifier.predict_proba(x.view()).unwrap();
+    assert_eq!(
+        probabilities.outputs()[0].row(0).to_vec(),
+        vec![0.0, 1.0, 0.0]
+    );
+    assert_eq!(classifier.score(x.view(), y.view(), None).unwrap(), 0.5);
+}

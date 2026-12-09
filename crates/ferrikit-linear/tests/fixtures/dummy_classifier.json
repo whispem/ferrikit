@@ -1,0 +1,6112 @@
+{
+ "cases": [
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "most_frequent_int",
+   "params": {
+    "random_state": 0,
+    "strategy": "most_frequent"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='most_frequent')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.375,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.375,
+        0.375
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "most_frequent_str",
+   "params": {
+    "random_state": 0,
+    "strategy": "most_frequent"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a"
+      ],
+      "dtype": "str",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='most_frequent')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.5,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.5,
+        0.25,
+        0.25
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        "a",
+        "b",
+        "c"
+       ],
+       "dtype": "str",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     "b",
+     "a",
+     "c",
+     "a",
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "most_frequent_float",
+   "params": {
+    "random_state": 0,
+    "strategy": "most_frequent"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='most_frequent')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "Classification metrics can't handle a mix of continuous and binary targets"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.5,
+        0.16666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        0.0,
+        1.0,
+        2.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     2.5,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "most_frequent_bool",
+   "params": {
+    "random_state": 0,
+    "strategy": "most_frequent"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "dtype": "bool",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='most_frequent')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.75,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        false,
+        true
+       ],
+       "dtype": "bool",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "most_frequent_multi",
+   "params": {
+    "random_state": 0,
+    "strategy": "most_frequent"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "dtype": "int64",
+      "shape": [
+       5,
+       2
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf"
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        "-inf",
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     },
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='most_frequent')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "Classification metrics can't handle a mix of multiclass-multioutput and multilabel-indicator targets"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0,
+        1
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 2
+   },
+   "y": {
+    "data": [
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     3,
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "most_frequent_weighted",
+   "params": {
+    "random_state": 0,
+    "strategy": "most_frequent"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='most_frequent')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.0,
+     3.0,
+     1.0,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": 0.4444444444444444,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.2222222222222222,
+        0.3333333333333333,
+        0.4444444444444444
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "prior_int",
+   "params": {
+    "random_state": 0,
+    "strategy": "prior"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.3862943611198906,
+      -0.9808292530117262,
+      -0.9808292530117262,
+      -1.3862943611198906,
+      -0.9808292530117262,
+      -0.9808292530117262,
+      -1.3862943611198906,
+      -0.9808292530117262,
+      -0.9808292530117262,
+      -1.3862943611198906,
+      -0.9808292530117262,
+      -0.9808292530117262,
+      -1.3862943611198906,
+      -0.9808292530117262,
+      -0.9808292530117262
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.25,
+      0.375,
+      0.375,
+      0.25,
+      0.375,
+      0.375,
+      0.25,
+      0.375,
+      0.375,
+      0.25,
+      0.375,
+      0.375,
+      0.25,
+      0.375,
+      0.375
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0)",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.375,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.375,
+        0.375
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "prior_str",
+   "params": {
+    "random_state": 0,
+    "strategy": "prior"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a"
+      ],
+      "dtype": "str",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -0.6931471805599453,
+      -1.3862943611198906,
+      -1.3862943611198906,
+      -0.6931471805599453,
+      -1.3862943611198906,
+      -1.3862943611198906,
+      -0.6931471805599453,
+      -1.3862943611198906,
+      -1.3862943611198906,
+      -0.6931471805599453,
+      -1.3862943611198906,
+      -1.3862943611198906,
+      -0.6931471805599453,
+      -1.3862943611198906,
+      -1.3862943611198906
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      0.25,
+      0.25
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0)",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.5,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.5,
+        0.25,
+        0.25
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        "a",
+        "b",
+        "c"
+       ],
+       "dtype": "str",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     "b",
+     "a",
+     "c",
+     "a",
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "prior_float",
+   "params": {
+    "random_state": 0,
+    "strategy": "prior"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.0986122886681098,
+      -0.6931471805599453,
+      -1.791759469228055,
+      -1.0986122886681098,
+      -0.6931471805599453,
+      -1.791759469228055,
+      -1.0986122886681098,
+      -0.6931471805599453,
+      -1.791759469228055,
+      -1.0986122886681098,
+      -0.6931471805599453,
+      -1.791759469228055,
+      -1.0986122886681098,
+      -0.6931471805599453,
+      -1.791759469228055
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.3333333333333333,
+      0.5,
+      0.16666666666666666,
+      0.3333333333333333,
+      0.5,
+      0.16666666666666666,
+      0.3333333333333333,
+      0.5,
+      0.16666666666666666,
+      0.3333333333333333,
+      0.5,
+      0.16666666666666666,
+      0.3333333333333333,
+      0.5,
+      0.16666666666666666
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0)",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "Classification metrics can't handle a mix of continuous and binary targets"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.5,
+        0.16666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        0.0,
+        1.0,
+        2.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     2.5,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "prior_bool",
+   "params": {
+    "random_state": 0,
+    "strategy": "prior"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "dtype": "bool",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.3862943611198906,
+      -0.2876820724517809,
+      -1.3862943611198906,
+      -0.2876820724517809,
+      -1.3862943611198906,
+      -0.2876820724517809,
+      -1.3862943611198906,
+      -0.2876820724517809,
+      -1.3862943611198906,
+      -0.2876820724517809
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.25,
+      0.75,
+      0.25,
+      0.75,
+      0.25,
+      0.75,
+      0.25,
+      0.75,
+      0.25,
+      0.75
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0)",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.75,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        false,
+        true
+       ],
+       "dtype": "bool",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "prior_multi",
+   "params": {
+    "random_state": 0,
+    "strategy": "prior"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "dtype": "int64",
+      "shape": [
+       5,
+       2
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        -1.0986122886681098,
+        -0.40546510810816444,
+        -1.0986122886681098,
+        -0.40546510810816444,
+        -1.0986122886681098,
+        -0.40546510810816444,
+        -1.0986122886681098,
+        -0.40546510810816444,
+        -1.0986122886681098,
+        -0.40546510810816444
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0)",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "Classification metrics can't handle a mix of multiclass-multioutput and multilabel-indicator targets"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0,
+        1
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 2
+   },
+   "y": {
+    "data": [
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     3,
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "prior_weighted",
+   "params": {
+    "random_state": 0,
+    "strategy": "prior"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.5040773967762742,
+      -1.0986122886681098,
+      -0.8109302162163288,
+      -1.5040773967762742,
+      -1.0986122886681098,
+      -0.8109302162163288,
+      -1.5040773967762742,
+      -1.0986122886681098,
+      -0.8109302162163288,
+      -1.5040773967762742,
+      -1.0986122886681098,
+      -0.8109302162163288,
+      -1.5040773967762742,
+      -1.0986122886681098,
+      -0.8109302162163288
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.2222222222222222,
+      0.3333333333333333,
+      0.4444444444444444,
+      0.2222222222222222,
+      0.3333333333333333,
+      0.4444444444444444,
+      0.2222222222222222,
+      0.3333333333333333,
+      0.4444444444444444,
+      0.2222222222222222,
+      0.3333333333333333,
+      0.4444444444444444,
+      0.2222222222222222,
+      0.3333333333333333,
+      0.4444444444444444
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0)",
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.0,
+     3.0,
+     1.0,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": 0.4444444444444444,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.2222222222222222,
+        0.3333333333333333,
+        0.4444444444444444
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "stratified_int",
+   "params": {
+    "random_state": 0,
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       2,
+       2,
+       2,
+       1
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='stratified')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.25,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.375,
+        0.375
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "stratified_str",
+   "params": {
+    "random_state": 0,
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b"
+      ],
+      "dtype": "str",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='stratified')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.375,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.5,
+        0.25,
+        0.25
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        "a",
+        "b",
+        "c"
+       ],
+       "dtype": "str",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     "b",
+     "a",
+     "c",
+     "a",
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "stratified_float",
+   "params": {
+    "random_state": 0,
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1.0,
+       1.0,
+       1.0,
+       2.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      0.0,
+      "-inf",
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='stratified')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "continuous is not supported"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.5,
+        0.16666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        0.0,
+        1.0,
+        2.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     2.5,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "stratified_bool",
+   "params": {
+    "random_state": 0,
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "dtype": "bool",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='stratified')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.75,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        false,
+        true
+       ],
+       "dtype": "bool",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "stratified_multi",
+   "params": {
+    "random_state": 0,
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       1,
+       2,
+       0,
+       2,
+       1,
+       2,
+       1,
+       1,
+       0
+      ],
+      "dtype": "int64",
+      "shape": [
+       5,
+       2
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf"
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        "-inf",
+        0.0,
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        0.0,
+        "-inf"
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     },
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='stratified')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "multiclass-multioutput is not supported"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0,
+        1
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 2
+   },
+   "y": {
+    "data": [
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     3,
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "stratified_weighted",
+   "params": {
+    "random_state": 0,
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       3,
+       2,
+       2,
+       1
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='stratified')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.0,
+     3.0,
+     1.0,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": 0.2222222222222222,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.2222222222222222,
+        0.3333333333333333,
+        0.4444444444444444
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "uniform_int",
+   "params": {
+    "random_state": 0,
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       2,
+       1,
+       2,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='uniform')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.5,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.375,
+        0.375
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "uniform_str",
+   "params": {
+    "random_state": 0,
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       "a",
+       "b",
+       "a",
+       "b",
+       "b"
+      ],
+      "dtype": "str",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='uniform')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.0,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.5,
+        0.25,
+        0.25
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        "a",
+        "b",
+        "c"
+       ],
+       "dtype": "str",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     "b",
+     "a",
+     "c",
+     "a",
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "uniform_float",
+   "params": {
+    "random_state": 0,
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       0.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='uniform')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "continuous is not supported"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.5,
+        0.16666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        0.0,
+        1.0,
+        2.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     2.5,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "uniform_bool",
+   "params": {
+    "random_state": 0,
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       false,
+       true,
+       true,
+       false,
+       true
+      ],
+      "dtype": "bool",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453,
+      -0.6931471805599453
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='uniform')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.25,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        false,
+        true
+       ],
+       "dtype": "bool",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "uniform_multi",
+   "params": {
+    "random_state": 0,
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       2,
+       0,
+       2,
+       0
+      ],
+      "dtype": "int64",
+      "shape": [
+       5,
+       2
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='uniform')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "multiclass-multioutput is not supported"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0,
+        1
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 2
+   },
+   "y": {
+    "data": [
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     3,
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "uniform_weighted",
+   "params": {
+    "random_state": 0,
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       2,
+       1,
+       2,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=0, strategy='uniform')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.0,
+     3.0,
+     1.0,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": 0.6111111111111112,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.2222222222222222,
+        0.3333333333333333,
+        0.4444444444444444
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 20,
+   "name": "stratified_seed_42",
+   "params": {
+    "random_state": 42,
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       2,
+       3,
+       2,
+       2,
+       2,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       1,
+       2,
+       3,
+       3,
+       2,
+       1,
+       1
+      ],
+      "dtype": "int64",
+      "shape": [
+       20
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      20,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      20,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=42, strategy='stratified')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.25,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.375,
+        0.375
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 20,
+   "name": "uniform_seed_42",
+   "params": {
+    "random_state": 42,
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       "c",
+       "a",
+       "c",
+       "c",
+       "a",
+       "a",
+       "c",
+       "b",
+       "c",
+       "c",
+       "c",
+       "c",
+       "a",
+       "c",
+       "b",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "dtype": "str",
+      "shape": [
+       20
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098,
+      -1.0986122886681098
+     ],
+     "dtype": "float64",
+     "shape": [
+      20,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "dtype": "float64",
+     "shape": [
+      20,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=42, strategy='uniform')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.5,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.5,
+        0.25,
+        0.25
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        "a",
+        "b",
+        "c"
+       ],
+       "dtype": "str",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     "b",
+     "a",
+     "c",
+     "a",
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 6,
+   "name": "stratified_shared",
+   "params": {
+    "random_state": {
+     "random_state": "shared"
+    },
+    "strategy": "stratified"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       2,
+       1,
+       2,
+       3,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       6
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       3,
+       2,
+       3,
+       1,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       6
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       2,
+       1,
+       2,
+       1,
+       3
+      ],
+      "dtype": "int64",
+      "shape": [
+       6
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      6,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      6,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=RandomState(MT19937),\n                strategy='stratified')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.375,
+    "warnings": []
+   },
+   "shared_seed": 7,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.375,
+        0.375
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 4,
+   "name": "uniform_shared_multi",
+   "params": {
+    "random_state": {
+     "random_state": "shared"
+    },
+    "strategy": "uniform"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       0,
+       1,
+       1,
+       2,
+       1,
+       2,
+       0
+      ],
+      "dtype": "int64",
+      "shape": [
+       4,
+       2
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       1,
+       0
+      ],
+      "dtype": "int64",
+      "shape": [
+       4,
+       2
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098,
+        -1.0986122886681098
+       ],
+       "dtype": "float64",
+       "shape": [
+        4,
+        3
+       ]
+      },
+      {
+       "data": [
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453,
+        -0.6931471805599453
+       ],
+       "dtype": "float64",
+       "shape": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        4,
+        3
+       ]
+      },
+      {
+       "data": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(random_state=RandomState(MT19937),\n                strategy='uniform')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "multiclass-multioutput is not supported"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": 11,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0,
+        1
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 2
+   },
+   "y": {
+    "data": [
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     3,
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "most_frequent_tie",
+   "params": {
+    "strategy": "most_frequent"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(strategy='most_frequent')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.4,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.4,
+        0.4,
+        0.2
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_int",
+   "params": {
+    "constant": 2,
+    "strategy": "constant"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(constant=2, strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.375,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.375,
+        0.375
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_str",
+   "params": {
+    "constant": "c",
+    "strategy": "constant"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       "c",
+       "c",
+       "c",
+       "c",
+       "c"
+      ],
+      "dtype": "str",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      3
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(constant='c', strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.25,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.5,
+        0.25,
+        0.25
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        "a",
+        "b",
+        "c"
+       ],
+       "dtype": "str",
+       "shape": [
+        3
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     "b",
+     "a",
+     "c",
+     "a",
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_bool",
+   "params": {
+    "constant": false,
+    "strategy": "constant"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "dtype": "bool",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf"
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(constant=False, strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.25,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.25,
+        0.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        false,
+        true
+       ],
+       "dtype": "bool",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_multi",
+   "params": {
+    "constant": [
+     3,
+     0
+    ],
+    "strategy": "constant"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0
+      ],
+      "dtype": "int64",
+      "shape": [
+       5,
+       2
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0,
+        "-inf",
+        "-inf",
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        0.0,
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        "-inf",
+        0.0,
+        "-inf"
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": [
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     },
+     {
+      "category": "RuntimeWarning",
+      "message": "divide by zero encountered in log"
+     }
+    ]
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "outputs": [
+      {
+       "data": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        3
+       ]
+      },
+      {
+       "data": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier(constant=[3, 0], strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "Classification metrics can't handle a mix of multiclass-multioutput and multilabel-indicator targets"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2,
+        3
+       ],
+       "dtype": "int64",
+       "shape": [
+        3
+       ]
+      },
+      {
+       "data": [
+        0,
+        1
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 2
+   },
+   "y": {
+    "data": [
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     3,
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Constant target value has to be specified when the constant strategy is used."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_missing",
+   "params": {
+    "strategy": "constant"
+   },
+   "repr": "DummyClassifier(strategy='constant')",
+   "sample_weight": null,
+   "shared_seed": null,
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "The constant target value must be present in the training data. You provided constant=5. Possible values are: [1, 2, 3]."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_absent_int",
+   "params": {
+    "constant": 5,
+    "strategy": "constant"
+   },
+   "repr": "DummyClassifier(constant=5, strategy='constant')",
+   "sample_weight": null,
+   "shared_seed": null,
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "The constant target value must be present in the training data. You provided constant=z. Possible values are: ['a', 'b', 'c']."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_absent_str",
+   "params": {
+    "constant": "z",
+    "strategy": "constant"
+   },
+   "repr": "DummyClassifier(constant='z', strategy='constant')",
+   "sample_weight": null,
+   "shared_seed": null,
+   "y": {
+    "data": [
+     "b",
+     "a",
+     "c",
+     "a",
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Constant target value should have shape (2, 1)."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_shape",
+   "params": {
+    "constant": [
+     1,
+     2,
+     3
+    ],
+    "strategy": "constant"
+   },
+   "repr": "DummyClassifier(constant=[1, 2, 3], strategy='constant')",
+   "sample_weight": null,
+   "shared_seed": null,
+   "y": {
+    "data": [
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     3,
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "InvalidParameterError",
+     "message": "The 'constant' parameter of DummyClassifier must be an instance of 'int', an instance of 'str', an array-like or None. Got 1.0 instead."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "constant_float_labels",
+   "params": {
+    "constant": 1.0,
+    "strategy": "constant"
+   },
+   "repr": "DummyClassifier(constant=1.0, strategy='constant')",
+   "sample_weight": null,
+   "shared_seed": null,
+   "y": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     2.5,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "column_target",
+   "params": {
+    "strategy": "prior"
+   },
+   "predict": [
+    {
+     "error": null,
+     "result": {
+      "data": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "dtype": "int64",
+      "shape": [
+       5
+      ]
+     },
+     "warnings": []
+    }
+   ],
+   "predict_log_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      -1.0986122886681098,
+      -0.40546510810816444,
+      -1.0986122886681098,
+      -0.40546510810816444,
+      -1.0986122886681098,
+      -0.40546510810816444,
+      -1.0986122886681098,
+      -0.40546510810816444,
+      -1.0986122886681098,
+      -0.40546510810816444
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "predict_proba": {
+    "error": null,
+    "result": {
+     "data": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "dtype": "float64",
+     "shape": [
+      5,
+      2
+     ]
+    },
+    "warnings": []
+   },
+   "repr": "DummyClassifier()",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.6666666666666666,
+    "warnings": []
+   },
+   "shared_seed": null,
+   "state": {
+    "class_prior": {
+     "outputs": [
+      {
+       "data": [
+        0.3333333333333333,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "classes": {
+     "outputs": [
+      {
+       "data": [
+        1,
+        2
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      }
+     ]
+    },
+    "n_features_in": 3,
+    "n_outputs": 1
+   },
+   "y": {
+    "data": [
+     1,
+     2,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "sample_weight.shape == (2,), expected (8,)!"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "weights_length",
+   "params": {},
+   "repr": "DummyClassifier()",
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "shared_seed": null,
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Sample weights must contain at least one non-zero number."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 5,
+   "name": "weights_zero",
+   "params": {},
+   "repr": "DummyClassifier()",
+   "sample_weight": {
+    "data": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "shared_seed": null,
+   "y": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  }
+ ],
+ "other": {
+  "default_repr": "DummyClassifier()",
+  "not_fitted": {
+   "error": {
+    "class": "NotFittedError",
+    "message": "This DummyClassifier instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+   },
+   "result": null,
+   "warnings": []
+  },
+  "parameter_errors": {
+   "random_state_negative": {
+    "error": {
+     "class": "InvalidParameterError",
+     "message": "The 'random_state' parameter of DummyClassifier must be an int in the range [0, 4294967295], an instance of 'numpy.random.mtrand.RandomState' or None. Got -1 instead."
+    },
+    "params": {
+     "random_state": -1
+    },
+    "result": null,
+    "warnings": []
+   },
+   "random_state_str": {
+    "error": {
+     "class": "InvalidParameterError",
+     "message": "The 'random_state' parameter of DummyClassifier must be an int in the range [0, 4294967295], an instance of 'numpy.random.mtrand.RandomState' or None. Got 'a' instead."
+    },
+    "params": {
+     "random_state": "a"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "strategy": {
+    "error": {
+     "class": "InvalidParameterError",
+     "message": "The 'strategy' parameter of DummyClassifier must be a str among {'constant', 'most_frequent', 'prior', 'stratified', 'uniform'}. Got 'foo' instead."
+    },
+    "params": {
+     "strategy": "foo"
+    },
+    "result": null,
+    "warnings": []
+   }
+  },
+  "shared_repr": "DummyClassifier(random_state=RandomState(MT19937))",
+  "x_y_length": {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 2]"
+   },
+   "result": null,
+   "warnings": []
+  }
+ },
+ "sklearn_version": "1.9.1"
+}
