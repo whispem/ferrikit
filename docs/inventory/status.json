@@ -5,9 +5,9 @@
   "status": "in_progress"
  },
  "sklearn.base.ClassifierMixin": {
-  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with accuracy_score in the metrics brick.",
-  "rust_equivalent": "ferrikit_core::Tags::classifier_mixin",
-  "status": "in_progress"
+  "notes": "score with accuracy_score and the tag changes of __sklearn_tags__, compared with scikit-learn 1.9.1 through DummyClassifier in crates/ferrikit-linear/tests/sklearn_dummy_classifier.rs.",
+  "rust_equivalent": "ferrikit_metrics::classifier_score",
+  "status": "functionally_implemented"
  },
  "sklearn.base.ClusterMixin": {
   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_predict comes with the capability traits.",
@@ -67,6 +67,11 @@
  "sklearn.callback": {
   "notes": "Experimental callback API (SLEP023) with a minimal implementation in the reference version. Deferred until the API is stable upstream.",
   "status": "unsupported"
+ },
+ "sklearn.dummy.DummyClassifier": {
+  "notes": "most_frequent, prior, stratified, uniform and constant strategies, sample weights, multi-output targets, integer, float, boolean and string labels, predict, predict_proba, predict_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_dummy_classifier.rs, including random draws for integer and shared random states, errors and warnings. Labels have one Rust type per classifier, where scikit-learn accepts any dtype and object arrays. Not implemented: sparse input, feature_names_in_ and metadata routing. Parameters are checked by set_params instead of fit.",
+  "rust_equivalent": "ferrikit_linear::dummy::DummyClassifier",
+  "status": "functionally_implemented"
  },
  "sklearn.dummy.DummyRegressor": {
   "notes": "mean, median, quantile and constant strategies, sample weights, multi-output targets, predict with return_std and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_dummy_regressor.rs, including errors and warnings. Targets are f32 or f64; scikit-learn also accepts integer targets. An int given to constant is stored as a float. Not implemented: sparse input, feature_names_in_ and metadata routing. The strategy is checked by set_params instead of fit.",

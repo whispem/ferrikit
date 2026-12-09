@@ -28,6 +28,15 @@ and this project adheres to
 - `regressor_score`, the `score` method of `RegressorMixin`.
 - `ferrikit-linear` crate with `DummyRegressor`, exposed as
   `ferrikit::dummy`.
+- `RandomState::binomial` and `RandomState::multinomial`, reproducing the
+  NumPy streams.
+- `ParamValue::RandomState`, so that a shared `RandomState` can be passed
+  as a parameter, and `Label` conversions to and from parameter values.
+- `PredictProba` capability trait and `Probabilities`, exposed under
+  `ferrikit::base`.
+- `classifier_score`, the `score` method of `ClassifierMixin`.
+- `DummyClassifier` with every strategy, `predict_proba`,
+  `predict_log_proba` and `score`.
 
 ### Changed
 

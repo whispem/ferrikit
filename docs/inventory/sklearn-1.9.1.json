@@ -541,7 +541,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with accuracy_score in the metrics brick.",
+   "notes": "score with accuracy_score and the tag changes of __sklearn_tags__, compared with scikit-learn 1.9.1 through DummyClassifier in crates/ferrikit-linear/tests/sklearn_dummy_classifier.rs.",
    "parameters": [
     {
      "default": null,
@@ -557,9 +557,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": "ferrikit_core::Tags::classifier_mixin",
+   "rust_equivalent": "ferrikit_metrics::classifier_score",
    "section": null,
-   "status": "in_progress",
+   "status": "functionally_implemented",
    "summary": "Mixin class for all classifiers in scikit-learn.",
    "symbol": "ClassifierMixin"
   },
@@ -17708,7 +17708,7 @@
     }
    ],
    "module": "sklearn.dummy",
-   "notes": "",
+   "notes": "most_frequent, prior, stratified, uniform and constant strategies, sample weights, multi-output targets, integer, float, boolean and string labels, predict, predict_proba, predict_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_dummy_classifier.rs, including random draws for integer and shared random states, errors and warnings. Labels have one Rust type per classifier, where scikit-learn accepts any dtype and object arrays. Not implemented: sparse input, feature_names_in_ and metadata routing. Parameters are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "'prior'",
@@ -17730,9 +17730,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::dummy::DummyClassifier",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "DummyClassifier makes predictions that ignore the input features.",
    "symbol": "DummyClassifier"
   },
