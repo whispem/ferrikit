@@ -1,4 +1,4 @@
-//! Baseline estimators, as `sklearn.dummy`.
+//! `sklearn.dummy.DummyRegressor`.
 
 use ferrikit_core::validation::{
     CheckOptions, check_array_1d_or_2d, check_consistent_length, check_is_fitted,
