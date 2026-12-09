@@ -1,0 +1,206 @@
+# Architecture
+
+Status: accepted.
+
+## Toolchain
+
+- Rust edition 2024.
+- Minimum supported Rust version: 1.97. The toolchain is pinned to 1.97.0 in
+  `rust-toolchain.toml` so that local runs and CI use the same compiler.
+- All builds and tests use `--locked`.
+
+## Runtime constraints
+
+- The library is pure Rust. No C, C++, Fortran, Cython or Python code is
+  needed to build or run it.
+- BLAS and LAPACK bindings are excluded for this reason. Linear algebra comes
+  from a pure Rust crate.
+- Python is used only by development tools: the inventory generator and the
+  scripts that produce reference fixtures for differential tests.
+
+## Workspace
+
+The workspace groups scikit-learn modules by dependency, not one crate per
+module. A crate is created when its first brick starts. Empty crates are not
+created in advance.
+
+| Crate | scikit-learn modules |
+|---|---|
+| `ferrikit` | Facade. Re-exports every module under its scikit-learn name. |
+| `ferrikit-core` | `base`, `exceptions`, configuration, `utils` (validation, tags, multiclass utilities), random state, data types |
+| `ferrikit-numeric` | Linear algebra adapters, optimisers (L-BFGS, coordinate descent, line search), special functions, statistics |
+| `ferrikit-metrics` | `metrics` |
+| `ferrikit-model-selection` | `model_selection` |
+| `ferrikit-compose` | `pipeline`, `compose`, `multiclass`, `multioutput`, `frozen` |
+| `ferrikit-preprocessing` | `preprocessing`, `impute`, `feature_selection`, `feature_extraction` |
+| `ferrikit-linear` | `linear_model`, `svm`, `kernel_ridge`, `discriminant_analysis`, `isotonic`, `dummy`, `calibration` |
+| `ferrikit-tree` | `tree`, `ensemble` |
+| `ferrikit-neighbors` | `neighbors`, `semi_supervised` |
+| `ferrikit-cluster` | `cluster`, `mixture`, `covariance` |
+| `ferrikit-decomposition` | `decomposition`, `manifold`, `cross_decomposition`, `random_projection`, `kernel_approximation`, `gaussian_process` |
+| `ferrikit-neural-network` | `neural_network` |
+| `ferrikit-inspection` | `inspection` |
+| `ferrikit-datasets` | `datasets` |
+| `ferrikit-testing` | Test helpers: tolerance assertions, fixture loading. Not published. |
+
+Dependency rules:
+
+- Every crate may depend on `ferrikit-core` and `ferrikit-numeric`.
+- Algorithm crates do not depend on each other, except where scikit-learn
+  does (for example `ensemble` on `tree`). Each exception is listed in the
+  crate manifest description.
+- `ferrikit-compose` and `ferrikit-model-selection` work on trait objects and
+  do not depend on algorithm crates.
+- Only the facade depends on every crate.
+
+The grouping can change before 1.0.0 if a dependency makes it wrong. Such a
+change is recorded in this document.
+
+## Estimator model
+
+scikit-learn estimators are mutable objects: `fit` stores the fitted state in
+the estimator, and `clone` copies only the parameters. Meta-estimators
+(`Pipeline`, `GridSearchCV`, `ColumnTransformer`) set parameters by name and
+fit estimators whose type is known only at runtime.
+
+ferrikit keeps this model:
+
+- An estimator is a struct with public parameter fields and a private fitted
+  state (`Option<Fitted>`).
+- `fit(&mut self, ...) -> Result<&mut Self>` replaces the fitted state.
+- Methods that need a fitted state return `Error::NotFitted` when it is
+  absent. Fitted attributes are read through methods that return the same
+  error.
+- `clone_unfitted()` returns a copy with the same parameters and no fitted
+  state, as `sklearn.base.clone` does.
+- Parameters are also reachable by name through `get_params` and
+  `set_params`, with a `ParamValue` enum. This is required by grid search and
+  by nested parameter names such as `svc__C`.
+- Capabilities are traits: `Fit`, `Predict`, `PredictProba`,
+  `DecisionFunction`, `Transform`, `InverseTransform`, `Score`,
+  `PartialFit`, and so on. Each trait is object safe so that meta-estimators
+  can hold `Box<dyn ...>`.
+- Estimator tags (`__sklearn_tags__`) are a `Tags` struct returned by every
+  estimator.
+
+A typestate design (one type before fitting, one after) was considered and
+rejected: it does not support setting parameters by name on estimators of
+unknown type, which grid search and pipelines need.
+
+## Data
+
+- Dense arrays use `ndarray`. Inputs are views (`ArrayView1`, `ArrayView2`).
+  Outputs are owned arrays.
+- Floating-point code is generic over a sealed `Float` trait implemented for
+  `f32` and `f64`, because scikit-learn preserves `float32` for many
+  estimators. Where scikit-learn converts to `float64`, ferrikit does the
+  same.
+- Missing values are `NaN`, as in scikit-learn.
+- Sparse inputs use a CSR and CSC type defined in `ferrikit-core`. The choice
+  between an own type and the `sprs` crate is made in the first brick that
+  needs sparse data.
+- Class labels are generic over a `Label` trait (`Clone + Eq + Hash + Ord`),
+  so that integer and string labels work. `classes_` is sorted, as in
+  scikit-learn.
+- Heterogeneous tabular input (columns of different types, as in a pandas
+  DataFrame) is needed by `ColumnTransformer` and the categorical encoders.
+  Its representation is decided in the first brick that needs it.
+
+## Numerical libraries
+
+| Need | Choice | Reason |
+|---|---|---|
+| Arrays | `ndarray` 0.17 | Standard n-dimensional array type in Rust; views and slicing; MIT or Apache-2.0 |
+| Linear algebra | `faer` 0.24 | Pure Rust decompositions (Cholesky, LU, QR, SVD, eigen); MIT |
+| Array interop | `faer-ext` 0.8 with the `ndarray` feature | Views between `ndarray` and `faer`; MIT |
+| Parallelism | `rayon` 1 | Work stealing; also used by `faer` |
+| Errors | `thiserror` 2 | Derives `std::error::Error` without runtime cost |
+| Serialization | `serde` 1, optional feature | Saving fitted models |
+| Property tests | `proptest` 1, dev only | Shrinking of failing inputs |
+| Benchmarks | `criterion` 0.8, dev only | Statistical measurement; added with the first benchmark |
+
+Rejected:
+
+- `ndarray-linalg`: depends on LAPACK.
+- `nalgebra`: oriented to small fixed-size matrices; slower on large dense
+  decompositions than `faer`.
+- `linfa`: a different API and scope; ferrikit needs its own estimator model.
+
+`faer-ext` converts `ndarray` views to `faer` views. The conversion is
+done in `ferrikit-numeric`. The absence of copies for standard and Fortran
+layouts is verified by tests in the first linear algebra brick.
+
+## Random numbers
+
+scikit-learn draws random numbers with NumPy `RandomState` (MT19937 and the
+legacy distribution algorithms). NumPy froze the `RandomState` stream under
+NEP 19.
+
+Decision: ferrikit implements MT19937 and the legacy `RandomState` methods
+used by scikit-learn (uniform floats, bounded integers, permutation, shuffle,
+normal and the other distributions needed by estimators), with the same
+seeding.
+
+Reason: with the same seed, `train_test_split`, `KFold(shuffle=True)`,
+`KMeans` initialisation and the other randomised steps give the same results
+as scikit-learn. Differential tests of randomised estimators become exact
+comparisons instead of statistical ones.
+
+Cost: about a dozen generation algorithms to port and test against NumPy
+output. Each method is tested on fixtures produced by NumPy.
+
+`random_state` accepts `None`, an integer seed or a shared `RandomState`, as
+in scikit-learn. `None` seeds from the operating system and is not
+reproducible, as in scikit-learn.
+
+## Errors and warnings
+
+- One error enum in `ferrikit-core`, with variants that correspond to
+  scikit-learn exception classes: `InvalidParameter`, `InvalidInput`,
+  `Type`, `NotFitted`, `Unsupported`, and others as needed.
+- `Unsupported` is returned by every option or method that is not
+  implemented. It names the symbol and the option.
+- Warnings (`ConvergenceWarning`, `DataConversionWarning`, and others) are
+  values of a `Warning` enum. They are sent to a sink set in the global
+  configuration. The default sink stores them so that tests can assert on
+  them.
+
+## Configuration
+
+`set_config`, `get_config` and `config_context` map to a thread-local
+configuration with a scope guard. Rayon worker threads receive the
+configuration of the calling thread.
+
+## Parallelism
+
+- `n_jobs` maps to a rayon thread pool. Parallelism is enabled by the default
+  `parallel` feature and can be disabled.
+- Results must not depend on the number of threads. Reductions that would
+  depend on it are done in a fixed order.
+
+## Differential tests
+
+- `tools/oracle/` contains Python scripts that run scikit-learn 1.9.1 on fixed
+  inputs and write the results to `tests/fixtures/` as JSON. Floats are
+  written with shortest round-trip representation.
+- Fixtures are committed. The Rust test suite reads them and does not need
+  Python.
+- CI regenerates the fixtures and checks that they are unchanged.
+
+## CI
+
+GitHub Actions on every push and pull request:
+
+- `cargo fmt --all --check`
+- `cargo clippy --workspace --all-targets --locked -- -D warnings`
+- `cargo test --workspace --all-targets --locked`
+- `cargo doc --workspace --no-deps --locked` with `-D warnings`
+- regeneration of the inventory, checked against the committed files
+
+## Open decisions
+
+| Decision | Settled in |
+|---|---|
+| Sparse matrix type: own type or `sprs` | First brick with sparse input |
+| Representation of heterogeneous tabular data | First brick with `ColumnTransformer` or categorical encoders |
+| Format of saved models | First release that offers serialization |
