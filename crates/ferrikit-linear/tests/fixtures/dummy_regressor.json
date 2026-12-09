@@ -1,0 +1,2484 @@
+{
+ "cases": [
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "mean",
+   "params": {},
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3.0833333333333335,
+       3.0833333333333335,
+       3.0833333333333335
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.0,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.0833333333333335
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "mean_weighted",
+   "params": {},
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       4.266666666666667,
+       4.266666666666667,
+       4.266666666666667
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor()",
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     0.0,
+     3.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": 0.0,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      4.266666666666667
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "mean_float32",
+   "params": {},
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3.0833332538604736,
+       3.0833332538604736,
+       3.0833332538604736
+      ],
+      "dtype": "float32",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.0,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.0833332538604736
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float32",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "median_even",
+   "params": {
+    "strategy": "median"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       2.5,
+       2.5,
+       2.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(strategy='median')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -0.036323202372127605,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      2.5
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "median_odd",
+   "params": {
+    "strategy": "median"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3.0,
+       3.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(strategy='median')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -0.008211678832116931,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    5,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "median_weighted",
+   "params": {
+    "strategy": "median"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3.0,
+       3.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(strategy='median')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     0.0,
+     3.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": -0.09294541709577753,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "median_weighted_ties",
+   "params": {
+    "strategy": "median"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       2.0,
+       2.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(strategy='median')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": -0.19999999999999996,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      2.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     4.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_0",
+   "params": {
+    "quantile": 0.0,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       -1.0,
+       -1.0,
+       -1.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=0.0, strategy='quantile')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -1.779836916234248,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      -1.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_25",
+   "params": {
+    "quantile": 0.25,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       1.625,
+       1.625,
+       1.625
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=0.25, strategy='quantile')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -0.22702001482579703,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      1.625
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_07",
+   "params": {
+    "quantile": 0.07,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       -0.12499999999999989,
+       -0.12499999999999989,
+       -0.12499999999999989
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=0.07, strategy='quantile')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -1.098776871756857,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      -0.12499999999999989
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_90",
+   "params": {
+    "quantile": 0.9,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       6.5,
+       6.5,
+       6.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=0.9, strategy='quantile')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -1.2461082283172722,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      6.5
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_1",
+   "params": {
+    "quantile": 1.0,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       9.0,
+       9.0,
+       9.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=1.0, strategy='quantile')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -3.7368421052631584,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      9.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_weighted",
+   "params": {
+    "quantile": 0.3,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       2.0,
+       2.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=0.3, strategy='quantile')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     0.0,
+     3.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": -0.29763130792996906,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      2.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_weighted_0",
+   "params": {
+    "quantile": 0.0,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       -1.0,
+       -1.0,
+       -1.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=0.0, strategy='quantile')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     0.0,
+     3.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": -1.6068486096807413,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      -1.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant",
+   "params": {
+    "constant": 2.5,
+    "strategy": "constant"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       2.5,
+       2.5,
+       2.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(constant=2.5, strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -0.036323202372127605,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      2.5
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant_int",
+   "params": {
+    "constant": 3,
+    "strategy": "constant"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3,
+       3,
+       3
+      ],
+      "dtype": "int64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(constant=3, strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -0.000741289844329307,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "multi_mean",
+   "params": {},
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3.75,
+       15.0,
+       3.75,
+       15.0,
+       3.75,
+       15.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.0,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.75,
+      15.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      2
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 2
+   },
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     10.0,
+     2.0,
+     30.0,
+     4.0,
+     20.0,
+     8.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "multi_median",
+   "params": {
+    "strategy": "median"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3.0,
+       15.0,
+       3.0,
+       15.0,
+       3.0,
+       15.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(strategy='median')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -0.03913043478260869,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.0,
+      15.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      2
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 2
+   },
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     10.0,
+     2.0,
+     30.0,
+     4.0,
+     20.0,
+     8.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "multi_quantile_weighted",
+   "params": {
+    "quantile": 0.6,
+    "strategy": "quantile"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       4.0,
+       20.0,
+       4.0,
+       20.0,
+       4.0,
+       20.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(quantile=0.6, strategy='quantile')",
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "score": {
+    "error": null,
+    "result": -0.16891891891891897,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      4.0,
+      20.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      2
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 2
+   },
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     10.0,
+     2.0,
+     30.0,
+     4.0,
+     20.0,
+     8.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "multi_constant",
+   "params": {
+    "constant": [
+     1.0,
+     -2.0
+    ],
+    "strategy": "constant"
+   },
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       1.0,
+       -2.0,
+       1.0,
+       -2.0,
+       1.0,
+       -2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor(constant=[1.0, -2.0], strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": -1.6820869565217391,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      1.0,
+      -2.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      2
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 2
+   },
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     10.0,
+     2.0,
+     30.0,
+     4.0,
+     20.0,
+     8.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "column_target",
+   "params": {},
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       3.0,
+       3.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": 0.0,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      3.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    3,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     2.0,
+     6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 2,
+   "name": "single_sample",
+   "params": {},
+   "predict": {
+    "error": null,
+    "result": {
+     "prediction": {
+      "data": [
+       4.0,
+       4.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2
+      ]
+     },
+     "std": {
+      "data": [
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2
+      ]
+     }
+    },
+    "warnings": []
+   },
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "score": {
+    "error": null,
+    "result": "nan",
+    "warnings": [
+     {
+      "category": "UndefinedMetricWarning",
+      "message": "R^2 score is not well-defined with less than two samples."
+     }
+    ]
+   },
+   "state": {
+    "constant": {
+     "data": [
+      4.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      1
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    1,
+    2
+   ],
+   "y": {
+    "data": [
+     4.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     1
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "When using `strategy='quantile', you have to specify the desired quantile in the range [0, 1]."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_missing",
+   "params": {
+    "strategy": "quantile"
+   },
+   "repr": "DummyRegressor(strategy='quantile')",
+   "sample_weight": null,
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "InvalidParameterError",
+     "message": "The 'quantile' parameter of DummyRegressor must be a float in the range [0.0, 1.0] or None. Got 1.5 instead."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "quantile_out_of_range",
+   "params": {
+    "quantile": 1.5,
+    "strategy": "quantile"
+   },
+   "repr": "DummyRegressor(quantile=1.5, strategy='quantile')",
+   "sample_weight": null,
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "TypeError",
+     "message": "Constant target value has to be specified when the constant strategy is used."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant_missing",
+   "params": {
+    "strategy": "constant"
+   },
+   "repr": "DummyRegressor(strategy='constant')",
+   "sample_weight": null,
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "InvalidParameterError",
+     "message": "The 'constant' parameter of DummyRegressor must be a float in the range (-inf, inf), an array-like or None. Got inf instead."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant_infinite",
+   "params": {
+    "constant": "inf",
+    "strategy": "constant"
+   },
+   "repr": "DummyRegressor(constant=inf, strategy='constant')",
+   "sample_weight": null,
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "IndexError",
+     "message": "tuple index out of range"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant_scalar_multi",
+   "params": {
+    "constant": 1.0,
+    "strategy": "constant"
+   },
+   "repr": "DummyRegressor(constant=1.0, strategy='constant')",
+   "sample_weight": null,
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     10.0,
+     2.0,
+     30.0,
+     4.0,
+     20.0,
+     8.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Constant target value should have shape (2, 1)."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant_wrong_length",
+   "params": {
+    "constant": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "strategy": "constant"
+   },
+   "repr": "DummyRegressor(constant=[1.0, 2.0, 3.0], strategy='constant')",
+   "sample_weight": null,
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     10.0,
+     2.0,
+     30.0,
+     4.0,
+     20.0,
+     8.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": null,
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant_list_single_output",
+   "params": {
+    "constant": [
+     1.0,
+     2.0
+    ],
+    "strategy": "constant"
+   },
+   "predict": {
+    "error": {
+     "class": "ValueError",
+     "message": "could not broadcast input array from shape (1,2) into shape (3,1)"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "repr": "DummyRegressor(constant=[1.0, 2.0], strategy='constant')",
+   "sample_weight": null,
+   "score": {
+    "error": {
+     "class": "ValueError",
+     "message": "could not broadcast input array from shape (1,2) into shape (6,1)"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "state": {
+    "constant": {
+     "data": [
+      1.0,
+      2.0
+     ],
+     "dtype": "float64",
+     "shape": [
+      1,
+      2
+     ]
+    },
+    "n_features_in": 2,
+    "n_outputs": 1
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Input contains NaN."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "constant_list_nan",
+   "params": {
+    "constant": [
+     1.0,
+     "nan"
+    ],
+    "strategy": "constant"
+   },
+   "repr": "DummyRegressor(constant=[1.0, nan], strategy='constant')",
+   "sample_weight": null,
+   "x_shape": [
+    4,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     10.0,
+     2.0,
+     30.0,
+     4.0,
+     20.0,
+     8.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Input y contains NaN."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "nan_target",
+   "params": {},
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "x_shape": [
+    3,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     "nan",
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Found array with 0 sample(s) (shape=(0,)) while a minimum of 1 is required."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "empty_target",
+   "params": {},
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "x_shape": [
+    0,
+    2
+   ],
+   "y": {
+    "data": [],
+    "dtype": "float64",
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Found array with dim 3, while dim <= 2 is required."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "cube_target",
+   "params": {},
+   "repr": "DummyRegressor()",
+   "sample_weight": null,
+   "x_shape": [
+    2,
+    2
+   ],
+   "y": {
+    "data": [
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Found input variables with inconsistent numbers of samples: [6, 6, 2]"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "weights_length",
+   "params": {},
+   "repr": "DummyRegressor()",
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Sample weights must contain at least one non-zero number."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "weights_zero",
+   "params": {},
+   "repr": "DummyRegressor()",
+   "sample_weight": {
+    "data": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ZeroDivisionError",
+     "message": "Weights sum to zero, can't be normalized"
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "weights_sum_zero",
+   "params": {},
+   "repr": "DummyRegressor()",
+   "sample_weight": {
+    "data": [
+     1.0,
+     -1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "x_shape": [
+    2,
+    2
+   ],
+   "y": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "fit": {
+    "error": {
+     "class": "ValueError",
+     "message": "Input sample_weight contains NaN."
+    },
+    "result": null,
+    "warnings": []
+   },
+   "n_test": 3,
+   "name": "weights_nan",
+   "params": {},
+   "repr": "DummyRegressor()",
+   "sample_weight": {
+    "data": [
+     1.0,
+     "nan",
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   },
+   "x_shape": [
+    6,
+    2
+   ],
+   "y": {
+    "data": [
+     3.0,
+     -1.0,
+     4.0,
+     1.5,
+     9.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     6
+    ]
+   }
+  }
+ ],
+ "other": {
+  "default_repr": "DummyRegressor()",
+  "get_params": {
+   "constant": null,
+   "quantile": 0.3,
+   "strategy": "quantile"
+  },
+  "not_fitted": {
+   "error": {
+    "class": "NotFittedError",
+    "message": "This DummyRegressor instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+   },
+   "result": null,
+   "warnings": []
+  },
+  "unknown_strategy": {
+   "error": {
+    "class": "InvalidParameterError",
+    "message": "The 'strategy' parameter of DummyRegressor must be a str among {'constant', 'mean', 'median', 'quantile'}. Got 'foo' instead."
+   },
+   "result": null,
+   "warnings": []
+  },
+  "x_y_length": {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 2]"
+   },
+   "result": null,
+   "warnings": []
+  }
+ },
+ "sklearn_version": "1.9.1"
+}
