@@ -23,7 +23,7 @@ ferrikit-testing = { path = "crates/ferrikit-testing" }
 getrandom = "0.4"
 ndarray = { version = "0.17", default-features = false, features = ["std"] }
 num-traits = "0.2"
-serde_json = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
 thiserror = "2"
 
 [workspace.lints.rust]

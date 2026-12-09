@@ -1,0 +1,3568 @@
+{
+ "check_random_state_int": {
+  "data": [
+   0.5507979025745755,
+   0.7081478226181048,
+   0.2909047389129443,
+   0.510827605197663
+  ],
+  "shape": [
+   4
+  ]
+ },
+ "error_calls": [
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "low >= high"
+   },
+   "kwargs": {
+    "high": 5,
+    "low": 5
+   },
+   "method": "randint",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "high <= 0"
+   },
+   "kwargs": {
+    "low": 0
+   },
+   "method": "randint",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "low >= high"
+   },
+   "kwargs": {
+    "high": 1,
+    "low": 3
+   },
+   "method": "randint",
+   "result": null
+  },
+  {
+   "error": null,
+   "kwargs": {
+    "high": 0,
+    "low": 0,
+    "size": [
+     0
+    ]
+   },
+   "method": "randint",
+   "result": {
+    "data": [],
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "scale < 0"
+   },
+   "kwargs": {
+    "loc": 0.0,
+    "scale": -1.0
+   },
+   "method": "normal",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "scale < 0"
+   },
+   "kwargs": {
+    "loc": 0.0,
+    "scale": -0.0
+   },
+   "method": "normal",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "OverflowError",
+    "message": "Range exceeds valid bounds"
+   },
+   "kwargs": {
+    "high": 1e+308,
+    "low": -1e+308
+   },
+   "method": "uniform",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "a must be greater than 0 unless no samples are taken"
+   },
+   "kwargs": {
+    "a": 0,
+    "size": [
+     2
+    ]
+   },
+   "method": "choice",
+   "result": null
+  },
+  {
+   "error": null,
+   "kwargs": {
+    "a": 0,
+    "size": [
+     0
+    ]
+   },
+   "method": "choice",
+   "result": {
+    "data": [],
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Cannot take a larger sample than population when 'replace=False'"
+   },
+   "kwargs": {
+    "a": 3,
+    "replace": false,
+    "size": [
+     4
+    ]
+   },
+   "method": "choice",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "'a' and 'p' must have same size"
+   },
+   "kwargs": {
+    "a": 3,
+    "p": [
+     0.5,
+     0.5
+    ]
+   },
+   "method": "choice",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "probabilities are not non-negative"
+   },
+   "kwargs": {
+    "a": 3,
+    "p": [
+     0.5,
+     0.6,
+     -0.1
+    ]
+   },
+   "method": "choice",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "probabilities do not sum to 1"
+   },
+   "kwargs": {
+    "a": 3,
+    "p": [
+     0.5,
+     0.2,
+     0.2
+    ]
+   },
+   "method": "choice",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "probabilities contain NaN"
+   },
+   "kwargs": {
+    "a": 3,
+    "p": [
+     "nan",
+     0.5,
+     0.5
+    ]
+   },
+   "method": "choice",
+   "result": null
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Fewer non-zero entries in p than size"
+   },
+   "kwargs": {
+    "a": 3,
+    "p": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "replace": false,
+    "size": [
+     3
+    ]
+   },
+   "method": "choice",
+   "result": null
+  },
+  {
+   "error": null,
+   "kwargs": {},
+   "method": "random_sample",
+   "result": 0.07630828937395717
+  }
+ ],
+ "numpy_version": "2.5.5",
+ "scenarios": [
+  {
+   "calls": [
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.5488135039273248
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       2,
+       3
+      ]
+     },
+     "method": "random_sample",
+     "result": {
+      "data": [
+       0.7151893663724195,
+       0.6027633760716439,
+       0.5448831829968969,
+       0.4236547993389047,
+       0.6458941130666561,
+       0.4375872112626925
+      ],
+      "shape": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 1.2661185298577784
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": -0.5058765397605117
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 2.5452007784710537
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       5
+      ]
+     },
+     "method": "standard_normal",
+     "result": {
+      "data": [
+       1.0808119130554454,
+       0.48431215412066475,
+       0.5791404787067285,
+       -0.18158257273119596,
+       1.4102046311312142
+      ],
+      "shape": [
+       5
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": 1.5,
+      "scale": 2.0,
+      "size": [
+       4
+      ]
+     },
+     "method": "normal",
+     "result": {
+      "data": [
+       0.7510566180395876,
+       2.0503966311526405,
+       -0.42150922346757613,
+       2.2538539499905657
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": -1.0,
+      "scale": 0.5
+     },
+     "method": "normal",
+     "result": -0.9832805357456857
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 3.0,
+      "low": -1.0,
+      "size": [
+       3
+      ]
+     },
+     "method": "uniform",
+     "result": {
+      "data": [
+       0.6586477599620943,
+       0.05822244841850788,
+       2.0969347577368667
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5.0,
+      "low": 2.0
+     },
+     "method": "uniform",
+     "result": 3.3684509966496456
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "low": 10
+     },
+     "method": "randint",
+     "result": 2
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5,
+      "low": -5,
+      "size": [
+       6
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       -5,
+       -5,
+       -1,
+       0,
+       0,
+       1
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 8589934592,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       2649711348,
+       8348334415,
+       2928395881
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 4294967296,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       1932520490,
+       1544074682,
+       2633087519
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 9223372036854775807,
+      "low": -9223372036854775808,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       -1161555450148138751,
+       3645652083327791079
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 6,
+      "low": 5,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       5,
+       5
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "x": 10
+     },
+     "method": "permutation",
+     "result": {
+      "data": [
+       4,
+       1,
+       5,
+       0,
+       7,
+       2,
+       8,
+       6,
+       3,
+       9
+      ],
+      "shape": [
+       10
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "n": 8
+     },
+     "method": "shuffle",
+     "result": {
+      "data": [
+       7,
+       6,
+       3,
+       0,
+       2,
+       1,
+       4,
+       5
+      ],
+      "shape": [
+       8
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       4,
+       4,
+       3
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 10,
+      "replace": false,
+      "size": [
+       4
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       7,
+       5,
+       1,
+       2
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "p": [
+       0.1,
+       0.2,
+       0.3,
+       0.15,
+       0.25
+      ],
+      "size": [
+       6
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       3,
+       1,
+       1,
+       2,
+       4,
+       0
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 6,
+      "p": [
+       0.05,
+       0.4,
+       0.0,
+       0.25,
+       0.2,
+       0.1
+      ],
+      "replace": false,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       4,
+       1,
+       5
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5
+     },
+     "method": "choice",
+     "result": 2
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 4,
+      "size": [
+       2,
+       2
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       2,
+       1,
+       0,
+       3
+      ],
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.4511592145209281
+    }
+   ],
+   "seed": 0
+  },
+  {
+   "calls": [
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.3745401188473625
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       2,
+       3
+      ]
+     },
+     "method": "random_sample",
+     "result": {
+      "data": [
+       0.9507143064099162,
+       0.7319939418114051,
+       0.5986584841970366,
+       0.15601864044243652,
+       0.15599452033620265,
+       0.05808361216819946
+      ],
+      "shape": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 0.2790412922001377
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 1.0105152848065264
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": -0.580878134023515
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       5
+      ]
+     },
+     "method": "standard_normal",
+     "result": {
+      "data": [
+       -0.5251698071781478,
+       -0.5713801657541415,
+       -0.9240828377471049,
+       -2.6125490126936013,
+       0.9503696823969031
+      ],
+      "shape": [
+       5
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": 1.5,
+      "scale": 2.0,
+      "size": [
+       4
+      ]
+     },
+     "method": "normal",
+     "result": {
+      "data": [
+       3.1328901619026546,
+       -1.5477519952317218,
+       0.643907871647531,
+       0.015186325761655128
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": -1.0,
+      "scale": 0.5
+     },
+     "method": "normal",
+     "result": -1.3516719008537037
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 3.0,
+      "low": -1.0,
+      "size": [
+       3
+      ]
+     },
+     "method": "uniform",
+     "result": {
+      "data": [
+       2.1407038455720544,
+       -0.20130487136656106,
+       1.0569377536544464
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5.0,
+      "low": 2.0
+     },
+     "method": "uniform",
+     "result": 3.7772437065861273
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "low": 10
+     },
+     "method": "randint",
+     "result": 2
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5,
+      "low": -5,
+      "size": [
+       6
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       -1,
+       -3,
+       1,
+       -1,
+       3,
+       1
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 8589934592,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       8370399619,
+       4147358011,
+       7767007473
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 4294967296,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       1655351289,
+       1308306184,
+       68574553
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 9223372036854775807,
+      "low": -9223372036854775808,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       -7421639491483608191,
+       3398499539507992667
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 6,
+      "low": 5,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       5,
+       5
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "x": 10
+     },
+     "method": "permutation",
+     "result": {
+      "data": [
+       4,
+       8,
+       1,
+       3,
+       0,
+       5,
+       2,
+       9,
+       7,
+       6
+      ],
+      "shape": [
+       10
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "n": 8
+     },
+     "method": "shuffle",
+     "result": {
+      "data": [
+       2,
+       0,
+       4,
+       7,
+       6,
+       5,
+       1,
+       3
+      ],
+      "shape": [
+       8
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       1,
+       3
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 10,
+      "replace": false,
+      "size": [
+       4
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       4,
+       2,
+       9,
+       0
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "p": [
+       0.1,
+       0.2,
+       0.3,
+       0.15,
+       0.25
+      ],
+      "size": [
+       6
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       4,
+       3,
+       2,
+       2,
+       4,
+       3
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 6,
+      "p": [
+       0.05,
+       0.4,
+       0.0,
+       0.25,
+       0.2,
+       0.1
+      ],
+      "replace": false,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       0,
+       3
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5
+     },
+     "method": "choice",
+     "result": 0
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 4,
+      "size": [
+       2,
+       2
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       3,
+       3,
+       3,
+       2
+      ],
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.8154614284548342
+    }
+   ],
+   "seed": 42
+  },
+  {
+   "calls": [
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.0976320289940138
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       2,
+       3
+      ]
+     },
+     "method": "random_sample",
+     "result": {
+      "data": [
+       0.9123828453026218,
+       0.78903530185164,
+       0.7800035981134678,
+       0.01793967398674523,
+       0.9695059322147525,
+       0.5931753493510109
+      ],
+      "shape": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 0.31595808265170017
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 0.03503916479349264
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": -1.741430868579208
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       5
+      ]
+     },
+     "method": "standard_normal",
+     "result": {
+      "data": [
+       -0.8494554052976473,
+       -1.4568655509538075,
+       -0.05015976554411699,
+       1.3189513595836415,
+       0.5647725776374815
+      ],
+      "shape": [
+       5
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": 1.5,
+      "scale": 2.0,
+      "size": [
+       4
+      ]
+     },
+     "method": "normal",
+     "result": {
+      "data": [
+       0.6178991167671497,
+       1.651534557020814,
+       2.081166817593666,
+       6.521920586473116
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": -1.0,
+      "scale": 0.5
+     },
+     "method": "normal",
+     "result": -0.35317026396015294
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 3.0,
+      "low": -1.0,
+      "size": [
+       3
+      ]
+     },
+     "method": "uniform",
+     "result": {
+      "data": [
+       0.9108260273463995,
+       2.149390863146123,
+       1.3658158337097976
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5.0,
+      "low": 2.0
+     },
+     "method": "uniform",
+     "result": 2.016388589659156
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "low": 10
+     },
+     "method": "randint",
+     "result": 8
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5,
+      "low": -5,
+      "size": [
+       6
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       2,
+       -5,
+       -2,
+       -1,
+       -5,
+       3
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 8589934592,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       5936002541,
+       3583706876,
+       4002974330
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 4294967296,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       2949132032,
+       2443646115,
+       952166906
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 9223372036854775807,
+      "low": -9223372036854775808,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       -4159877894191283762,
+       -7428099377788072385
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 6,
+      "low": 5,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       5,
+       5
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "x": 10
+     },
+     "method": "permutation",
+     "result": {
+      "data": [
+       1,
+       8,
+       6,
+       4,
+       7,
+       2,
+       9,
+       0,
+       5,
+       3
+      ],
+      "shape": [
+       10
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "n": 8
+     },
+     "method": "shuffle",
+     "result": {
+      "data": [
+       4,
+       7,
+       2,
+       6,
+       5,
+       3,
+       0,
+       1
+      ],
+      "shape": [
+       8
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       0,
+       2,
+       2
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 10,
+      "replace": false,
+      "size": [
+       4
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       9,
+       6,
+       4,
+       8
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "p": [
+       0.1,
+       0.2,
+       0.3,
+       0.15,
+       0.25
+      ],
+      "size": [
+       6
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       3,
+       0,
+       0,
+       1,
+       2,
+       2
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 6,
+      "p": [
+       0.05,
+       0.4,
+       0.0,
+       0.25,
+       0.2,
+       0.1
+      ],
+      "replace": false,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       3,
+       0
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5
+     },
+     "method": "choice",
+     "result": 0
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 4,
+      "size": [
+       2,
+       2
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       3,
+       1,
+       3,
+       1
+      ],
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.8010786441912623
+    }
+   ],
+   "seed": 4294967295
+  },
+  {
+   "calls": [
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.6098612722867289
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       2,
+       3
+      ]
+     },
+     "method": "random_sample",
+     "result": {
+      "data": [
+       0.8866970434146851,
+       0.47633673750662764,
+       0.8976583215326422,
+       0.02946595498664617,
+       0.9131728030153596,
+       0.5951966581621987
+      ],
+      "shape": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 0.10670669007642904
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 0.5634269246677858
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 0.05464262857623018
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       5
+      ]
+     },
+     "method": "standard_normal",
+     "result": {
+      "data": [
+       0.8861965714942933,
+       -0.13571676769371743,
+       0.2611708149858869,
+       1.2872017892669798,
+       -0.7580357913585402
+      ],
+      "shape": [
+       5
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": 1.5,
+      "scale": 2.0,
+      "size": [
+       4
+      ]
+     },
+     "method": "normal",
+     "result": {
+      "data": [
+       1.6821498324020823,
+       -0.5738610262697215,
+       2.106635269479156,
+       -0.8222073359066897
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": -1.0,
+      "scale": 0.5
+     },
+     "method": "normal",
+     "result": -1.009253884447427
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 3.0,
+      "low": -1.0,
+      "size": [
+       3
+      ]
+     },
+     "method": "uniform",
+     "result": {
+      "data": [
+       2.4726408830511297,
+       0.9044871956302805,
+       2.325913486764526
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5.0,
+      "low": 2.0
+     },
+     "method": "uniform",
+     "result": 4.591166263918438
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "low": 10
+     },
+     "method": "randint",
+     "result": 1
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5,
+      "low": -5,
+      "size": [
+       6
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       -4,
+       -1,
+       2,
+       3,
+       1,
+       4
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 8589934592,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       8033053221,
+       8216485063,
+       600538235
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 4294967296,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       3188614466,
+       1603651562,
+       2214366971
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 9223372036854775807,
+      "low": -9223372036854775808,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       4717143909496003567,
+       -4601069448444995907
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 6,
+      "low": 5,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       5,
+       5
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "x": 10
+     },
+     "method": "permutation",
+     "result": {
+      "data": [
+       8,
+       1,
+       3,
+       5,
+       7,
+       0,
+       6,
+       4,
+       2,
+       9
+      ],
+      "shape": [
+       10
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "n": 8
+     },
+     "method": "shuffle",
+     "result": {
+      "data": [
+       1,
+       2,
+       3,
+       5,
+       6,
+       0,
+       4,
+       7
+      ],
+      "shape": [
+       8
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       2,
+       4
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 10,
+      "replace": false,
+      "size": [
+       4
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       0,
+       5,
+       3,
+       4
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "p": [
+       0.1,
+       0.2,
+       0.3,
+       0.15,
+       0.25
+      ],
+      "size": [
+       6
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       0,
+       4,
+       0,
+       2,
+       4,
+       2
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 6,
+      "p": [
+       0.05,
+       0.4,
+       0.0,
+       0.25,
+       0.2,
+       0.1
+      ],
+      "replace": false,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       0,
+       1,
+       3
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5
+     },
+     "method": "choice",
+     "result": 4
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 4,
+      "size": [
+       2,
+       2
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       2,
+       1,
+       1
+      ],
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.43293898049190904
+    }
+   ],
+   "seed": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "calls": [
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.8444218515250481
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       2,
+       3
+      ]
+     },
+     "method": "random_sample",
+     "result": {
+      "data": [
+       0.7579544029403025,
+       0.420571580830845,
+       0.25891675029296335,
+       0.5112747213686085,
+       0.4049341374504143,
+       0.7837985890347726
+      ],
+      "shape": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": -0.2273894945612725
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": -1.911059786606765
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 0.8373746819778474
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       5
+      ]
+     },
+     "method": "standard_normal",
+     "result": {
+      "data": [
+       0.17108503873358996,
+       -1.8207210277572028,
+       0.039115202713815814,
+       0.6358822693825308,
+       1.3741888706148573
+      ],
+      "shape": [
+       5
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": 1.5,
+      "scale": 2.0,
+      "size": [
+       4
+      ]
+     },
+     "method": "normal",
+     "result": {
+      "data": [
+       2.195056156728899,
+       1.0767817253361425,
+       0.915542094507848,
+       2.7380619421698773
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": -1.0,
+      "scale": 0.5
+     },
+     "method": "normal",
+     "result": -0.7508546894829555
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 3.0,
+      "low": -1.0,
+      "size": [
+       3
+      ]
+     },
+     "method": "uniform",
+     "result": {
+      "data": [
+       1.735935727661765,
+       0.8885708618108534,
+       -0.5971951677265368
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5.0,
+      "low": 2.0
+     },
+     "method": "uniform",
+     "result": 3.302515506361351
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "low": 10
+     },
+     "method": "randint",
+     "result": 9
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5,
+      "low": -5,
+      "size": [
+       6
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       3,
+       -4,
+       -1,
+       1,
+       -2,
+       -2
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 8589934592,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       3457568186,
+       2356645542,
+       4355275944
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 4294967296,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       400599612,
+       3091108076,
+       3608164305
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 9223372036854775807,
+      "low": -9223372036854775808,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       -1866376244424922346,
+       5992332104098702288
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 6,
+      "low": 5,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       5,
+       5
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "x": 10
+     },
+     "method": "permutation",
+     "result": {
+      "data": [
+       9,
+       0,
+       3,
+       4,
+       6,
+       2,
+       7,
+       8,
+       5,
+       1
+      ],
+      "shape": [
+       10
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "n": 8
+     },
+     "method": "shuffle",
+     "result": {
+      "data": [
+       6,
+       1,
+       7,
+       5,
+       4,
+       0,
+       3,
+       2
+      ],
+      "shape": [
+       8
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       4,
+       2,
+       3
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 10,
+      "replace": false,
+      "size": [
+       4
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       8,
+       6,
+       7,
+       5
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "p": [
+       0.1,
+       0.2,
+       0.3,
+       0.15,
+       0.25
+      ],
+      "size": [
+       6
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       4
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 6,
+      "p": [
+       0.05,
+       0.4,
+       0.0,
+       0.25,
+       0.2,
+       0.1
+      ],
+      "replace": false,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       4,
+       3
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5
+     },
+     "method": "choice",
+     "result": 1
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 4,
+      "size": [
+       2,
+       2
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       0,
+       2,
+       0
+      ],
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.290329502402758
+    }
+   ],
+   "seed": [
+    0
+   ]
+  },
+  {
+   "calls": [
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.867898393018711
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       2,
+       3
+      ]
+     },
+     "method": "random_sample",
+     "result": {
+      "data": [
+       0.9148838731573538,
+       0.42691324373540374,
+       0.7719688154431992,
+       0.7242092129431082,
+       0.9312089972125469,
+       0.07330591732025493
+      ],
+      "shape": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": -0.17648173315323817
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": -1.4298237065183175
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "standard_normal",
+     "result": 1.7741449984357087
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "size": [
+       5
+      ]
+     },
+     "method": "standard_normal",
+     "result": {
+      "data": [
+       -1.9471491135024492,
+       -0.8498201135009854,
+       -0.6748399789044197,
+       -0.6726022773422756,
+       1.5387506327451521
+      ],
+      "shape": [
+       5
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": 1.5,
+      "scale": 2.0,
+      "size": [
+       4
+      ]
+     },
+     "method": "normal",
+     "result": {
+      "data": [
+       0.6944383352767118,
+       1.2727332437101717,
+       0.9202179327647622,
+       0.3563355007533746
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "loc": -1.0,
+      "scale": 0.5
+     },
+     "method": "normal",
+     "result": -0.6946095658207623
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 3.0,
+      "low": -1.0,
+      "size": [
+       3
+      ]
+     },
+     "method": "uniform",
+     "result": {
+      "data": [
+       1.9441294382672831,
+       0.6031285978434435,
+       1.2286201065986067
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5.0,
+      "low": 2.0
+     },
+     "method": "uniform",
+     "result": 4.446295692750956
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "low": 10
+     },
+     "method": "randint",
+     "result": 6
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 5,
+      "low": -5,
+      "size": [
+       6
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       4,
+       1,
+       4,
+       0,
+       4,
+       -5
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 8589934592,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       4856936248,
+       5390811406,
+       5653072005
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 4294967296,
+      "low": 0,
+      "size": [
+       3
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       3153956431,
+       3344813278,
+       3108636624
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 9223372036854775807,
+      "low": -9223372036854775808,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       8679016856730663362,
+       -4472206612677729256
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "high": 6,
+      "low": 5,
+      "size": [
+       2
+      ]
+     },
+     "method": "randint",
+     "result": {
+      "data": [
+       5,
+       5
+      ],
+      "shape": [
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "x": 10
+     },
+     "method": "permutation",
+     "result": {
+      "data": [
+       9,
+       4,
+       5,
+       8,
+       6,
+       2,
+       0,
+       3,
+       7,
+       1
+      ],
+      "shape": [
+       10
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "n": 8
+     },
+     "method": "shuffle",
+     "result": {
+      "data": [
+       0,
+       7,
+       2,
+       1,
+       3,
+       4,
+       5,
+       6
+      ],
+      "shape": [
+       8
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       4,
+       4,
+       3
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 10,
+      "replace": false,
+      "size": [
+       4
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       1,
+       3,
+       6,
+       8
+      ],
+      "shape": [
+       4
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5,
+      "p": [
+       0.1,
+       0.2,
+       0.3,
+       0.15,
+       0.25
+      ],
+      "size": [
+       6
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       4,
+       1,
+       3,
+       2,
+       4,
+       2
+      ],
+      "shape": [
+       6
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 6,
+      "p": [
+       0.05,
+       0.4,
+       0.0,
+       0.25,
+       0.2,
+       0.1
+      ],
+      "replace": false,
+      "size": [
+       3
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       3,
+       1,
+       4
+      ],
+      "shape": [
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 5
+     },
+     "method": "choice",
+     "result": 4
+    },
+    {
+     "error": null,
+     "kwargs": {
+      "a": 4,
+      "size": [
+       2,
+       2
+      ]
+     },
+     "method": "choice",
+     "result": {
+      "data": [
+       3,
+       3,
+       1,
+       1
+      ],
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "kwargs": {},
+     "method": "random_sample",
+     "result": 0.9839334254709672
+    }
+   ],
+   "seed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699
+   ]
+  }
+ ],
+ "seed_errors": {
+  "array_out_of_range": {
+   "class": "ValueError",
+   "message": "Seed must be between 0 and 2**32 - 1"
+  },
+  "check_random_state_negative": {
+   "class": "ValueError",
+   "message": "Seed must be between 0 and 2**32 - 1"
+  },
+  "empty_array": {
+   "class": "ValueError",
+   "message": "Seed must be non-empty"
+  },
+  "negative": {
+   "class": "ValueError",
+   "message": "Seed must be between 0 and 2**32 - 1"
+  },
+  "too_large": {
+   "class": "ValueError",
+   "message": "Seed must be between 0 and 2**32 - 1"
+  }
+ },
+ "sklearn_version": "1.9.1"
+}
