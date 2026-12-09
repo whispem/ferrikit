@@ -26,6 +26,8 @@ ferrikit-metrics = { path = "crates/ferrikit-metrics", version = "0.1.0" }
 ferrikit-numeric = { path = "crates/ferrikit-numeric", version = "0.1.0" }
 ferrikit-preprocessing = { path = "crates/ferrikit-preprocessing", version = "0.1.0" }
 ferrikit-testing = { path = "crates/ferrikit-testing" }
+faer = { version = "0.24", default-features = false, features = ["std"] }
+faer-ext = { version = "0.8", features = ["ndarray"] }
 getrandom = "0.4"
 ndarray = { version = "0.17", default-features = false, features = ["std"] }
 num-traits = "0.2"

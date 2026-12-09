@@ -1,6 +1,6 @@
 [package]
 name = "ferrikit-numeric"
-description = "Numerical routines shared by ferrikit crates: statistics with the semantics of NumPy."
+description = "Numerical routines shared by ferrikit crates: statistics with the semantics of NumPy and dense linear algebra."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,7 +10,10 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+faer.workspace = true
+faer-ext.workspace = true
 ferrikit-core.workspace = true
+ndarray.workspace = true
 
 [lints]
 workspace = true

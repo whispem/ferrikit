@@ -158,8 +158,12 @@ Rejected:
 - `linfa`: a different API and scope; ferrikit needs its own estimator model.
 
 `faer-ext` converts `ndarray` views to `faer` views. The conversion is
-done in `ferrikit-numeric`. The absence of copies for standard and Fortran
-layouts is verified by tests in the first linear algebra brick.
+done in `ferrikit-numeric`. A unit test of `ferrikit_numeric::linalg`
+checks that standard and Fortran layouts are converted without a copy.
+
+`faer` is used without its default features, so its routines run on one
+thread and give the same results on every run. Whether to enable its
+`rayon` feature is decided with the parallelism of the estimators.
 
 ## Random numbers
 
