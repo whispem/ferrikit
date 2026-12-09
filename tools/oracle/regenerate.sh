@@ -7,3 +7,4 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/exceptions.py crates/ferrikit-core/tests/fixtures/exceptions.json
 "$python" tools/oracle/base.py crates/ferrikit-core/tests/fixtures/base.json
 "$python" tools/oracle/validation.py crates/ferrikit-core/tests/fixtures/validation.json
+"$python" tools/oracle/standard_scaler.py crates/ferrikit-preprocessing/tests/fixtures/standard_scaler.json

@@ -1,0 +1,5586 @@
+{
+ "feature_names_out": {
+  "generated": {
+   "error": null,
+   "result": [
+    "x0",
+    "x1"
+   ],
+   "warnings": []
+  },
+  "given": {
+   "error": null,
+   "result": [
+    "a",
+    "b"
+   ],
+   "warnings": []
+  },
+  "unfitted": {
+   "error": {
+    "class": "NotFittedError",
+    "message": "This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+   },
+   "result": null,
+   "warnings": []
+  },
+  "wrong_length": {
+   "error": {
+    "class": "ValueError",
+    "message": "input_features should have length equal to number of features (2), got 1"
+   },
+   "result": null,
+   "warnings": []
+  }
+ },
+ "params": {
+  "get_params": {
+   "copy": true,
+   "with_mean": false,
+   "with_std": true
+  },
+  "repr": "StandardScaler(with_mean=False)"
+ },
+ "scenarios": [
+  {
+   "name": "default",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -0.815087612525153,
+       -1.199269365885826,
+       0.15896778957620214,
+       0.3356243110397689,
+       0.5680749627880228,
+       -1.4761294746361626,
+       1.4863362346046909,
+       1.3255082465053867,
+       1.3398713692851323,
+       -1.0068729331193067,
+       -0.6943138434075835,
+       -0.022709684225171733
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "inverse_transform",
+     "result": {
+      "data": [
+       5.732081701826776,
+       -5.17148975887743,
+       18.637779142228,
+       13.553326807307105,
+       22.553724397193573,
+       -30.900558284455997,
+       21.374571912787435,
+       34.43595903550972,
+       54.415467283721995,
+       4.428540850913388,
+       2.75,
+       13.133519428151999
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "fit_transform",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit_transform",
+     "result": {
+      "data": [
+       -0.815087612525153,
+       -1.199269365885826,
+       0.15896778957620214,
+       0.3356243110397689,
+       0.5680749627880228,
+       -1.4761294746361626,
+       1.4863362346046909,
+       1.3255082465053867,
+       1.3398713692851323,
+       -1.0068729331193067,
+       -0.6943138434075835,
+       -0.022709684225171733
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "no_mean",
+   "params": {
+    "with_mean": false
+   },
+   "repr": "StandardScaler(with_mean=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       0.3835706411883073,
+       -0.5049555224782425,
+       0.5450324214041216,
+       1.5342825647532292,
+       1.2623888061956063,
+       -1.0900648428082431,
+       2.6849944883181514,
+       2.01982208991297,
+       1.7259360011130518,
+       0.19178532059415365,
+       0.0,
+       0.3633549476027477
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "inverse_transform",
+     "result": {
+      "data": [
+       2.6070817018267762,
+       -7.92148975887743,
+       16.512779142228,
+       10.428326807307105,
+       19.803724397193573,
+       -33.025558284456,
+       18.249571912787435,
+       31.68595903550972,
+       52.290467283721995,
+       1.3035408509133881,
+       0.0,
+       11.008519428151999
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "no_std",
+   "params": {
+    "with_std": false
+   },
+   "repr": "StandardScaler(with_std=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -2.125,
+       -4.75,
+       0.875,
+       0.875,
+       2.25,
+       -8.125,
+       3.875,
+       5.25,
+       7.375,
+       -2.625,
+       -2.75,
+       -0.125
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "inverse_transform",
+     "result": {
+      "data": [
+       4.125,
+       0.75,
+       5.125,
+       7.125,
+       7.75,
+       -3.875,
+       10.125,
+       10.75,
+       11.625,
+       3.625,
+       2.75,
+       4.125
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "identity",
+   "params": {
+    "with_mean": false,
+    "with_std": false
+   },
+   "repr": "StandardScaler(with_mean=False, with_std=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       1.0,
+       2.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4
+      ]
+     },
+     "state": {
+      "mean": null,
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       3.0,
+       4.0,
+       5.0,
+       "nan",
+       "nan",
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": null,
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "inverse_transform",
+     "result": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": null,
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "nan",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.8333333333333333,
+        4.333333333333333,
+        4.833333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.5456030825826175,
+        3.2998316455372216,
+        3.324989557210001
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        2.3888888888888893,
+        10.888888888888888,
+        11.055555555555557
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       3.0,
+       4.0,
+       5.0,
+       "nan",
+       "nan",
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -0.539163866017192,
+       "nan",
+       -0.5513801778287939,
+       1.4018260516446994,
+       0.20203050891044225,
+       "nan",
+       "nan",
+       1.111167799007432,
+       1.4035131799278395,
+       -0.8626621856275072,
+       -1.313198307917874,
+       -0.8521330020990452
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.8333333333333333,
+        4.333333333333333,
+        4.833333333333333
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.5456030825826175,
+        3.2998316455372216,
+        3.324989557210001
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        2.3888888888888893,
+        10.888888888888888,
+        11.055555555555557
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       3.0,
+       4.0,
+       5.0,
+       "nan",
+       "nan",
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "weighted",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       1.0,
+       2.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4
+      ]
+     },
+     "state": {
+      "mean": {
+       "data": [
+        3.5714285714285716,
+        3.4285714285714284,
+        -1.2142857142857142
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.5
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.9166296949998198,
+        3.5799897388976194,
+        5.878879526729215
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        3.673469387755102,
+        12.816326530612246,
+        34.56122448979592
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -1.3416407864998738,
+       -1.516365080488482,
+       0.716851858440852,
+       0.22360679774997885,
+       0.43894778645719223,
+       -0.8140521104328319,
+       1.7888543819998315,
+       1.2769390151481954,
+       1.8225047248496236,
+       -1.6025153838748494,
+       -0.9577042613611465,
+       0.5467514174548871
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.5714285714285716,
+        3.4285714285714284,
+        -1.2142857142857142
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.5
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.9166296949998198,
+        3.5799897388976194,
+        5.878879526729215
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        3.673469387755102,
+        12.816326530612246,
+        34.56122448979592
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "weighted_nan",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       1.0,
+       2.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4
+      ]
+     },
+     "state": {
+      "mean": {
+       "data": [
+        3.0,
+        5.6,
+        5.166666666666667
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0,
+        2.5,
+        1.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "scale": {
+       "data": [
+        1.4142135623730951,
+        1.2,
+        3.0641293851417055
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        2.0,
+        1.44,
+        9.388888888888888
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       3.0,
+       4.0,
+       5.0,
+       "nan",
+       "nan",
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -1.414213562373095,
+       "nan",
+       -0.7071067811865477,
+       0.7071067811865475,
+       -0.4999999999999997,
+       "nan",
+       "nan",
+       2.0000000000000004,
+       1.4142135623730951,
+       -1.7677669529663687,
+       -4.666666666666667,
+       -1.0334637571188006
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.0,
+        5.6,
+        5.166666666666667
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0,
+        2.5,
+        1.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "scale": {
+       "data": [
+        1.4142135623730951,
+        1.2,
+        3.0641293851417055
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        2.0,
+        1.44,
+        9.388888888888888
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       3.0,
+       4.0,
+       5.0,
+       "nan",
+       "nan",
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "constant_features",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        2.0,
+        2.0,
+        10000000000.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.0,
+        0.816496580927726,
+        1.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        0.0,
+        0.6666666666666666,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       2.0,
+       1.0,
+       10000000000.0,
+       2.0,
+       2.0,
+       10000000000.0,
+       2.0,
+       3.0,
+       10000000000.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       0.0,
+       -1.224744871391589,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.224744871391589,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        2.0,
+        2.0,
+        10000000000.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.0,
+        0.816496580927726,
+        1.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        0.0,
+        0.6666666666666666,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       2.0,
+       1.0,
+       10000000000.0,
+       2.0,
+       2.0,
+       10000000000.0,
+       2.0,
+       3.0,
+       10000000000.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "near_constant",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.0000000000000002,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.0,
+        0.816496580927726
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.7391003653507358e-31,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       1.0,
+       1.000000000000001,
+       2.0,
+       1.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -2.220446049250313e-16,
+       -1.224744871391589,
+       8.881784197001252e-16,
+       0.0,
+       -2.220446049250313e-16,
+       1.224744871391589
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.0000000000000002,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        1.0,
+        0.816496580927726
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.7391003653507358e-31,
+        0.6666666666666666
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       1.0,
+       1.000000000000001,
+       2.0,
+       1.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "partial",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.0,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3.0,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.632993161855452,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.6666666666666665,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       3.0,
+       "nan",
+       5.0,
+       6.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        4.0,
+        6.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.23606797749979,
+        2.958039891549808
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        5.0,
+        8.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       7.0,
+       8.0,
+       "nan",
+       10.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -1.3416407864998738,
+       -1.52127765851133,
+       -0.4472135954999579,
+       "nan",
+       0.4472135954999579,
+       -0.1690308509457033
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        4.0,
+        6.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.23606797749979,
+        2.958039891549808
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        5.0,
+        8.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       3.0,
+       "nan",
+       5.0,
+       6.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "partial_weighted",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       1.0,
+       2.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3
+      ]
+     },
+     "state": {
+      "mean": {
+       "data": [
+        3.6666666666666665,
+        5.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        6.0,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.4907119849998596,
+        1.7320508075688772
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.222222222222222,
+        3.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       3.0,
+       "nan",
+       5.0,
+       6.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       0.5,
+       1.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       2
+      ]
+     },
+     "state": {
+      "mean": {
+       "data": [
+        3.923076923076923,
+        6.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        6.5,
+        6.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.6853001769389726,
+        2.598076211353316
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.8402366863905324,
+        6.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       7.0,
+       8.0,
+       "nan",
+       10.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       1.8257418583505538,
+       0.5773502691896257,
+       "nan",
+       1.3471506281091268
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.923076923076923,
+        6.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        6.5,
+        6.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.6853001769389726,
+        2.598076211353316
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.8402366863905324,
+        6.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       7.0,
+       8.0,
+       "nan",
+       10.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "partial_mixed_weights",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.0,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3.0,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.632993161855452,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.6666666666666665,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       3.0,
+       "nan",
+       5.0,
+       6.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       0.5,
+       1.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       2
+      ]
+     },
+     "state": {
+      "mean": {
+       "data": [
+        3.5714285714285716,
+        6.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3.5,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        2.0603150145508513,
+        3.152380053229623
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        4.244897959183674,
+        9.9375
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       7.0,
+       8.0,
+       "nan",
+       10.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "partial_no_std",
+   "params": {
+    "with_std": false
+   },
+   "repr": "StandardScaler(with_std=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.0,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3.0,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       3.0,
+       "nan",
+       5.0,
+       6.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        4.0,
+        6.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       7.0,
+       8.0,
+       "nan",
+       10.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "partial_identity",
+   "params": {
+    "with_mean": false,
+    "with_std": false
+   },
+   "repr": "StandardScaler(with_mean=False, with_std=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": null,
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3,
+        2
+       ],
+       "dtype": "int64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       3.0,
+       "nan",
+       5.0,
+       6.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       0.5,
+       1.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       2
+      ]
+     },
+     "state": {
+      "mean": null,
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        4
+       ],
+       "dtype": "int64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       7.0,
+       8.0,
+       "nan",
+       10.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "refit_resets",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.0,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        3.0,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.632993161855452,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        2.6666666666666665,
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       3.0,
+       "nan",
+       5.0,
+       6.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        7.0,
+        9.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        1.0,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.0,
+        1.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        0.0,
+        1.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       7.0,
+       8.0,
+       "nan",
+       10.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "all_nan_column",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.5,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        2.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        0.5,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        0.25,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      },
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      },
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      }
+     ],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       2.0,
+       "nan"
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -1.0,
+       "nan",
+       1.0,
+       "nan"
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.5,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        2.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        0.5,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        0.25,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       2.0,
+       "nan"
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "float32",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -0.815087616443634,
+       -1.199269413948059,
+       0.1589677929878235,
+       0.3356243073940277,
+       0.5680749416351318,
+       -1.4761295318603516,
+       1.4863362312316895,
+       1.3255082368850708,
+       1.3398714065551758,
+       -1.0068730115890503,
+       -0.6943138241767883,
+       -0.022709684446454048
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "inverse_transform",
+     "result": {
+      "data": [
+       5.732081413269043,
+       -5.171489715576172,
+       18.637779235839844,
+       13.553326606750488,
+       22.55372428894043,
+       -30.900558471679688,
+       21.374570846557617,
+       34.43595886230469,
+       54.41546630859375,
+       4.4285407066345215,
+       2.75,
+       13.133519172668457
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "float32_weighted",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       0.10000000149011612,
+       0.20000000298023224,
+       0.30000001192092896,
+       0.4000000059604645
+      ],
+      "dtype": "float32",
+      "shape": [
+       4
+      ]
+     },
+     "state": {
+      "mean": {
+       "data": [
+        3.2000000283122056,
+        3.2000000357627862,
+        2.7500000502914177
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        1.0000000223517418
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.8035691625185244,
+        3.7894590728323005,
+        5.404858936347645
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        7.860000049024819,
+        14.360000064671038,
+        29.21250012181699
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -0.7847140431404114,
+       -1.3722275495529175,
+       0.04625467583537102,
+       0.2853505313396454,
+       0.47500184178352356,
+       -1.6189136505126953,
+       1.3554151058197021,
+       1.2666716575622559,
+       1.2488762140274048,
+       -0.9630581736564636,
+       -0.8444477319717407,
+       -0.13876402378082275
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.2000000283122056,
+        3.2000000357627862,
+        2.7500000502914177
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        1.0000000223517418
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.8035691625185244,
+        3.7894590728323005,
+        5.404858936347645
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        7.860000049024819,
+        14.360000064671038,
+        29.21250012181699
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float32",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "not_fitted_transform",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "NotFittedError",
+      "message": "This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+     },
+     "method": "transform",
+     "result": null,
+     "sample_weight": null,
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "not_fitted_inverse",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "NotFittedError",
+      "message": "This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+     },
+     "method": "inverse_transform",
+     "result": null,
+     "sample_weight": null,
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "wrong_features",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "X has 2 features, but StandardScaler is expecting 3 features as input."
+     },
+     "method": "transform",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "wrong_features_inverse",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "operands could not be broadcast together with shapes (4,2) (3,) (4,2) "
+     },
+     "method": "inverse_transform",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "one_feature_fitted_inverse",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        1
+       ]
+      },
+      "n_features_in": 1,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762
+       ],
+       "dtype": "float64",
+       "shape": [
+        1
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875
+       ],
+       "dtype": "float64",
+       "shape": [
+        1
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       4.0,
+       7.0,
+       0.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       1
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "inverse_transform",
+     "result": {
+      "data": [
+       5.732081701826776,
+       -2.0891634036535525,
+       10.94624510548033,
+       13.553326807307105,
+       16.16040850913388,
+       -12.517490210960657,
+       21.374571912787435,
+       23.98165361461421,
+       27.892276167354375,
+       4.428540850913388,
+       3.125,
+       8.339163403653552
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        1
+       ]
+      },
+      "n_features_in": 1,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762
+       ],
+       "dtype": "float64",
+       "shape": [
+        1
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875
+       ],
+       "dtype": "float64",
+       "shape": [
+        1
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "one_column_inverse",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "non-broadcastable output operand with shape (4,1) doesn't match the broadcast shape (4,3)"
+     },
+     "method": "inverse_transform",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       4.0,
+       7.0,
+       0.5
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "wrong_features_inverse_no_std",
+   "params": {
+    "with_std": false
+   },
+   "repr": "StandardScaler(with_std=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "operands could not be broadcast together with shapes (4,2) (3,) (4,2) "
+     },
+     "method": "inverse_transform",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "wrong_features_inverse_identity",
+   "params": {
+    "with_mean": false,
+    "with_std": false
+   },
+   "repr": "StandardScaler(with_mean=False, with_std=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": null,
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4
+       ],
+       "dtype": "int64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "inverse_transform",
+     "result": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": null,
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4
+       ],
+       "dtype": "int64",
+       "shape": []
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "all_nan_column_no_std",
+   "params": {
+    "with_std": false
+   },
+   "repr": "StandardScaler(with_std=False)",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.5,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        2.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": null,
+      "var": null
+     },
+     "warnings": [
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      }
+     ],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       2.0,
+       "nan"
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "all_nan_column_partial",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.5,
+        2.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        0.5,
+        0.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        0.25,
+        0.25
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       2.0,
+       2.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        1.5,
+        2.5
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        4.0,
+        2.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        0.5,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        0.25,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      },
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      }
+     ],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       2.0,
+       "nan"
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "zero_weight_column",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       1.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2
+      ]
+     },
+     "state": {
+      "mean": {
+       "data": [
+        1.0,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        1.0,
+        0.0
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "scale": {
+       "data": [
+        1.0,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        0.0,
+        "nan"
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      },
+      {
+       "category": "RuntimeWarning",
+       "message": "invalid value encountered in divide"
+      }
+     ],
+     "x": {
+      "data": [
+       1.0,
+       "nan",
+       2.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "wrong_features_partial",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "X has 2 features, but StandardScaler is expecting 3 features as input."
+     },
+     "method": "partial_fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "refit_other_width",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    },
+    {
+     "error": null,
+     "method": "transform",
+     "result": {
+      "data": [
+       -0.815087612525153,
+       -1.199269365885826,
+       0.3356243110397689,
+       0.5680749627880228,
+       1.4863362346046909,
+       1.3255082465053867,
+       -1.0068729331193067,
+       -0.6943138434075835
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     },
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "n_features_in": 2,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875
+       ],
+       "dtype": "float64",
+       "shape": [
+        2
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       4.0,
+       5.0,
+       7.0,
+       8.0,
+       0.5,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "empty",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Found array with 0 sample(s) (shape=(0, 3)) while a minimum of 1 is required by StandardScaler."
+     },
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [],
+      "dtype": "float64",
+      "shape": [
+       0,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "empty_transform",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Found array with 0 sample(s) (shape=(0, 3)) while a minimum of 1 is required by StandardScaler."
+     },
+     "method": "transform",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [],
+      "dtype": "float64",
+      "shape": [
+       0,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "empty_inverse",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Found array with 0 sample(s) (shape=(0, 3)) while a minimum of 1 is required."
+     },
+     "method": "inverse_transform",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [],
+      "dtype": "float64",
+      "shape": [
+       0,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "no_features",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Found array with 0 feature(s) (shape=(3, 0)) while a minimum of 1 is required by StandardScaler."
+     },
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [],
+      "dtype": "float64",
+      "shape": [
+       3,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "infinite",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Input X contains infinity or a value too large for dtype('float64')."
+     },
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "inf",
+       2.0,
+       3.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "infinite_transform",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": null,
+     "method": "fit",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Input X contains infinity or a value too large for dtype('float64')."
+     },
+     "method": "transform",
+     "result": null,
+     "sample_weight": null,
+     "state": {
+      "mean": {
+       "data": [
+        3.125,
+        2.75,
+        2.125
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "n_features_in": 3,
+      "n_samples_seen": {
+       "data": [
+        4.0
+       ],
+       "dtype": "float64",
+       "shape": []
+      },
+      "scale": {
+       "data": [
+        2.6070817018267762,
+        3.960744879438715,
+        5.5042597140759995
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      },
+      "var": {
+       "data": [
+        6.796875,
+        15.6875,
+        30.296875
+       ],
+       "dtype": "float64",
+       "shape": [
+        3
+       ]
+      }
+     },
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       "inf",
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "weights_shape",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "sample_weight.shape == (2,), expected (4,)!"
+     },
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       1.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       2
+      ]
+     },
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "weights_zero",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Sample weights must contain at least one non-zero number."
+     },
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4
+      ]
+     },
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "weights_nan",
+   "params": {},
+   "repr": "StandardScaler()",
+   "steps": [
+    {
+     "error": {
+      "class": "ValueError",
+      "message": "Input sample_weight contains NaN."
+     },
+     "method": "fit",
+     "result": null,
+     "sample_weight": {
+      "data": [
+       1.0,
+       "nan",
+       1.0,
+       1.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4
+      ]
+     },
+     "state": null,
+     "warnings": [],
+     "x": {
+      "data": [
+       1.0,
+       -2.0,
+       3.0,
+       4.0,
+       5.0,
+       -6.0,
+       7.0,
+       8.0,
+       9.5,
+       0.5,
+       0.0,
+       2.0
+      ],
+      "dtype": "float64",
+      "shape": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "sklearn_version": "1.9.1"
+}
