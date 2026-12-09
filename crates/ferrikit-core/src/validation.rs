@@ -6,10 +6,11 @@
 //! scikit-learn 1.9.1 with the same messages. Sparse input is not supported
 //! yet.
 
-use ndarray::{Array1, Array2, ArrayView, ArrayView2, Dimension};
+use ndarray::{Array1, Array2, ArrayView, ArrayView1, ArrayView2, Dimension};
 
 use crate::data::{Float, Label, LabelKind};
 use crate::error::{Error, Result};
+use crate::estimator::Estimator;
 use crate::pyfmt;
 use crate::warning::{Warning, warn};
 
@@ -446,6 +447,84 @@ pub fn check_symmetric<F: Float>(
     Ok((&array + &transpose) * half)
 }
 
+/// Checks that an estimator is fitted, as
+/// `sklearn.utils.validation.check_is_fitted`.
+///
+/// Estimators whose `requires_fit` tag is `false` always pass. `msg`
+/// replaces the default message; `%(name)s` in it is replaced by the
+/// estimator name, as in scikit-learn.
+pub fn check_is_fitted(estimator: &dyn Estimator, msg: Option<&str>) -> Result<()> {
+    if !estimator.tags().requires_fit || estimator.is_fitted() {
+        return Ok(());
+    }
+    Err(match msg {
+        None => Error::not_fitted(estimator.estimator_name()),
+        Some(msg) => Error::NotFitted {
+            message: msg.replace("%(name)s", estimator.estimator_name()),
+        },
+    })
+}
+
+/// Checks that an input has the number of features seen during `fit`, as
+/// `_check_n_features` called by `validate_data` with `reset=False`.
+pub fn check_n_features(
+    estimator_name: &str,
+    n_features_in: usize,
+    n_features: usize,
+) -> Result<()> {
+    if n_features != n_features_in {
+        return Err(Error::invalid_input(format!(
+            "X has {n_features} features, but {estimator_name} is expecting {n_features_in} \
+             features as input."
+        )));
+    }
+    Ok(())
+}
+
+/// Validates sample weights, as `_check_sample_weight` with the defaults
+/// used by estimators: `None` means unit weights, weights must be finite,
+/// have one value per sample, and not all be zero.
+pub fn check_sample_weight<F: Float>(
+    sample_weight: Option<ArrayView1<'_, F>>,
+    n_samples: usize,
+) -> Result<Array1<F>> {
+    let Some(sample_weight) = sample_weight else {
+        return Ok(Array1::from_elem(n_samples, F::one()));
+    };
+    assert_all_finite(sample_weight, false, None, "sample_weight")?;
+    if sample_weight.len() != n_samples {
+        return Err(Error::invalid_input(format!(
+            "sample_weight.shape == {}, expected {}!",
+            pyfmt::format_shape(sample_weight.shape()),
+            pyfmt::format_shape(&[n_samples])
+        )));
+    }
+    if sample_weight.iter().all(|w| *w == F::zero()) {
+        return Err(Error::invalid_input(
+            "Sample weights must contain at least one non-zero number.",
+        ));
+    }
+    Ok(sample_weight.to_owned())
+}
+
+/// Names of the input features, as `_check_feature_names_in` for an
+/// estimator fitted without feature names: `input_features` when given,
+/// otherwise `x0`, `x1`, and so on.
+pub fn check_feature_names_in(
+    n_features_in: usize,
+    input_features: Option<&[String]>,
+) -> Result<Vec<String>> {
+    match input_features {
+        Some(names) if names.len() != n_features_in => Err(Error::invalid_input(format!(
+            "input_features should have length equal to number of features \
+             ({n_features_in}), got {}",
+            names.len()
+        ))),
+        Some(names) => Ok(names.to_vec()),
+        None => Ok((0..n_features_in).map(|i| format!("x{i}")).collect()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use ndarray::{Array3, array};
@@ -490,6 +569,25 @@ mod tests {
         assert_eq!(
             column_or_1d(y.view(), false).unwrap_err().to_string(),
             "Found array with dim 3, while dim <= 2 is required."
+        );
+    }
+
+    #[test]
+    fn sample_weights_default_to_ones() {
+        assert_eq!(check_sample_weight::<f64>(None, 2), Ok(array![1.0, 1.0]));
+        assert_eq!(
+            check_sample_weight(Some(array![0.0, 0.0].view()), 2)
+                .unwrap_err()
+                .to_string(),
+            "Sample weights must contain at least one non-zero number."
+        );
+    }
+
+    #[test]
+    fn generated_feature_names() {
+        assert_eq!(
+            check_feature_names_in(2, None),
+            Ok(vec!["x0".to_owned(), "x1".to_owned()])
         );
     }
 
