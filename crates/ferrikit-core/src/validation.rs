@@ -504,6 +504,23 @@ pub fn check_sample_weight<F: Float>(
     sample_weight: Option<ArrayView1<'_, F>>,
     n_samples: usize,
 ) -> Result<Array1<F>> {
+    check_sample_weight_with(sample_weight, n_samples, &SampleWeightOptions::default())
+}
+
+/// Options of [`check_sample_weight_with`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct SampleWeightOptions {
+    /// `ensure_non_negative`: reject negative weights.
+    pub ensure_non_negative: bool,
+}
+
+/// Validates sample weights as [`check_sample_weight`], with the options of
+/// `_check_sample_weight`.
+pub fn check_sample_weight_with<F: Float>(
+    sample_weight: Option<ArrayView1<'_, F>>,
+    n_samples: usize,
+    options: &SampleWeightOptions,
+) -> Result<Array1<F>> {
     let Some(sample_weight) = sample_weight else {
         return Ok(Array1::from_elem(n_samples, F::one()));
     };
@@ -518,6 +535,11 @@ pub fn check_sample_weight<F: Float>(
     if sample_weight.iter().all(|w| *w == F::zero()) {
         return Err(Error::invalid_input(
             "Sample weights must contain at least one non-zero number.",
+        ));
+    }
+    if options.ensure_non_negative && sample_weight.iter().any(|w| *w < F::zero()) {
+        return Err(Error::invalid_input(
+            "Negative values in data passed to `sample_weight`.",
         ));
     }
     Ok(sample_weight.to_owned())
@@ -593,6 +615,31 @@ mod tests {
         assert_eq!(check_sample_weight::<f64>(None, 2), Ok(array![1.0, 1.0]));
         assert_eq!(
             check_sample_weight(Some(array![0.0, 0.0].view()), 2)
+                .unwrap_err()
+                .to_string(),
+            "Sample weights must contain at least one non-zero number."
+        );
+    }
+
+    #[test]
+    fn negative_sample_weights_are_rejected_on_request() {
+        let weights = array![1.0, -1.0];
+        assert_eq!(
+            check_sample_weight(Some(weights.view()), 2),
+            Ok(weights.clone())
+        );
+        let options = SampleWeightOptions {
+            ensure_non_negative: true,
+        };
+        assert_eq!(
+            check_sample_weight_with(Some(weights.view()), 2, &options)
+                .unwrap_err()
+                .to_string(),
+            "Negative values in data passed to `sample_weight`."
+        );
+        // The all-zero check comes first, as in scikit-learn.
+        assert_eq!(
+            check_sample_weight_with(Some(array![0.0, 0.0].view()), 2, &options)
                 .unwrap_err()
                 .to_string(),
             "Sample weights must contain at least one non-zero number."
