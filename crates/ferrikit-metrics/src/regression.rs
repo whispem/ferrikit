@@ -6,7 +6,7 @@ use ferrikit_core::validation::{
 use ferrikit_core::{Error, Float, Result, Warning, warn};
 use ndarray::{Array1, Array2, ArrayView, ArrayView1, Dimension};
 
-use crate::average::average;
+use ferrikit_numeric::stats::average;
 
 /// How scores of several outputs are combined, as the `multioutput`
 /// parameter.

@@ -4,6 +4,7 @@ members = [
     "crates/ferrikit",
     "crates/ferrikit-core",
     "crates/ferrikit-metrics",
+    "crates/ferrikit-numeric",
     "crates/ferrikit-preprocessing",
     "crates/ferrikit-testing",
 ]
@@ -20,6 +21,7 @@ publish = false
 [workspace.dependencies]
 ferrikit-core = { path = "crates/ferrikit-core", version = "0.1.0" }
 ferrikit-metrics = { path = "crates/ferrikit-metrics", version = "0.1.0" }
+ferrikit-numeric = { path = "crates/ferrikit-numeric", version = "0.1.0" }
 ferrikit-preprocessing = { path = "crates/ferrikit-preprocessing", version = "0.1.0" }
 ferrikit-testing = { path = "crates/ferrikit-testing" }
 getrandom = "0.4"

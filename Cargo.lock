@@ -40,9 +40,17 @@ name = "ferrikit-metrics"
 version = "0.1.0"
 dependencies = [
  "ferrikit-core",
+ "ferrikit-numeric",
  "ferrikit-testing",
  "ndarray",
  "serde_json",
+]
+
+[[package]]
+name = "ferrikit-numeric"
+version = "0.1.0"
+dependencies = [
+ "ferrikit-core",
 ]
 
 [[package]]

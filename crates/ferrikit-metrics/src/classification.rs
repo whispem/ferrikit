@@ -7,7 +7,7 @@ use ferrikit_core::validation::{check_consistent_length, check_sample_weight, co
 use ferrikit_core::{Error, Label, Result};
 use ndarray::{Array1, Array2, ArrayView, ArrayView1, Dimension, Ix2};
 
-use crate::average::{average, weighted_sum};
+use ferrikit_numeric::stats::{average, weighted_sum};
 
 /// Validated classification targets.
 pub(crate) enum Targets<T> {

@@ -1,6 +1,5 @@
 //! Metrics, as `sklearn.metrics`.
 
-mod average;
 mod classification;
 mod regression;
 
