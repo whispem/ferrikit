@@ -9,7 +9,8 @@ runtime.
 
 ## Status
 
-The first estimator, `StandardScaler`, is implemented for dense input. The
+Two estimators are implemented for dense input: `StandardScaler` and
+`DummyRegressor`. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -63,8 +64,8 @@ cargo test --workspace --all-targets --locked
 
 ## Known limitations
 
-- Only `StandardScaler` is implemented among the estimators, and only
-  `accuracy_score` and `r2_score` among the metrics.
+- Only `StandardScaler` and `DummyRegressor` are implemented among the
+  estimators, and only `accuracy_score` and `r2_score` among the metrics.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.

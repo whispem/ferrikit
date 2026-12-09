@@ -21,6 +21,13 @@ and this project adheres to
   `ferrikit::metrics`.
 - `Error::ZeroDivision` for `ZeroDivisionError`.
 - `check_array_1d_or_2d` for one- and two-dimensional inputs.
+- Supervised capability traits `FitSupervised`, `Predict` and `Score`.
+- `Error::Index` for `IndexError`.
+- `ferrikit-numeric` crate with `average`, `median`, `percentile` and
+  `weighted_percentile`.
+- `regressor_score`, the `score` method of `RegressorMixin`.
+- `ferrikit-linear` crate with `DummyRegressor`, exposed as
+  `ferrikit::dummy`.
 
 ### Changed
 

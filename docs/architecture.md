@@ -46,6 +46,8 @@ created in advance.
 Dependency rules:
 
 - Every crate may depend on `ferrikit-core` and `ferrikit-numeric`.
+- Estimator crates may depend on `ferrikit-metrics`, because the `score`
+  methods of the scikit-learn mixins call metrics.
 - Algorithm crates do not depend on each other, except where scikit-learn
   does (for example `ensemble` on `tree`). Each exception is listed in the
   crate manifest description.
@@ -87,12 +89,18 @@ ferrikit keeps this model:
   state, as `sklearn.base.clone` does.
 - Capabilities are traits generic over the float type of the features:
   `Fit`, `PartialFit`, `Transform`, `InverseTransform`, `FitTransform` and
-  `FeatureNamesOut` exist; `Predict`, `PredictProba`, `DecisionFunction` and
-  `Score` come with the first supervised estimators. Each trait is object
+  `FeatureNamesOut`, and for supervised estimators `FitSupervised`, `Predict`
+  and `Score`. `PredictProba` and `DecisionFunction` come with the first
+  classifiers. Each trait is object
   safe so that meta-estimators can hold `Box<dyn ...>`, and methods return
   `Result<()>` instead of `&mut Self` for that reason.
 - `Fit` takes the features only, as unsupervised `fit(X, y=None)`.
-  Supervised estimators get a separate trait. Optional fit arguments such as
+  `FitSupervised` takes the features and a target. Targets and predictions
+  are arrays of any dimension: `(n_samples,)` for one output and
+  `(n_samples, n_outputs)` for several, as in scikit-learn.
+- The `score` methods of `ClassifierMixin` and `RegressorMixin` are helper
+  functions of `ferrikit-metrics`, such as `regressor_score`, that the
+  estimators call from their `Score` implementation. Optional fit arguments such as
   `sample_weight` are inherent methods of the estimators that accept them,
   for example `fit_with_sample_weight`, until metadata routing is designed.
 - Fitted attributes are methods named after the attribute without the

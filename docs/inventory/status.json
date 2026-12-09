@@ -30,9 +30,9 @@
   "status": "in_progress"
  },
  "sklearn.base.RegressorMixin": {
-  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with r2_score in the metrics brick.",
-  "rust_equivalent": "ferrikit_core::Tags::regressor_mixin",
-  "status": "in_progress"
+  "notes": "score with r2_score and the tag changes of __sklearn_tags__, compared with scikit-learn 1.9.1 through DummyRegressor in crates/ferrikit-linear/tests/sklearn_dummy_regressor.rs.",
+  "rust_equivalent": "ferrikit_metrics::regressor_score",
+  "status": "functionally_implemented"
  },
  "sklearn.base.TransformerMixin": {
   "notes": "fit_transform and the tag changes of __sklearn_tags__ are implemented. set_output is not implemented.",
@@ -67,6 +67,11 @@
  "sklearn.callback": {
   "notes": "Experimental callback API (SLEP023) with a minimal implementation in the reference version. Deferred until the API is stable upstream.",
   "status": "unsupported"
+ },
+ "sklearn.dummy.DummyRegressor": {
+  "notes": "mean, median, quantile and constant strategies, sample weights, multi-output targets, predict with return_std and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_dummy_regressor.rs, including errors and warnings. Targets are f32 or f64; scikit-learn also accepts integer targets. An int given to constant is stored as a float. Not implemented: sparse input, feature_names_in_ and metadata routing. The strategy is checked by set_params instead of fit.",
+  "rust_equivalent": "ferrikit_linear::dummy::DummyRegressor",
+  "status": "functionally_implemented"
  },
  "sklearn.exceptions.ConvergenceWarning": {
   "notes": "Emission sites come with the estimators that emit it.",

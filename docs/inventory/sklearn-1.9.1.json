@@ -834,7 +834,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with r2_score in the metrics brick.",
+   "notes": "score with r2_score and the tag changes of __sklearn_tags__, compared with scikit-learn 1.9.1 through DummyRegressor in crates/ferrikit-linear/tests/sklearn_dummy_regressor.rs.",
    "parameters": [
     {
      "default": null,
@@ -850,9 +850,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": "ferrikit_core::Tags::regressor_mixin",
+   "rust_equivalent": "ferrikit_metrics::regressor_score",
    "section": null,
-   "status": "in_progress",
+   "status": "functionally_implemented",
    "summary": "Mixin class for all regression estimators in scikit-learn.",
    "symbol": "RegressorMixin"
   },
@@ -17910,7 +17910,7 @@
     }
    ],
    "module": "sklearn.dummy",
-   "notes": "",
+   "notes": "mean, median, quantile and constant strategies, sample weights, multi-output targets, predict with return_std and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_dummy_regressor.rs, including errors and warnings. Targets are f32 or f64; scikit-learn also accepts integer targets. An int given to constant is stored as a float. Not implemented: sparse input, feature_names_in_ and metadata routing. The strategy is checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "'mean'",
@@ -17932,9 +17932,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::dummy::DummyRegressor",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Regressor that makes predictions using simple rules.",
    "symbol": "DummyRegressor"
   },
