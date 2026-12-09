@@ -35984,7 +35984,7 @@
     }
    ],
    "module": "sklearn.linear_model",
-   "notes": "",
+   "notes": "Implemented for dense input with positive=False: fit_intercept, tol, sample weights, multi-output targets, coef_, intercept_, rank_, singular_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_linear_regression.rs, including rank-deficient and wide inputs, errors and warnings. The least squares solver is compared with scipy.linalg.lstsq of SciPy 1.18.1 in crates/ferrikit-numeric/tests/scipy_lstsq.rs. positive=True (non-negative least squares) returns NotImplementedError. copy_X and n_jobs have no effect: inputs are never modified and computations use one thread. float32 inputs are solved in f64. Not implemented: sparse input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "True",
@@ -36018,9 +36018,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::linear_model::LinearRegression",
    "section": "Classical linear regressors",
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Ordinary least squares Linear Regression.",
    "symbol": "LinearRegression"
   },

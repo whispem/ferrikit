@@ -37,10 +37,15 @@ and this project adheres to
 - `classifier_score`, the `score` method of `ClassifierMixin`.
 - `DummyClassifier` with every strategy, `predict_proba`,
   `predict_log_proba` and `score`.
+- `ferrikit_numeric::linalg` with `svd` and `lstsq`, built on `faer`.
+- `check_sample_weight_with` and `SampleWeightOptions`, for
+  `ensure_non_negative`.
+- `LinearRegression` for dense input, exposed as `ferrikit::linear_model`.
+  `positive=True` is not implemented yet.
 
 ### Changed
 
-- Regenerating the fixtures requires NumPy 2.5.5, pinned in
+- Regenerating the fixtures requires NumPy 2.5.5 and SciPy 1.18.1, pinned in
   `tools/inventory/requirements.txt`, and therefore Python 3.12 or later.
 
 ## [0.1.0] - 2026-12-09
