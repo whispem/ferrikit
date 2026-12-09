@@ -161,9 +161,16 @@ reproducible, as in scikit-learn.
 - `Unsupported` is returned by every option or method that is not
   implemented. It names the symbol and the option.
 - Warnings (`ConvergenceWarning`, `DataConversionWarning`, and others) are
-  values of a `Warning` enum. They are sent to a sink set in the global
-  configuration. The default sink stores them so that tests can assert on
-  them.
+  values of a `Warning` enum, emitted with `warn`.
+- `capture_warnings` records the warnings emitted on the current thread
+  while a closure runs, as `warnings.catch_warnings(record=True)` does.
+  Scopes nest; a warning is recorded by the innermost scope only.
+- Warnings outside a capture scope go to a process-wide handler set with
+  `set_warning_handler`. The default handler writes them to standard error.
+  Unlike Python, it does not deduplicate repeated warnings.
+- Warnings emitted on rayon worker threads are forwarded to the calling
+  thread by the parallelism layer. Until it exists, a capture scope records
+  only the warnings of its own thread.
 
 ## Configuration
 

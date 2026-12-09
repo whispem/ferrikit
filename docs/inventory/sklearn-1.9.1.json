@@ -23531,7 +23531,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Emission sites come with the estimators that emit it.",
    "parameters": [
     {
      "default": null,
@@ -23547,9 +23547,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::Convergence",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Custom warning to capture convergence problems",
    "symbol": "ConvergenceWarning"
   },
@@ -23566,7 +23566,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Emission sites come with the estimators that emit it.",
    "parameters": [
     {
      "default": null,
@@ -23582,9 +23582,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::DataConversion",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Warning used to notify implicit data conversions happening in the code.",
    "symbol": "DataConversionWarning"
   },
@@ -23598,7 +23598,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Emission sites come with the estimators that emit it.",
    "parameters": [
     {
      "default": null,
@@ -23614,9 +23614,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::DataDimensionality",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Custom warning to notify potential issues with data dimensionality.",
    "symbol": "DataDimensionalityWarning"
   },
@@ -23633,7 +23633,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Emission sites come with the estimators that emit it.",
    "parameters": [
     {
      "default": null,
@@ -23649,9 +23649,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::Efficiency",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Warning used to notify the user of inefficient computation.",
    "symbol": "EfficiencyWarning"
   },
@@ -23667,7 +23667,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Emission sites come with the estimators that emit it.",
    "parameters": [
     {
      "default": null,
@@ -23683,9 +23683,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::FitFailed",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Warning class used if there is an error while fitting the estimator.",
    "symbol": "FitFailedWarning"
   },
@@ -23699,7 +23699,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Message and category checked against scikit-learn 1.9.1 by crates/ferrikit-core/tests/sklearn_exceptions.rs. Emitted when loading saved models, which is not implemented yet.",
    "parameters": [
     {
      "default": null,
@@ -23721,9 +23721,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::InconsistentVersion",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Warning raised when an estimator is unpickled with an inconsistent version.",
    "symbol": "InconsistentVersionWarning"
   },
@@ -23774,7 +23774,7 @@
    "kind": "exception",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Default message of check_is_fitted built by Error::not_fitted. Message and category checked against scikit-learn 1.9.1 by crates/ferrikit-core/tests/sklearn_exceptions.rs. Raised by estimators once they exist.",
    "parameters": [
     {
      "default": null,
@@ -23790,9 +23790,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Error::NotFitted",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Exception class to raise if estimator is used before fitting.",
    "symbol": "NotFittedError"
   },
@@ -23812,7 +23812,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Emission sites come with the estimators that emit it.",
    "parameters": [
     {
      "default": null,
@@ -23828,9 +23828,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::UndefinedMetric",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Warning used when the metric is invalid",
    "symbol": "UndefinedMetricWarning"
   },
@@ -23844,7 +23844,7 @@
    "kind": "warning",
    "methods": [],
    "module": "sklearn.exceptions",
-   "notes": "",
+   "notes": "Message and category checked against scikit-learn 1.9.1 by crates/ferrikit-core/tests/sklearn_exceptions.rs. Stores the estimator and the exception as text. Emitted by the estimator checks, which are not implemented yet.",
    "parameters": [
     {
      "default": null,
@@ -23884,9 +23884,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Warning::EstimatorCheckFailed",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Warning raised when an estimator check from the common tests fails.",
    "symbol": "EstimatorCheckFailedWarning"
   },

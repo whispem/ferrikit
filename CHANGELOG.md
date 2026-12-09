@@ -18,3 +18,12 @@ and this project adheres to
 - Continuous integration for formatting, lints, tests, documentation and
   inventory freshness.
 - Apache-2.0 license and notice.
+- `ferrikit_core::Error`, with variants for `NotFittedError`,
+  `InvalidParameterError`, `ValueError`, `TypeError`, `NotImplementedError`
+  and unsupported features.
+- `ferrikit_core::Warning`, covering the warning classes of
+  `sklearn.exceptions` and the built-in `UserWarning`, `RuntimeWarning` and
+  `FutureWarning`.
+- `warn`, `capture_warnings` and `set_warning_handler`.
+- Differential test fixtures generated from scikit-learn 1.9.1 by
+  `tools/oracle`, checked in CI.

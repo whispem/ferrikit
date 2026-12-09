@@ -9,8 +9,9 @@ runtime.
 
 ## Status
 
-No estimator is implemented. The repository contains the specification and
-the workspace skeleton. Nothing is published on crates.io.
+No estimator is implemented. The repository contains the specification, the
+workspace skeleton, and the errors and warnings of `sklearn.exceptions`.
+Nothing is published on crates.io.
 
 The status of every scikit-learn symbol is in the
 [compatibility matrix](docs/inventory/compatibility-matrix.md).
@@ -32,7 +33,8 @@ of reference version is a documented migration.
 
 - Rust 1.97 or later. The repository pins 1.97.0 in `rust-toolchain.toml`.
 - Python 3.11 or later and scikit-learn 1.9.1, only to regenerate the
-  inventory and the test fixtures.
+  inventory (`tools/inventory`) and the differential test fixtures
+  (`tools/oracle/regenerate.sh`).
 
 ## Building and testing
 
@@ -43,6 +45,9 @@ cargo test --workspace --all-targets --locked
 ## Known limitations
 
 - No estimator, metric or utility is implemented yet.
+- A `capture_warnings` scope records only the warnings emitted on its own
+  thread.
+- The default warning handler does not deduplicate repeated warnings.
 - `sklearn.callback` is out of scope until the callback API is stable
   upstream.
 

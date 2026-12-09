@@ -312,10 +312,6 @@ def build_inventory(src):
     }
 
 
-def markdown_cell(text):
-    return (text or "").replace("|", "\\|")
-
-
 def write_matrix(inventory, path):
     reference = inventory["reference"]
     lines = [
@@ -343,7 +339,7 @@ def write_matrix(inventory, path):
                 entry["symbol"],
                 entry["kind"],
                 entry["status"],
-                markdown_cell(entry["rust_equivalent"]) or "-",
+                f"`{entry['rust_equivalent']}`" if entry["rust_equivalent"] else "-",
                 len(entry["candidate_test_files"]),
             )
         )

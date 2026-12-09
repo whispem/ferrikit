@@ -1,6 +1,51 @@
 {
  "sklearn.callback": {
-  "status": "unsupported",
-  "notes": "Experimental callback API (SLEP023) with a minimal implementation in the reference version. Deferred until the API is stable upstream."
+  "notes": "Experimental callback API (SLEP023) with a minimal implementation in the reference version. Deferred until the API is stable upstream.",
+  "status": "unsupported"
+ },
+ "sklearn.exceptions.ConvergenceWarning": {
+  "notes": "Emission sites come with the estimators that emit it.",
+  "rust_equivalent": "ferrikit_core::Warning::Convergence",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.DataConversionWarning": {
+  "notes": "Emission sites come with the estimators that emit it.",
+  "rust_equivalent": "ferrikit_core::Warning::DataConversion",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.DataDimensionalityWarning": {
+  "notes": "Emission sites come with the estimators that emit it.",
+  "rust_equivalent": "ferrikit_core::Warning::DataDimensionality",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.EfficiencyWarning": {
+  "notes": "Emission sites come with the estimators that emit it.",
+  "rust_equivalent": "ferrikit_core::Warning::Efficiency",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.EstimatorCheckFailedWarning": {
+  "notes": "Message and category checked against scikit-learn 1.9.1 by crates/ferrikit-core/tests/sklearn_exceptions.rs. Stores the estimator and the exception as text. Emitted by the estimator checks, which are not implemented yet.",
+  "rust_equivalent": "ferrikit_core::Warning::EstimatorCheckFailed",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.FitFailedWarning": {
+  "notes": "Emission sites come with the estimators that emit it.",
+  "rust_equivalent": "ferrikit_core::Warning::FitFailed",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.InconsistentVersionWarning": {
+  "notes": "Message and category checked against scikit-learn 1.9.1 by crates/ferrikit-core/tests/sklearn_exceptions.rs. Emitted when loading saved models, which is not implemented yet.",
+  "rust_equivalent": "ferrikit_core::Warning::InconsistentVersion",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.NotFittedError": {
+  "notes": "Default message of check_is_fitted built by Error::not_fitted. Message and category checked against scikit-learn 1.9.1 by crates/ferrikit-core/tests/sklearn_exceptions.rs. Raised by estimators once they exist.",
+  "rust_equivalent": "ferrikit_core::Error::NotFitted",
+  "status": "functionally_implemented"
+ },
+ "sklearn.exceptions.UndefinedMetricWarning": {
+  "notes": "Emission sites come with the estimators that emit it.",
+  "rust_equivalent": "ferrikit_core::Warning::UndefinedMetric",
+  "status": "functionally_implemented"
  }
 }
