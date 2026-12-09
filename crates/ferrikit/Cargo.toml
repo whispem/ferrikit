@@ -11,6 +11,7 @@ publish.workspace = true
 
 [dependencies]
 ferrikit-core.workspace = true
+ferrikit-linear.workspace = true
 ferrikit-metrics.workspace = true
 ferrikit-preprocessing.workspace = true
 

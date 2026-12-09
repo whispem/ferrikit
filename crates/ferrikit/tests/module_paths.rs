@@ -114,3 +114,17 @@ fn metrics_are_reachable_through_the_facade() {
     let score = r2_score(y.view(), y.view(), None, &Multioutput::UniformAverage, true).unwrap();
     assert_eq!(score.as_scalar(), Some(1.0));
 }
+
+#[test]
+fn dummy_regressor_is_reachable_through_the_facade() {
+    use ferrikit::base::{FitSupervised, Predict, Score};
+    use ferrikit::dummy::{DummyRegressor, RegressorStrategy};
+
+    let x = ndarray::Array2::<f64>::zeros((4, 2));
+    let y = ndarray::array![1.0, 2.0, 3.0, 10.0].into_dyn();
+    let mut regressor = DummyRegressor::new().strategy(RegressorStrategy::Median);
+    regressor.fit(x.view(), y.view()).unwrap();
+    let predicted: ndarray::ArrayD<f64> = regressor.predict(x.view()).unwrap();
+    assert_eq!(predicted, ndarray::array![2.5, 2.5, 2.5, 2.5].into_dyn());
+    assert!(regressor.score(x.view(), y.view(), None).unwrap() < 0.0);
+}

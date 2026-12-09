@@ -9,9 +9,9 @@ pub use ferrikit_core::SKLEARN_REFERENCE_VERSION;
 /// Estimator contract and capability traits, as `sklearn.base`.
 pub mod base {
     pub use ferrikit_core::{
-        Estimator, FeatureNamesOut, Fit, FitTransform, InverseTransform, Param, ParamValue,
-        PartialFit, Transform, clone, is_classifier, is_clusterer, is_outlier_detector,
-        is_regressor,
+        Estimator, FeatureNamesOut, Fit, FitSupervised, FitTransform, InverseTransform, Param,
+        ParamValue, PartialFit, Predict, Score, Transform, clone, is_classifier, is_clusterer,
+        is_outlier_detector, is_regressor,
     };
 }
 
@@ -52,4 +52,9 @@ pub mod preprocessing {
 /// Metrics, as `sklearn.metrics`.
 pub mod metrics {
     pub use ferrikit_metrics::*;
+}
+
+/// Baseline estimators, as `sklearn.dummy`.
+pub mod dummy {
+    pub use ferrikit_linear::dummy::*;
 }
