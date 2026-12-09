@@ -168,6 +168,11 @@
   "rust_equivalent": "ferrikit_core::validation::check_consistent_length",
   "status": "verified"
  },
+ "sklearn.utils.check_random_state": {
+  "notes": "Takes a Seed: None (process-wide generator seeded from entropy), an integer, or a shared RandomState. Values and seed errors compared with NumPy 2.5.5 and scikit-learn 1.9.1 in crates/ferrikit-core/tests/numpy_random_state.rs. Passing the numpy.random module has no equivalent; other types are rejected by the argument type.",
+  "rust_equivalent": "ferrikit_core::random::check_random_state",
+  "status": "verified"
+ },
  "sklearn.utils.check_scalar": {
   "notes": "The target_type check is done by the argument types. Values are compared as f64. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
   "rust_equivalent": "ferrikit_core::validation::check_scalar",

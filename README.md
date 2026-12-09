@@ -11,8 +11,9 @@ runtime.
 
 The first estimator, `StandardScaler`, is implemented for dense input. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
-estimator contract of `sklearn.base`, and dense input validation and target
-types from `sklearn.utils`.
+estimator contract of `sklearn.base`, dense input validation and target
+types from `sklearn.utils`, and a `RandomState` that reproduces the random
+streams of NumPy.
 Nothing is published on crates.io.
 
 The status of every scikit-learn symbol is in the
@@ -34,9 +35,9 @@ of reference version is a documented migration.
 ## Requirements
 
 - Rust 1.97 or later. The repository pins 1.97.0 in `rust-toolchain.toml`.
-- Python 3.11 or later and scikit-learn 1.9.1, only to regenerate the
-  inventory (`tools/inventory`) and the differential test fixtures
-  (`tools/oracle/regenerate.sh`).
+- Python 3.12 or later, NumPy 2.5.5 and scikit-learn 1.9.1, only to
+  regenerate the inventory (`tools/inventory`) and the differential test
+  fixtures (`tools/oracle/regenerate.sh`).
 
 ## Example
 

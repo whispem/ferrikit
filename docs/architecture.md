@@ -160,21 +160,26 @@ legacy distribution algorithms). NumPy froze the `RandomState` stream under
 NEP 19.
 
 Decision: ferrikit implements MT19937 and the legacy `RandomState` methods
-used by scikit-learn (uniform floats, bounded integers, permutation, shuffle,
-normal and the other distributions needed by estimators), with the same
-seeding.
+used by scikit-learn, with the same seeding, in `ferrikit_core::random`.
 
 Reason: with the same seed, `train_test_split`, `KFold(shuffle=True)`,
 `KMeans` initialisation and the other randomised steps give the same results
 as scikit-learn. Differential tests of randomised estimators become exact
 comparisons instead of statistical ones.
 
-Cost: about a dozen generation algorithms to port and test against NumPy
-output. Each method is tested on fixtures produced by NumPy.
+Implemented: integer and array seeding, `random_sample`, `standard_normal`
+(polar method with the cached second value), `normal`, `uniform`, `randint`
+(masked rejection, including the 32-bit and 64-bit paths), `shuffle`,
+`permutation` and `choice` with and without replacement and probabilities.
+Other distributions (`binomial`, `poisson`, `multivariate_normal`, and so on)
+are added with the first estimator that needs them. Each method is compared
+value for value with NumPy 2.5.5.
 
-`random_state` accepts `None`, an integer seed or a shared `RandomState`, as
-in scikit-learn. `None` seeds from the operating system and is not
-reproducible, as in scikit-learn.
+`random_state` is a `Seed`: `None` uses a process-wide generator seeded from
+operating system entropy, as `numpy.random.mtrand._rand`; an integer creates a
+new generator; a shared generator (`Arc<Mutex<RandomState>>`) is used as is,
+so that several estimators can draw from the same stream as in
+scikit-learn.
 
 ## Errors and warnings
 

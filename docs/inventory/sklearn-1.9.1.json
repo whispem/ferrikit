@@ -74990,7 +74990,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Takes a Seed: None (process-wide generator seeded from entropy), an integer, or a shared RandomState. Values and seed errors compared with NumPy 2.5.5 and scikit-learn 1.9.1 in crates/ferrikit-core/tests/numpy_random_state.rs. Passing the numpy.random module has no equivalent; other types are rejected by the argument type.",
    "parameters": [
     {
      "default": null,
@@ -75000,9 +75000,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::random::check_random_state",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "verified",
    "summary": "Turn seed into an np.random.RandomState instance.",
    "symbol": "check_random_state"
   },

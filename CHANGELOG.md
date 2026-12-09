@@ -8,6 +8,21 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `RandomState`, a reimplementation of the legacy NumPy generator that
+  reproduces its streams: integer and array seeding, `random_sample`,
+  `standard_normal`, `normal`, `uniform`, `randint`, `shuffle`,
+  `permutation` and `choice`.
+- `check_random_state` with `Seed` and `SharedRandomState`, exposed under
+  `ferrikit::utils`.
+- `Error::Overflow` for `OverflowError`.
+
+### Changed
+
+- Regenerating the fixtures requires NumPy 2.5.5, pinned in
+  `tools/inventory/requirements.txt`, and therefore Python 3.12 or later.
+
 ## [0.1.0] - 2026-12-09
 
 First release. Dense `StandardScaler` and the core of the estimator API.

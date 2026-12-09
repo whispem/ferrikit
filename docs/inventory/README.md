@@ -93,4 +93,4 @@ python tools/inventory/generate_inventory.py --sklearn-src sklearn-src \
 ```
 
 The output is deterministic. Two runs on the same inputs produce identical
-files, with Python 3.11, 3.12 and 3.13.
+files, with Python 3.12 and 3.13.
