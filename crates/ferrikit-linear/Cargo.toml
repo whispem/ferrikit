@@ -1,0 +1,23 @@
+[package]
+name = "ferrikit-linear"
+description = "Linear and baseline estimators of ferrikit: linear_model, svm, kernel_ridge, discriminant_analysis, isotonic, dummy and calibration."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+ferrikit-core.workspace = true
+ferrikit-metrics.workspace = true
+ferrikit-numeric.workspace = true
+ndarray.workspace = true
+
+[dev-dependencies]
+ferrikit-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
