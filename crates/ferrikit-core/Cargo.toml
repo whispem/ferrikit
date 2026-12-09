@@ -1,0 +1,13 @@
+[package]
+name = "ferrikit-core"
+description = "Core abstractions of ferrikit, a Rust reimplementation of scikit-learn."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
