@@ -7,9 +7,13 @@
 
 pub mod error;
 pub mod pyfmt;
+pub mod tags;
 pub mod warning;
 
 pub use error::{Error, Result};
+pub use tags::{
+    ClassifierTags, EstimatorType, InputTags, RegressorTags, Tags, TargetTags, TransformerTags,
+};
 pub use warning::{Warning, WarningHandler, capture_warnings, set_warning_handler, warn};
 
 /// Version of scikit-learn whose public API ferrikit reimplements.
