@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use ndarray::{ArrayD, IxDyn};
 
 use crate::error::{Error, Result};
+use crate::params::ParamValue;
 
 const STATE_LEN: usize = 624;
 const SHIFT: usize = 397;
@@ -770,13 +771,28 @@ pub enum Seed {
 }
 
 impl Seed {
-    /// Python representation of the value, as used in estimator
-    /// representations.
-    pub fn python_repr(&self) -> String {
+    /// The seed as a parameter value.
+    pub fn to_param(&self) -> ParamValue {
         match self {
-            Self::None => "None".to_owned(),
-            Self::Int(seed) => seed.to_string(),
-            Self::Shared(_) => "RandomState(MT19937)".to_owned(),
+            Self::None => ParamValue::None,
+            Self::Int(seed) => ParamValue::Int(*seed),
+            Self::Shared(state) => ParamValue::RandomState(Arc::clone(state)),
+        }
+    }
+
+    /// Reads a `random_state` parameter of `estimator`, with the type check
+    /// of scikit-learn parameter validation.
+    pub fn from_param(value: &ParamValue, estimator: &str) -> Result<Self> {
+        match value {
+            ParamValue::None => Ok(Self::None),
+            ParamValue::Int(seed) if (0..=MAX_SEED).contains(seed) => Ok(Self::Int(*seed)),
+            ParamValue::RandomState(state) => Ok(Self::Shared(Arc::clone(state))),
+            other => Err(other.type_error(
+                estimator,
+                "random_state",
+                "an int in the range [0, 4294967295], an instance of \
+                 'numpy.random.mtrand.RandomState' or None",
+            )),
         }
     }
 }

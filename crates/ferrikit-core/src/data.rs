@@ -8,6 +8,8 @@
 use std::cmp::Ordering;
 use std::fmt;
 
+use crate::params::ParamValue;
+
 mod sealed {
     pub trait Sealed {}
     impl Sealed for f32 {}
@@ -86,6 +88,14 @@ pub trait Label: Clone + fmt::Debug + Send + Sync + 'static {
     fn float_value(&self) -> Option<f64> {
         None
     }
+
+    /// The label as a parameter value, for parameters such as the
+    /// `constant` of `DummyClassifier`.
+    fn to_param(&self) -> ParamValue;
+
+    /// The label held by a parameter value, or `None` when the value has
+    /// another type.
+    fn from_param(value: &ParamValue) -> Option<Self>;
 }
 
 fn float_cmp(a: f64, b: f64) -> Ordering {
@@ -108,29 +118,93 @@ macro_rules! float_label {
             fn float_value(&self) -> Option<f64> {
                 Some(f64::from(*self))
             }
-        }
-    )*};
-}
 
-macro_rules! ord_label {
-    ($kind:expr; $($ty:ty => $dtype:literal),*) => {$(
-        impl Label for $ty {
-            const KIND: LabelKind = $kind;
-            const DTYPE: &'static str = $dtype;
+            fn to_param(&self) -> ParamValue {
+                ParamValue::Float(f64::from(*self))
+            }
 
-            fn label_cmp(&self, other: &Self) -> Ordering {
-                self.cmp(other)
+            fn from_param(value: &ParamValue) -> Option<Self> {
+                match value {
+                    ParamValue::Float(v) => Some(*v as $ty),
+                    ParamValue::Int(v) => Some(*v as $ty),
+                    _ => None,
+                }
             }
         }
     )*};
 }
 
+macro_rules! integer_label {
+    ($($ty:ty => $dtype:literal),*) => {$(
+        impl Label for $ty {
+            const KIND: LabelKind = LabelKind::Integer;
+            const DTYPE: &'static str = $dtype;
+
+            fn label_cmp(&self, other: &Self) -> Ordering {
+                self.cmp(other)
+            }
+
+            fn to_param(&self) -> ParamValue {
+                match i64::try_from(*self) {
+                    Ok(value) => ParamValue::Int(value),
+                    Err(_) => ParamValue::Float(*self as f64),
+                }
+            }
+
+            fn from_param(value: &ParamValue) -> Option<Self> {
+                match value {
+                    ParamValue::Int(v) => <$ty>::try_from(*v).ok(),
+                    _ => None,
+                }
+            }
+        }
+    )*};
+}
+
+impl Label for bool {
+    const KIND: LabelKind = LabelKind::Bool;
+    const DTYPE: &'static str = "bool";
+
+    fn label_cmp(&self, other: &Self) -> Ordering {
+        self.cmp(other)
+    }
+
+    fn to_param(&self) -> ParamValue {
+        ParamValue::Bool(*self)
+    }
+
+    fn from_param(value: &ParamValue) -> Option<Self> {
+        match value {
+            ParamValue::Bool(v) => Some(*v),
+            _ => None,
+        }
+    }
+}
+
+impl Label for String {
+    const KIND: LabelKind = LabelKind::Str;
+    const DTYPE: &'static str = "str";
+
+    fn label_cmp(&self, other: &Self) -> Ordering {
+        self.cmp(other)
+    }
+
+    fn to_param(&self) -> ParamValue {
+        ParamValue::Str(self.clone())
+    }
+
+    fn from_param(value: &ParamValue) -> Option<Self> {
+        match value {
+            ParamValue::Str(v) => Some(v.clone()),
+            _ => None,
+        }
+    }
+}
+
 float_label!(f32 => "float32", f64 => "float64");
-ord_label!(LabelKind::Integer;
+integer_label!(
     i8 => "int8", i16 => "int16", i32 => "int32", i64 => "int64",
     u8 => "uint8", u16 => "uint16", u32 => "uint32", u64 => "uint64", usize => "uint64");
-ord_label!(LabelKind::Bool; bool => "bool");
-ord_label!(LabelKind::Str; String => "str");
 
 /// Sorted distinct labels, as `numpy.unique`.
 pub fn unique_sorted<'a, T: Label>(values: impl IntoIterator<Item = &'a T>) -> Vec<T> {
@@ -158,6 +232,19 @@ mod tests {
         let strings = ["b", "a", "b"].map(String::from);
         assert_eq!(unique_sorted(strings.iter()), ["a", "b"].map(String::from));
         assert_eq!(unique_sorted([2_i64, -1, 2].iter()), vec![-1, 2]);
+    }
+
+    #[test]
+    fn labels_convert_to_and_from_parameters() {
+        assert_eq!(3_i64.to_param(), ParamValue::Int(3));
+        assert_eq!(i64::from_param(&ParamValue::Int(3)), Some(3));
+        assert_eq!(u8::from_param(&ParamValue::Int(300)), None);
+        assert_eq!(f64::from_param(&ParamValue::Int(2)), Some(2.0));
+        assert_eq!(
+            String::from_param(&ParamValue::Str("a".into())),
+            Some("a".to_owned())
+        );
+        assert_eq!(bool::from_param(&ParamValue::Int(1)), None);
     }
 
     #[test]

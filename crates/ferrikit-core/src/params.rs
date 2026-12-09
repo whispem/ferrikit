@@ -5,6 +5,7 @@ use std::fmt;
 use crate::error::{Error, Result};
 use crate::estimator::Estimator;
 use crate::pyfmt;
+use crate::random::SharedRandomState;
 
 /// Value of an estimator parameter.
 ///
@@ -34,6 +35,11 @@ pub enum ParamValue {
     /// Copying a parameter value copies the estimator without its fitted
     /// state, as `sklearn.base.clone` does.
     Estimator(Box<dyn Estimator>),
+    /// A `RandomState` instance passed as `random_state`.
+    ///
+    /// Copying a parameter value copies the generator state into a new
+    /// generator, as `sklearn.base.clone` deep-copies it.
+    RandomState(SharedRandomState),
 }
 
 impl ParamValue {
@@ -48,6 +54,7 @@ impl ParamValue {
             Self::Tuple(_) => "tuple",
             Self::List(_) => "list",
             Self::Estimator(estimator) => estimator.estimator_name(),
+            Self::RandomState(_) => "RandomState",
         }
     }
 
@@ -112,13 +119,21 @@ impl Clone for ParamValue {
             Self::Tuple(items) => Self::Tuple(items.clone()),
             Self::List(items) => Self::List(items.clone()),
             Self::Estimator(estimator) => Self::Estimator(estimator.clone_unfitted()),
+            Self::RandomState(state) => {
+                let copy = state
+                    .lock()
+                    .unwrap_or_else(|poisoned| poisoned.into_inner())
+                    .clone();
+                Self::RandomState(std::sync::Arc::new(std::sync::Mutex::new(copy)))
+            }
         }
     }
 }
 
 /// Values are equal when they have the same variant and content. Floats
 /// compare with `==`, so NaN differs from NaN as in Python. Estimators are
-/// equal when they have the same name and the same parameters.
+/// equal when they have the same name and the same parameters, and random
+/// generators when they are the same instance or have the same state.
 impl PartialEq for ParamValue {
     fn eq(&self, other: &Self) -> bool {
         match (self, other) {
@@ -131,6 +146,13 @@ impl PartialEq for ParamValue {
             (Self::Estimator(a), Self::Estimator(b)) => {
                 a.estimator_name() == b.estimator_name()
                     && a.get_params(false) == b.get_params(false)
+            }
+            (Self::RandomState(a), Self::RandomState(b)) => {
+                std::sync::Arc::ptr_eq(a, b) || {
+                    let a = a.lock().unwrap_or_else(|p| p.into_inner()).clone();
+                    let b = b.lock().unwrap_or_else(|p| p.into_inner()).clone();
+                    a == b
+                }
             }
             _ => false,
         }
@@ -156,6 +178,7 @@ impl fmt::Display for ParamValue {
             Self::Tuple(items) => write!(f, "({})", sequence(items)),
             Self::List(items) => write!(f, "[{}]", sequence(items)),
             Self::Estimator(estimator) => f.write_str(&estimator.repr()),
+            Self::RandomState(_) => f.write_str("RandomState(MT19937)"),
         }
     }
 }
