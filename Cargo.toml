@@ -3,6 +3,7 @@ resolver = "3"
 members = [
     "crates/ferrikit",
     "crates/ferrikit-core",
+    "crates/ferrikit-preprocessing",
     "crates/ferrikit-testing",
 ]
 
@@ -17,6 +18,7 @@ publish = false
 
 [workspace.dependencies]
 ferrikit-core = { path = "crates/ferrikit-core", version = "0.0.0" }
+ferrikit-preprocessing = { path = "crates/ferrikit-preprocessing", version = "0.0.0" }
 ferrikit-testing = { path = "crates/ferrikit-testing" }
 ndarray = { version = "0.17", default-features = false, features = ["std"] }
 num-traits = "0.2"

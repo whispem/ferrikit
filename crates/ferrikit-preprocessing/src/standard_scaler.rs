@@ -1,0 +1,424 @@
+//! `sklearn.preprocessing.StandardScaler`.
+
+use ferrikit_core::validation::{
+    CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
+    check_n_features, check_sample_weight,
+};
+use ferrikit_core::{
+    Error, Estimator, FeatureNamesOut, Fit, Float, InverseTransform, Param, ParamValue, PartialFit,
+    Result, Tags, Transform,
+};
+use ndarray::{Array1, Array2, ArrayView1, ArrayView2, Axis};
+
+use crate::moments::{incremental_mean_and_var, sqrt_warning_on_invalid};
+
+const NAME: &str = "StandardScaler";
+
+/// Number of samples seen by a fitted [`StandardScaler`], as
+/// `n_samples_seen_`.
+///
+/// scikit-learn stores one value when every feature has seen the same number
+/// of samples, and one value per feature otherwise. With sample weights the
+/// values are sums of weights.
+#[derive(Debug, Clone, PartialEq)]
+pub enum SamplesSeen {
+    /// Same count for every feature.
+    Uniform(f64),
+    /// Count per feature, when missing values differ between features.
+    PerFeature(Array1<f64>),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+struct Fitted {
+    n_features_in: usize,
+    mean: Option<Array1<f64>>,
+    var: Option<Array1<f64>>,
+    scale: Option<Array1<f64>>,
+    n_samples_seen: Array1<f64>,
+}
+
+/// Standardizes features by removing the mean and scaling to unit variance,
+/// as `sklearn.preprocessing.StandardScaler`.
+///
+/// Statistics are computed in `f64` and ignore NaN values, which are kept
+/// as NaN by [`Transform::transform`]. Features with zero or near-zero
+/// variance get a scale of 1.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StandardScaler {
+    /// `copy`. Kept for parameter compatibility: ferrikit transformations
+    /// always return a new array.
+    pub copy: bool,
+    /// Center the data before scaling.
+    pub with_mean: bool,
+    /// Scale the data to unit variance.
+    pub with_std: bool,
+    fitted: Option<Fitted>,
+}
+
+impl Default for StandardScaler {
+    fn default() -> Self {
+        Self {
+            copy: true,
+            with_mean: true,
+            with_std: true,
+            fitted: None,
+        }
+    }
+}
+
+impl StandardScaler {
+    /// A scaler with the default parameters.
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Sets `copy`.
+    pub fn copy(mut self, copy: bool) -> Self {
+        self.copy = copy;
+        self
+    }
+
+    /// Sets `with_mean`.
+    pub fn with_mean(mut self, with_mean: bool) -> Self {
+        self.with_mean = with_mean;
+        self
+    }
+
+    /// Sets `with_std`.
+    pub fn with_std(mut self, with_std: bool) -> Self {
+        self.with_std = with_std;
+        self
+    }
+
+    fn fitted(&self) -> Result<&Fitted> {
+        self.fitted.as_ref().ok_or_else(|| Error::not_fitted(NAME))
+    }
+
+    /// Number of features seen during `fit`, as `n_features_in_`.
+    pub fn n_features_in(&self) -> Result<usize> {
+        Ok(self.fitted()?.n_features_in)
+    }
+
+    /// Per-feature mean, as `mean_`. `None` when both `with_mean` and
+    /// `with_std` are `false`.
+    pub fn mean(&self) -> Result<Option<ArrayView1<'_, f64>>> {
+        Ok(self.fitted()?.mean.as_ref().map(|a| a.view()))
+    }
+
+    /// Per-feature variance, as `var_`. `None` when `with_std` is `false`.
+    pub fn var(&self) -> Result<Option<ArrayView1<'_, f64>>> {
+        Ok(self.fitted()?.var.as_ref().map(|a| a.view()))
+    }
+
+    /// Per-feature scale, as `scale_`. `None` when `with_std` is `false`.
+    pub fn scale(&self) -> Result<Option<ArrayView1<'_, f64>>> {
+        Ok(self.fitted()?.scale.as_ref().map(|a| a.view()))
+    }
+
+    /// Number of samples seen, as `n_samples_seen_`.
+    pub fn n_samples_seen(&self) -> Result<SamplesSeen> {
+        let counts = &self.fitted()?.n_samples_seen;
+        Ok(match counts.first() {
+            Some(first) if counts.iter().all(|c| c == first) => SamplesSeen::Uniform(*first),
+            _ => SamplesSeen::PerFeature(counts.clone()),
+        })
+    }
+
+    /// Fits with sample weights, as `fit(X, sample_weight=...)`.
+    pub fn fit_with_sample_weight<F: Float>(
+        &mut self,
+        x: ArrayView2<'_, F>,
+        sample_weight: Option<ArrayView1<'_, F>>,
+    ) -> Result<()> {
+        self.fitted = None;
+        self.partial_fit_with_sample_weight(x, sample_weight)
+    }
+
+    /// Updates the statistics with one batch and sample weights, as
+    /// `partial_fit(X, sample_weight=...)`.
+    pub fn partial_fit_with_sample_weight<F: Float>(
+        &mut self,
+        x: ArrayView2<'_, F>,
+        sample_weight: Option<ArrayView1<'_, F>>,
+    ) -> Result<()> {
+        let options = CheckOptions {
+            ensure_all_finite: Finiteness::AllowNan,
+            input_name: "X".to_owned(),
+            ..CheckOptions::for_estimator(NAME)
+        };
+        check_array(x, &options)?;
+        if let Some(previous) = &self.fitted {
+            check_n_features(NAME, previous.n_features_in, x.ncols())?;
+        }
+        let sample_weight = match sample_weight {
+            Some(weights) => Some(check_sample_weight(Some(weights), x.nrows())?),
+            None => None,
+        };
+        let n_features = x.ncols();
+        let zeros = Array1::<f64>::zeros(n_features);
+        let (last_mean, last_var, last_count) = match &self.fitted {
+            Some(previous) => (
+                previous.mean.clone().unwrap_or_else(|| zeros.clone()),
+                previous.var.clone(),
+                previous.n_samples_seen.clone(),
+            ),
+            None => (
+                zeros.clone(),
+                self.with_std.then(|| zeros.clone()),
+                zeros.clone(),
+            ),
+        };
+
+        let (mean, var, n_samples_seen) = if !self.with_mean && !self.with_std {
+            // scikit-learn counts the non-missing values and ignores the
+            // weights in this case.
+            let non_missing = x.map_axis(Axis(0), |column| {
+                column.iter().filter(|v| !v.is_nan()).count() as f64
+            });
+            (None, None, last_count + non_missing)
+        } else {
+            let moments = incremental_mean_and_var(
+                x,
+                &last_mean,
+                last_var.as_ref(),
+                &last_count,
+                sample_weight.as_ref().map(|a| a.view()),
+            );
+            (Some(moments.mean), moments.var, moments.count)
+        };
+
+        let scale = if self.with_std {
+            let var = var.as_ref().ok_or_else(|| {
+                Error::unsupported("StandardScaler partial_fit enabling with_std")
+            })?;
+            let mean = mean.as_ref().unwrap_or(&zeros);
+            let mut scale = sqrt_warning_on_invalid(var);
+            for j in 0..n_features {
+                if is_constant_feature(var[j], mean[j], n_samples_seen[j]) {
+                    scale[j] = 1.0;
+                }
+            }
+            Some(scale)
+        } else {
+            None
+        };
+
+        self.fitted = Some(Fitted {
+            n_features_in: n_features,
+            mean,
+            var,
+            scale,
+            n_samples_seen,
+        });
+        Ok(())
+    }
+
+    fn validate_for_transform<F: Float>(&self, x: ArrayView2<'_, F>) -> Result<&Fitted> {
+        check_is_fitted(self, None)?;
+        let fitted = self.fitted()?;
+        let options = CheckOptions {
+            ensure_all_finite: Finiteness::AllowNan,
+            input_name: "X".to_owned(),
+            ..CheckOptions::for_estimator(NAME)
+        };
+        check_array(x, &options)?;
+        check_n_features(NAME, fitted.n_features_in, x.ncols())?;
+        Ok(fitted)
+    }
+}
+
+/// Detects features whose variance is within rounding error of zero, as
+/// `sklearn.preprocessing._data._is_constant_feature`.
+fn is_constant_feature(var: f64, mean: f64, n_samples: f64) -> bool {
+    let eps = f64::EPSILON;
+    let mean_term = n_samples * mean * eps;
+    var <= n_samples * eps * var + mean_term * mean_term
+}
+
+/// Applies a per-feature operation in place with the broadcasting rules
+/// NumPy uses for `X op= vector`, including its errors.
+fn apply_per_feature<F: Float>(
+    x: &mut Array2<F>,
+    vector: &Array1<f64>,
+    operation: impl Fn(F, F) -> F,
+) -> Result<()> {
+    let (rows, columns) = x.dim();
+    let length = vector.len();
+    if length != columns && length != 1 {
+        let message = if columns == 1 {
+            format!(
+                "non-broadcastable output operand with shape ({rows},1) doesn't match the \
+                 broadcast shape ({rows},{length})"
+            )
+        } else {
+            format!(
+                "operands could not be broadcast together with shapes ({rows},{columns}) \
+                 ({length},) ({rows},{columns}) "
+            )
+        };
+        return Err(Error::invalid_input(message));
+    }
+    let factors: Vec<F> = (0..columns)
+        .map(|j| F::from_f64(vector[if length == 1 { 0 } else { j }]))
+        .collect();
+    for mut row in x.rows_mut() {
+        for (value, factor) in row.iter_mut().zip(&factors) {
+            *value = operation(*value, *factor);
+        }
+    }
+    Ok(())
+}
+
+fn require<'a>(value: &'a Option<Array1<f64>>, attribute: &str) -> Result<&'a Array1<f64>> {
+    value.as_ref().ok_or_else(|| {
+        Error::unsupported(format!(
+            "StandardScaler using {attribute} after fitting without it"
+        ))
+    })
+}
+
+impl Estimator for StandardScaler {
+    fn estimator_name(&self) -> &'static str {
+        NAME
+    }
+
+    fn params(&self) -> Vec<Param> {
+        vec![
+            Param::new("copy", self.copy, true),
+            Param::new("with_mean", self.with_mean, true),
+            Param::new("with_std", self.with_std, true),
+        ]
+    }
+
+    fn set_param(&mut self, name: &str, value: ParamValue) -> Result<()> {
+        let value = value.expect_bool(NAME, name)?;
+        match name {
+            "copy" => self.copy = value,
+            "with_mean" => self.with_mean = value,
+            "with_std" => self.with_std = value,
+            _ => unreachable!("set_params only passes known names"),
+        }
+        Ok(())
+    }
+
+    fn clone_unfitted(&self) -> Box<dyn Estimator> {
+        Box::new(Self {
+            fitted: None,
+            ..self.clone()
+        })
+    }
+
+    /// Tags of scikit-learn 1.9.1, except `input_tags.sparse` and
+    /// `array_api_support`, which are `false` because ferrikit does not
+    /// support sparse input or the array API.
+    fn tags(&self) -> Tags {
+        let mut tags = Tags::base().transformer_mixin();
+        tags.input_tags.allow_nan = true;
+        if let Some(transformer_tags) = tags.transformer_tags.as_mut() {
+            transformer_tags.preserves_dtype = vec!["float64".to_owned(), "float32".to_owned()];
+        }
+        tags
+    }
+
+    fn is_fitted(&self) -> bool {
+        self.fitted.is_some()
+    }
+}
+
+impl<F: Float> Fit<F> for StandardScaler {
+    fn fit(&mut self, x: ArrayView2<'_, F>) -> Result<()> {
+        self.fit_with_sample_weight(x, None)
+    }
+}
+
+impl<F: Float> PartialFit<F> for StandardScaler {
+    fn partial_fit(&mut self, x: ArrayView2<'_, F>) -> Result<()> {
+        self.partial_fit_with_sample_weight(x, None)
+    }
+}
+
+impl<F: Float> Transform<F> for StandardScaler {
+    fn transform(&self, x: ArrayView2<'_, F>) -> Result<Array2<F>> {
+        let fitted = self.validate_for_transform(x)?;
+        let mut out = x.to_owned();
+        if self.with_mean {
+            apply_per_feature(&mut out, require(&fitted.mean, "mean_")?, |v, m| v - m)?;
+        }
+        if self.with_std {
+            apply_per_feature(&mut out, require(&fitted.scale, "scale_")?, |v, s| v / s)?;
+        }
+        Ok(out)
+    }
+}
+
+impl<F: Float> InverseTransform<F> for StandardScaler {
+    /// As in scikit-learn, the number of features is not checked: NumPy
+    /// broadcasting rules apply.
+    fn inverse_transform(&self, x: ArrayView2<'_, F>) -> Result<Array2<F>> {
+        check_is_fitted(self, None)?;
+        let fitted = self.fitted()?;
+        let options = CheckOptions {
+            ensure_all_finite: Finiteness::AllowNan,
+            ..CheckOptions::default()
+        };
+        check_array(x, &options)?;
+        let mut out = x.to_owned();
+        if self.with_std {
+            apply_per_feature(&mut out, require(&fitted.scale, "scale_")?, |v, s| v * s)?;
+        }
+        if self.with_mean {
+            apply_per_feature(&mut out, require(&fitted.mean, "mean_")?, |v, m| v + m)?;
+        }
+        Ok(out)
+    }
+}
+
+impl FeatureNamesOut for StandardScaler {
+    fn get_feature_names_out(&self, input_features: Option<&[String]>) -> Result<Vec<String>> {
+        check_is_fitted(self, None)?;
+        check_feature_names_in(self.fitted()?.n_features_in, input_features)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use ferrikit_core::FitTransform;
+    use ndarray::array;
+
+    use super::*;
+
+    #[test]
+    fn standardizes_columns() {
+        let x = array![[1.0, 10.0], [3.0, 30.0]];
+        let mut scaler = StandardScaler::new();
+        let out = scaler.fit_transform(x.view()).unwrap();
+        assert_eq!(out, array![[-1.0, -1.0], [1.0, 1.0]]);
+        assert_eq!(scaler.inverse_transform(out.view()).unwrap(), x);
+    }
+
+    #[test]
+    fn unfitted_scaler_reports_not_fitted() {
+        let scaler = StandardScaler::new();
+        let x = array![[1.0]];
+        assert!(matches!(
+            Transform::<f64>::transform(&scaler, x.view()),
+            Err(Error::NotFitted { .. })
+        ));
+        assert!(matches!(scaler.mean(), Err(Error::NotFitted { .. })));
+    }
+
+    #[test]
+    fn clone_unfitted_drops_the_state() {
+        let mut scaler = StandardScaler::new().with_mean(false);
+        Fit::<f64>::fit(&mut scaler, array![[1.0], [2.0]].view()).unwrap();
+        let copy = scaler.clone_unfitted();
+        assert!(!copy.is_fitted());
+        assert_eq!(copy.repr(), "StandardScaler(with_mean=False)");
+    }
+
+    #[test]
+    fn constant_feature_detection() {
+        assert!(is_constant_feature(0.0, 5.0, 3.0));
+        assert!(!is_constant_feature(1.0, 5.0, 3.0));
+    }
+}

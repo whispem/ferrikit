@@ -27,6 +27,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ferrikit-preprocessing"
+version = "0.0.0"
+dependencies = [
+ "ferrikit-core",
+ "ferrikit-testing",
+ "ndarray",
+ "serde_json",
+]
+
+[[package]]
 name = "ferrikit-testing"
 version = "0.0.0"
 dependencies = [
