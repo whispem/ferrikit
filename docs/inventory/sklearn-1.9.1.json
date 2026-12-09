@@ -348,7 +348,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "get_params, set_params, clone and the representation are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. get_metadata_routing is not implemented (metadata routing). Deviations: the representation is always on one line, while scikit-learn wraps beyond 80 characters and shortens beyond 700 non-blank characters; parameter types are checked by set_params instead of fit; get_params returns unfitted copies of nested estimators; an int given to a float parameter is stored as a float.",
    "parameters": [
     {
      "default": null,
@@ -364,9 +364,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Estimator",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Base class for all estimators in scikit-learn.",
    "symbol": "BaseEstimator"
   },
@@ -541,7 +541,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with accuracy_score in the metrics brick.",
    "parameters": [
     {
      "default": null,
@@ -557,9 +557,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Tags::classifier_mixin",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Mixin class for all classifiers in scikit-learn.",
    "symbol": "ClassifierMixin"
   },
@@ -596,7 +596,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_predict comes with the capability traits.",
    "parameters": [
     {
      "default": null,
@@ -612,9 +612,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Tags::cluster_mixin",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Mixin class for all cluster estimators in scikit-learn.",
    "symbol": "ClusterMixin"
   },
@@ -645,7 +645,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with the capability traits.",
    "parameters": [
     {
      "default": null,
@@ -661,9 +661,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Tags::density_mixin",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Mixin class for all density estimators in scikit-learn.",
    "symbol": "DensityMixin"
   },
@@ -776,7 +776,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_predict comes with the capability traits.",
    "parameters": [
     {
      "default": null,
@@ -792,9 +792,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Tags::outlier_mixin",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Mixin class for all outlier detection estimators in scikit-learn.",
    "symbol": "OutlierMixin"
   },
@@ -834,7 +834,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with r2_score in the metrics brick.",
    "parameters": [
     {
      "default": null,
@@ -850,9 +850,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Tags::regressor_mixin",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Mixin class for all regression estimators in scikit-learn.",
    "symbol": "RegressorMixin"
   },
@@ -911,7 +911,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_transform and set_output come with the capability traits.",
    "parameters": [
     {
      "default": null,
@@ -927,9 +927,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Tags::transformer_mixin",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Mixin class for all transformers in scikit-learn.",
    "symbol": "TransformerMixin"
   },
@@ -1004,7 +1004,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "Clones one estimator; compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. Lists, tuples and sets of estimators are cloned by mapping clone over them; the safe parameter has no equivalent because only estimators can be passed.",
    "parameters": [
     {
      "default": null,
@@ -1020,9 +1020,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::clone",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Construct a new unfitted estimator with the same parameters.",
    "symbol": "clone"
   },
@@ -1046,7 +1046,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": null,
@@ -1056,9 +1056,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::is_classifier",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Return True if the given estimator is (probably) a classifier.",
    "symbol": "is_classifier"
   },
@@ -1073,7 +1073,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": null,
@@ -1083,9 +1083,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::is_clusterer",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Return True if the given estimator is (probably) a clusterer.",
    "symbol": "is_clusterer"
   },
@@ -1104,7 +1104,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": null,
@@ -1114,9 +1114,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::is_regressor",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Return True if the given estimator is (probably) a regressor.",
    "symbol": "is_regressor"
   },
@@ -1130,7 +1130,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": null,
@@ -1140,9 +1140,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::is_outlier_detector",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Return True if the given estimator is (probably) an outlier detector.",
    "symbol": "is_outlier_detector"
   },
@@ -74359,7 +74359,7 @@
    "kind": "class",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. The private _skip_test field is not reproduced.",
    "parameters": [
     {
      "default": null,
@@ -74429,9 +74429,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::Tags",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Tags for the estimator.",
    "symbol": "Tags"
   },
@@ -74443,7 +74443,7 @@
    "kind": "class",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": "False",
@@ -74507,9 +74507,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::InputTags",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Tags for the input data.",
    "symbol": "InputTags"
   },
@@ -74521,7 +74521,7 @@
    "kind": "class",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": null,
@@ -74561,9 +74561,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::TargetTags",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Tags for the target data.",
    "symbol": "TargetTags"
   },
@@ -74575,7 +74575,7 @@
    "kind": "class",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": "False",
@@ -74597,9 +74597,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::ClassifierTags",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Tags for the classifier.",
    "symbol": "ClassifierTags"
   },
@@ -74611,7 +74611,7 @@
    "kind": "class",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": "False",
@@ -74621,9 +74621,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::RegressorTags",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Tags for the regressor.",
    "symbol": "RegressorTags"
   },
@@ -74635,7 +74635,7 @@
    "kind": "class",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": "<factory>",
@@ -74645,9 +74645,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::TransformerTags",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Tags for the transformer.",
    "symbol": "TransformerTags"
   },
@@ -74664,7 +74664,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Returns Estimator::tags; compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
    "parameters": [
     {
      "default": null,
@@ -74674,9 +74674,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::get_tags",
    "section": null,
-   "status": "not_started",
+   "status": "verified",
    "summary": "Get estimator tags.",
    "symbol": "get_tags"
   },

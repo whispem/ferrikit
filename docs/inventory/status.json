@@ -1,4 +1,64 @@
 {
+ "sklearn.base.BaseEstimator": {
+  "notes": "get_params, set_params, clone and the representation are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. get_metadata_routing is not implemented (metadata routing). Deviations: the representation is always on one line, while scikit-learn wraps beyond 80 characters and shortens beyond 700 non-blank characters; parameter types are checked by set_params instead of fit; get_params returns unfitted copies of nested estimators; an int given to a float parameter is stored as a float.",
+  "rust_equivalent": "ferrikit_core::Estimator",
+  "status": "in_progress"
+ },
+ "sklearn.base.ClassifierMixin": {
+  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with accuracy_score in the metrics brick.",
+  "rust_equivalent": "ferrikit_core::Tags::classifier_mixin",
+  "status": "in_progress"
+ },
+ "sklearn.base.ClusterMixin": {
+  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_predict comes with the capability traits.",
+  "rust_equivalent": "ferrikit_core::Tags::cluster_mixin",
+  "status": "in_progress"
+ },
+ "sklearn.base.DensityMixin": {
+  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with the capability traits.",
+  "rust_equivalent": "ferrikit_core::Tags::density_mixin",
+  "status": "in_progress"
+ },
+ "sklearn.base.OutlierMixin": {
+  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_predict comes with the capability traits.",
+  "rust_equivalent": "ferrikit_core::Tags::outlier_mixin",
+  "status": "in_progress"
+ },
+ "sklearn.base.RegressorMixin": {
+  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. score comes with r2_score in the metrics brick.",
+  "rust_equivalent": "ferrikit_core::Tags::regressor_mixin",
+  "status": "in_progress"
+ },
+ "sklearn.base.TransformerMixin": {
+  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_transform and set_output come with the capability traits.",
+  "rust_equivalent": "ferrikit_core::Tags::transformer_mixin",
+  "status": "in_progress"
+ },
+ "sklearn.base.clone": {
+  "notes": "Clones one estimator; compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. Lists, tuples and sets of estimators are cloned by mapping clone over them; the safe parameter has no equivalent because only estimators can be passed.",
+  "rust_equivalent": "ferrikit_core::clone",
+  "status": "functionally_implemented"
+ },
+ "sklearn.base.is_classifier": {
+  "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::is_classifier",
+  "status": "verified"
+ },
+ "sklearn.base.is_clusterer": {
+  "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::is_clusterer",
+  "status": "verified"
+ },
+ "sklearn.base.is_outlier_detector": {
+  "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::is_outlier_detector",
+  "status": "verified"
+ },
+ "sklearn.base.is_regressor": {
+  "notes": "Based on Tags::estimator_type as in scikit-learn 1.9.1; compared for every mixin combination in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::is_regressor",
+  "status": "verified"
+ },
  "sklearn.callback": {
   "notes": "Experimental callback API (SLEP023) with a minimal implementation in the reference version. Deferred until the API is stable upstream.",
   "status": "unsupported"
@@ -47,5 +107,40 @@
   "notes": "Emission sites come with the estimators that emit it.",
   "rust_equivalent": "ferrikit_core::Warning::UndefinedMetric",
   "status": "functionally_implemented"
+ },
+ "sklearn.utils.ClassifierTags": {
+  "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::ClassifierTags",
+  "status": "verified"
+ },
+ "sklearn.utils.InputTags": {
+  "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::InputTags",
+  "status": "verified"
+ },
+ "sklearn.utils.RegressorTags": {
+  "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::RegressorTags",
+  "status": "verified"
+ },
+ "sklearn.utils.Tags": {
+  "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. The private _skip_test field is not reproduced.",
+  "rust_equivalent": "ferrikit_core::Tags",
+  "status": "verified"
+ },
+ "sklearn.utils.TargetTags": {
+  "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::TargetTags",
+  "status": "verified"
+ },
+ "sklearn.utils.TransformerTags": {
+  "notes": "Fields and defaults compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::TransformerTags",
+  "status": "verified"
+ },
+ "sklearn.utils.get_tags": {
+  "notes": "Returns Estimator::tags; compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
+  "rust_equivalent": "ferrikit_core::get_tags",
+  "status": "verified"
  }
 }

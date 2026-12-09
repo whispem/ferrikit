@@ -10,7 +10,8 @@ runtime.
 ## Status
 
 No estimator is implemented. The repository contains the specification, the
-workspace skeleton, and the errors and warnings of `sklearn.exceptions`.
+workspace skeleton, the errors and warnings of `sklearn.exceptions`, and the
+parameter, cloning and tag parts of `sklearn.base`.
 Nothing is published on crates.io.
 
 The status of every scikit-learn symbol is in the
@@ -48,6 +49,10 @@ cargo test --workspace --all-targets --locked
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.
 - The default warning handler does not deduplicate repeated warnings.
+- Estimator representations are always on one line. scikit-learn wraps them
+  beyond 80 characters and shortens them beyond 700 non-blank characters.
+- Parameter types are checked by `set_params`, not by `fit`.
+- `get_params` returns unfitted copies of nested estimators.
 - `sklearn.callback` is out of scope until the callback API is stable
   upstream.
 

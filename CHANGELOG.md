@@ -27,3 +27,15 @@ and this project adheres to
 - `warn`, `capture_warnings` and `set_warning_handler`.
 - Differential test fixtures generated from scikit-learn 1.9.1 by
   `tools/oracle`, checked in CI.
+- `ferrikit_core::Estimator`, with `get_params`, `set_params`, `repr` and
+  `clone_unfitted`, and `ParamValue` and `Param` for parameters by name.
+- `clone`, `is_classifier`, `is_regressor`, `is_clusterer` and
+  `is_outlier_detector`.
+- `Tags`, `InputTags`, `TargetTags`, `TransformerTags`, `ClassifierTags`,
+  `RegressorTags`, `EstimatorType`, `get_tags` and the tag changes of the
+  scikit-learn mixins.
+- `Error::Attribute` for `AttributeError`.
+- `ferrikit_core::pyfmt`, Python `repr` formatting of floats, strings and
+  booleans.
+- `ferrikit::base`, `ferrikit::exceptions` and `ferrikit::utils` modules in the
+  facade crate.

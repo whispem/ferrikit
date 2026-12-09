@@ -65,23 +65,32 @@ fit estimators whose type is known only at runtime.
 
 ferrikit keeps this model:
 
-- An estimator is a struct with public parameter fields and a private fitted
-  state (`Option<Fitted>`).
+- An estimator is a struct with parameter fields and a private fitted state.
+  It implements the `Estimator` trait.
 - `fit(&mut self, ...) -> Result<&mut Self>` replaces the fitted state.
 - Methods that need a fitted state return `Error::NotFitted` when it is
   absent. Fitted attributes are read through methods that return the same
   error.
+- An implementor lists its parameters with `params()`, each with its current
+  and default value, and sets one parameter with `set_param`. A parameter
+  that holds an estimator is exposed for nested access with
+  `nested_estimator_mut`.
+- The trait provides `get_params(deep)`, `set_params` with nested names such
+  as `svc__C`, and `repr()`, with the ordering, error messages and
+  representation rules of scikit-learn. Values are `ParamValue`, an enum of
+  the Python types used by parameters.
+- `set_param` checks the type of the value, because fields are typed.
+  scikit-learn checks types in `fit`. Value ranges are checked in `fit`, as in
+  scikit-learn.
 - `clone_unfitted()` returns a copy with the same parameters and no fitted
   state, as `sklearn.base.clone` does.
-- Parameters are also reachable by name through `get_params` and
-  `set_params`, with a `ParamValue` enum. This is required by grid search and
-  by nested parameter names such as `svc__C`.
 - Capabilities are traits: `Fit`, `Predict`, `PredictProba`,
   `DecisionFunction`, `Transform`, `InverseTransform`, `Score`,
   `PartialFit`, and so on. Each trait is object safe so that meta-estimators
   can hold `Box<dyn ...>`.
-- Estimator tags (`__sklearn_tags__`) are a `Tags` struct returned by every
-  estimator.
+- Estimator tags (`__sklearn_tags__`) are a `Tags` struct returned by
+  `Estimator::tags`. The changes made by each scikit-learn mixin are methods
+  of `Tags`, applied from the mixin closest to `BaseEstimator` outwards.
 
 A typestate design (one type before fitting, one after) was considered and
 rejected: it does not support setting parameters by name on estimators of

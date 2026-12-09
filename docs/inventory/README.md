@@ -54,7 +54,7 @@ the public scope.
 | Status | Meaning |
 |---|---|
 | `not_started` | No Rust code exists. |
-| `in_progress` | Work has started on a branch. |
+| `in_progress` | Partially implemented. The notes give the implemented scope and what is missing. |
 | `api_implemented` | The Rust API exists. Behaviour is incomplete or untested. |
 | `functionally_implemented` | Behaviour is implemented and has unit tests. Differential tests are missing or incomplete. |
 | `verified` | All criteria in `docs/parity-criteria.md` are met. |
