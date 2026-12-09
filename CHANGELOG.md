@@ -17,6 +17,10 @@ and this project adheres to
 - `check_random_state` with `Seed` and `SharedRandomState`, exposed under
   `ferrikit::utils`.
 - `Error::Overflow` for `OverflowError`.
+- `ferrikit-metrics` crate with `accuracy_score` and `r2_score`, exposed as
+  `ferrikit::metrics`.
+- `Error::ZeroDivision` for `ZeroDivisionError`.
+- `check_array_1d_or_2d` for one- and two-dimensional inputs.
 
 ### Changed
 

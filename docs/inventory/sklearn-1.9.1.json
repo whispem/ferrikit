@@ -45601,7 +45601,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.metrics",
-   "notes": "",
+   "notes": "Binary, multiclass and dense multilabel targets of any label type, normalize and sample_weight, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and warnings. y_true and y_pred must have the same label type, where scikit-learn compares values of different dtypes. Sparse multilabel input is not supported.",
    "parameters": [
     {
      "default": null,
@@ -45629,9 +45629,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_metrics::accuracy_score",
    "section": "Classification metrics",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Accuracy classification score.",
    "symbol": "accuracy_score"
   },
@@ -48078,7 +48078,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.metrics",
-   "notes": "",
+   "notes": "Single and multi-output targets, sample_weight, every multioutput option and force_finite, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
    "parameters": [
     {
      "default": null,
@@ -48112,9 +48112,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_metrics::r2_score",
    "section": "Regression metrics",
-   "status": "not_started",
+   "status": "verified",
    "summary": ":math:`R^2` (coefficient of determination) regression score function.",
    "symbol": "r2_score"
   },

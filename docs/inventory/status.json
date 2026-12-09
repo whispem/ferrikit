@@ -113,6 +113,16 @@
   "rust_equivalent": "ferrikit_core::Warning::UndefinedMetric",
   "status": "functionally_implemented"
  },
+ "sklearn.metrics.accuracy_score": {
+  "notes": "Binary, multiclass and dense multilabel targets of any label type, normalize and sample_weight, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and warnings. y_true and y_pred must have the same label type, where scikit-learn compares values of different dtypes. Sparse multilabel input is not supported.",
+  "rust_equivalent": "ferrikit_metrics::accuracy_score",
+  "status": "functionally_implemented"
+ },
+ "sklearn.metrics.r2_score": {
+  "notes": "Single and multi-output targets, sample_weight, every multioutput option and force_finite, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::r2_score",
+  "status": "verified"
+ },
  "sklearn.preprocessing.StandardScaler": {
   "notes": "Dense input. fit, partial_fit, transform, inverse_transform, fit_transform, get_feature_names_out, sample weights, NaN handling, near-constant features and fitted attributes are compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_standard_scaler.rs, including errors and NumPy warnings, for float64 and float32. Not implemented: sparse input, set_output, set_callbacks (callback API), metadata routing methods and feature_names_in_ (no data frames). The copy parameter has no effect because transformations return new arrays. Fitted attributes are methods that return NotFittedError before fit, where scikit-learn raises AttributeError. A fit that fails leaves the scaler unfitted. The sparse and array_api_support tags are false.",
   "rust_equivalent": "ferrikit_preprocessing::StandardScaler",
