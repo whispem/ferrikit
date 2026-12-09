@@ -7,11 +7,15 @@
 //!
 //! [`Fit`] covers estimators that learn from the features only, such as
 //! transformers; `y` is not taken because scikit-learn ignores it for them.
-//! Estimators that learn from a target use a separate trait.
+//! Estimators that learn from a target implement [`FitSupervised`].
+//!
+//! Targets are arrays of any dimension: one dimension for a single output and
+//! two dimensions for several outputs, as in scikit-learn. Predictions follow
+//! the same convention.
 
-use ndarray::{Array2, ArrayView2};
+use ndarray::{Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD};
 
-use crate::data::Float;
+use crate::data::{Float, Label};
 use crate::error::Result;
 use crate::estimator::Estimator;
 
@@ -58,4 +62,30 @@ pub trait FeatureNamesOut: Estimator {
     /// Returns the output feature names. `input_features` overrides the
     /// names of the input features.
     fn get_feature_names_out(&self, input_features: Option<&[String]>) -> Result<Vec<String>>;
+}
+
+/// Learns from features and a target, as `fit(X, y)` of a supervised
+/// estimator.
+pub trait FitSupervised<F: Float, T: Label>: Estimator {
+    /// Fits the estimator, replacing any previous fitted state.
+    fn fit(&mut self, x: ArrayView2<'_, F>, y: ArrayViewD<'_, T>) -> Result<()>;
+}
+
+/// Predicts targets, as `predict`.
+pub trait Predict<F: Float, T: Label>: Estimator {
+    /// Returns one prediction per sample: shape `(n_samples,)` for a single
+    /// output and `(n_samples, n_outputs)` otherwise.
+    fn predict(&self, x: ArrayView2<'_, F>) -> Result<ArrayD<T>>;
+}
+
+/// Scores predictions against a target, as `score`.
+pub trait Score<F: Float, T: Label>: Estimator {
+    /// Returns the score of the estimator on `x` and `y`: R^2 for regressors
+    /// and accuracy for classifiers, as the scikit-learn mixins define it.
+    fn score(
+        &self,
+        x: ArrayView2<'_, F>,
+        y: ArrayViewD<'_, T>,
+        sample_weight: Option<ArrayView1<'_, f64>>,
+    ) -> Result<f64>;
 }

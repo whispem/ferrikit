@@ -17,7 +17,10 @@ pub mod tags;
 pub mod validation;
 pub mod warning;
 
-pub use capability::{FeatureNamesOut, Fit, FitTransform, InverseTransform, PartialFit, Transform};
+pub use capability::{
+    FeatureNamesOut, Fit, FitSupervised, FitTransform, InverseTransform, PartialFit, Predict,
+    Score, Transform,
+};
 pub use data::{Float, Label, LabelKind};
 pub use error::{Error, Result};
 pub use estimator::{

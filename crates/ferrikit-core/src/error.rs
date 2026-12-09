@@ -71,6 +71,15 @@ pub enum Error {
         message: String,
     },
 
+    /// An index is out of range.
+    ///
+    /// Corresponds to `IndexError`.
+    #[error("{message}")]
+    Index {
+        /// Full error message.
+        message: String,
+    },
+
     /// A division by zero in a normalisation, such as weights that sum to
     /// zero.
     ///
@@ -149,6 +158,13 @@ impl Error {
         }
     }
 
+    /// Builds a [`Error::Index`] error.
+    pub fn index(message: impl Into<String>) -> Self {
+        Self::Index {
+            message: message.into(),
+        }
+    }
+
     /// Builds a [`Error::ZeroDivision`] error.
     pub fn zero_division(message: impl Into<String>) -> Self {
         Self::ZeroDivision {
@@ -183,6 +199,7 @@ impl Error {
             Self::InvalidType { .. } => Some("TypeError"),
             Self::Attribute { .. } => Some("AttributeError"),
             Self::Overflow { .. } => Some("OverflowError"),
+            Self::Index { .. } => Some("IndexError"),
             Self::ZeroDivision { .. } => Some("ZeroDivisionError"),
             Self::NotImplemented { .. } => Some("NotImplementedError"),
             Self::Unsupported { .. } => None,
@@ -249,6 +266,7 @@ mod tests {
             (Error::invalid_type("m"), "TypeError"),
             (Error::attribute("m"), "AttributeError"),
             (Error::overflow("m"), "OverflowError"),
+            (Error::index("m"), "IndexError"),
             (Error::zero_division("m"), "ZeroDivisionError"),
             (Error::not_implemented("m"), "NotImplementedError"),
         ];
