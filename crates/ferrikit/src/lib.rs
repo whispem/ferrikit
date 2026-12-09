@@ -1,15 +1,16 @@
 //! ferrikit reimplements the public API of scikit-learn in Rust.
 //!
-//! Modules follow the scikit-learn module names. No estimator is implemented
-//! yet. The status of every scikit-learn symbol is listed in
-//! `docs/inventory/compatibility-matrix.md` in the repository.
+//! Modules follow the scikit-learn module names. The status of every
+//! scikit-learn symbol is listed in `docs/inventory/compatibility-matrix.md`
+//! in the repository.
 
 pub use ferrikit_core::SKLEARN_REFERENCE_VERSION;
 
-/// Estimator contract, as `sklearn.base`.
+/// Estimator contract and capability traits, as `sklearn.base`.
 pub mod base {
     pub use ferrikit_core::{
-        Estimator, Param, ParamValue, clone, is_classifier, is_clusterer, is_outlier_detector,
+        Estimator, FeatureNamesOut, Fit, FitTransform, InverseTransform, Param, ParamValue,
+        PartialFit, Transform, clone, is_classifier, is_clusterer, is_outlier_detector,
         is_regressor,
     };
 }
@@ -40,4 +41,9 @@ pub mod utils {
     pub mod multiclass {
         pub use ferrikit_core::multiclass::*;
     }
+}
+
+/// Preprocessing estimators, as `sklearn.preprocessing`.
+pub mod preprocessing {
+    pub use ferrikit_preprocessing::*;
 }

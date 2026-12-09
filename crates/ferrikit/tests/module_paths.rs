@@ -64,3 +64,28 @@ fn validation_is_reachable_through_the_facade() {
         Ok(TargetType::Binary)
     );
 }
+
+#[test]
+fn standard_scaler_is_reachable_through_the_facade() {
+    use ferrikit::base::{FitTransform, InverseTransform};
+    use ferrikit::preprocessing::StandardScaler;
+
+    let x = ndarray::array![[1.0_f32, 10.0], [3.0, 30.0]];
+    let mut scaler = StandardScaler::new();
+    let scaled = scaler.fit_transform(x.view()).unwrap();
+    assert_eq!(scaled, ndarray::array![[-1.0_f32, -1.0], [1.0, 1.0]]);
+    assert_eq!(scaler.inverse_transform(scaled.view()).unwrap(), x);
+}
+
+#[test]
+fn readme_example() {
+    use ferrikit::base::{FitTransform, InverseTransform};
+    use ferrikit::preprocessing::StandardScaler;
+    use ndarray::array;
+
+    let x = array![[1.0, 10.0], [3.0, 30.0]];
+    let mut scaler = StandardScaler::new();
+    let scaled = scaler.fit_transform(x.view()).unwrap();
+    assert_eq!(scaled, array![[-1.0, -1.0], [1.0, 1.0]]);
+    assert_eq!(scaler.inverse_transform(scaled.view()).unwrap(), x);
+}

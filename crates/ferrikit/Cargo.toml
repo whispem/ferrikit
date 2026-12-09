@@ -11,6 +11,7 @@ publish.workspace = true
 
 [dependencies]
 ferrikit-core.workspace = true
+ferrikit-preprocessing.workspace = true
 
 [dev-dependencies]
 ndarray.workspace = true
