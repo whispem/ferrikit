@@ -1,0 +1,21 @@
+[package]
+name = "ferrikit-metrics"
+description = "Metrics of ferrikit, as sklearn.metrics."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+ferrikit-core.workspace = true
+ndarray.workspace = true
+
+[dev-dependencies]
+ferrikit-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
