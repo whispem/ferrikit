@@ -8,6 +8,7 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/base.py crates/ferrikit-core/tests/fixtures/base.json
 "$python" tools/oracle/validation.py crates/ferrikit-core/tests/fixtures/validation.json
 "$python" tools/oracle/random_state.py crates/ferrikit-core/tests/fixtures/random_state.json
+"$python" tools/oracle/lstsq.py crates/ferrikit-numeric/tests/fixtures/lstsq.json
 "$python" tools/oracle/metrics.py crates/ferrikit-metrics/tests/fixtures/metrics.json
 "$python" tools/oracle/standard_scaler.py crates/ferrikit-preprocessing/tests/fixtures/standard_scaler.json
 "$python" tools/oracle/dummy_regressor.py crates/ferrikit-linear/tests/fixtures/dummy_regressor.json

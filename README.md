@@ -36,9 +36,9 @@ of reference version is a documented migration.
 ## Requirements
 
 - Rust 1.97 or later. The repository pins 1.97.0 in `rust-toolchain.toml`.
-- Python 3.12 or later, NumPy 2.5.5 and scikit-learn 1.9.1, only to
-  regenerate the inventory (`tools/inventory`) and the differential test
-  fixtures (`tools/oracle/regenerate.sh`).
+- Python 3.12 or later, NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.9.1,
+  only to regenerate the inventory (`tools/inventory`) and the differential
+  test fixtures (`tools/oracle/regenerate.sh`).
 
 ## Example
 

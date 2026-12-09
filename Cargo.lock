@@ -222,7 +222,9 @@ dependencies = [
  "faer",
  "faer-ext",
  "ferrikit-core",
+ "ferrikit-testing",
  "ndarray",
+ "serde_json",
 ]
 
 [[package]]
