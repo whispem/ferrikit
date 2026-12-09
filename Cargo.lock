@@ -19,6 +19,7 @@ name = "ferrikit"
 version = "0.1.0"
 dependencies = [
  "ferrikit-core",
+ "ferrikit-metrics",
  "ferrikit-preprocessing",
  "ndarray",
 ]

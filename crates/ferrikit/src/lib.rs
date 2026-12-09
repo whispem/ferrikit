@@ -48,3 +48,8 @@ pub mod utils {
 pub mod preprocessing {
     pub use ferrikit_preprocessing::*;
 }
+
+/// Metrics, as `sklearn.metrics`.
+pub mod metrics {
+    pub use ferrikit_metrics::*;
+}

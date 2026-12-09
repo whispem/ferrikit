@@ -99,3 +99,18 @@ fn random_state_is_reachable_through_the_facade() {
     // numpy.random.RandomState(0).random_sample()
     assert_eq!(value, 0.5488135039273248);
 }
+
+#[test]
+fn metrics_are_reachable_through_the_facade() {
+    use ferrikit::metrics::{Multioutput, accuracy_score, r2_score};
+
+    let y_true = ndarray::array![1, 2, 3, 4];
+    let y_pred = ndarray::array![1, 2, 0, 4];
+    assert_eq!(
+        accuracy_score(y_true.view(), y_pred.view(), true, None),
+        Ok(0.75)
+    );
+    let y = ndarray::array![1.0, 2.0, 3.0];
+    let score = r2_score(y.view(), y.view(), None, &Multioutput::UniformAverage, true).unwrap();
+    assert_eq!(score.as_scalar(), Some(1.0));
+}
