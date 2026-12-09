@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the pinned toolchain
+        run: rustup toolchain install
+      - name: Show the toolchain
+        run: rustc --version && cargo --version
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test
+        run: cargo test --workspace --all-targets --locked
+      - name: Documentation
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --locked
+
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the inventory requirements
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -r tools/inventory/requirements.txt
+      - name: Fetch the scikit-learn reference sources
+        run: git clone --depth 1 --branch 1.9.1 https://github.com/scikit-learn/scikit-learn "$RUNNER_TEMP/sklearn-src"
+      - name: Regenerate the inventory
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tools/inventory/generate_inventory.py \
+            --sklearn-src "$RUNNER_TEMP/sklearn-src" \
+            --out-dir docs/inventory \
+            --status-file docs/inventory/status.json
+      - name: Check that the committed inventory is up to date
+        run: git diff --exit-code -- docs/inventory
