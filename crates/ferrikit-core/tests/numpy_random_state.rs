@@ -116,6 +116,24 @@ fn call(rng: &mut RandomState, method: &str, kwargs: &Value) -> Result<Output> {
             });
             ints(rng.choice(a, size.as_deref(), replace, p.as_deref())?)
         }
+        "binomial" => {
+            let n = int(kwargs, "n").expect("n");
+            let p = kwargs["p"].as_f64().unwrap_or(f64::NAN);
+            match size {
+                Some(shape) => ints(rng.binomial_array(n, p, &shape)?),
+                None => Output::Ints(vec![], vec![rng.binomial(n, p)?]),
+            }
+        }
+        "multinomial" => {
+            let n = int(kwargs, "n").expect("n");
+            let pvals: Vec<f64> = kwargs["pvals"]
+                .as_array()
+                .expect("pvals")
+                .iter()
+                .map(|v| v.as_f64().unwrap_or(f64::NAN))
+                .collect();
+            ints(rng.multinomial(n, &pvals, size.as_deref())?)
+        }
         other => panic!("unknown method {other}"),
     })
 }
@@ -194,7 +212,7 @@ fn fixture_comes_from_the_reference_version() {
 fn seeded_streams_match_numpy() {
     let fixture = fixture();
     let scenarios = fixture["scenarios"].as_array().expect("scenarios");
-    assert_eq!(scenarios.len(), 6);
+    assert_eq!(scenarios.len(), 8);
     for scenario in scenarios {
         let seed = &scenario["seed"];
         let mut rng = match seed {

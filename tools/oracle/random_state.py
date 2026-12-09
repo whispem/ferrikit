@@ -96,12 +96,42 @@ def mixed_calls(rng):
     ]
 
 
+def binomial_calls(rng):
+    return [
+        record(rng, "binomial", n=10, p=0.3, size=[5]),
+        record(rng, "binomial", n=100, p=0.4, size=[50]),
+        record(rng, "binomial", n=1000, p=0.7, size=[50]),
+        record(rng, "binomial", n=50, p=0.9, size=[5]),
+        record(rng, "binomial", n=10**6, p=0.3, size=[200]),
+        record(rng, "binomial", n=10**6, p=0.01, size=[20]),
+        record(rng, "binomial", n=0, p=0.5),
+        record(rng, "binomial", n=5, p=0.0, size=[2]),
+        record(rng, "binomial", n=5, p=1.0, size=[2]),
+        record(rng, "binomial", n=7, p=0.5),
+        record(rng, "multinomial", n=1, pvals=[0.2, 0.3, 0.5], size=[6]),
+        record(rng, "multinomial", n=20, pvals=[0.1, 0.6, 0.3]),
+        record(rng, "multinomial", n=100, pvals=[0.5, 0.5], size=[2, 2]),
+        record(rng, "multinomial", n=500, pvals=[0.05, 0.15, 0.3, 0.5], size=[3]),
+        record(rng, "multinomial", n=5, pvals=[]),
+        record(rng, "multinomial", n=3, pvals=[1.0, 0.0, 0.0], size=[2]),
+        record(rng, "binomial", n=-1, p=0.5),
+        record(rng, "binomial", n=5, p=1.5),
+        record(rng, "binomial", n=5, p=float("nan")),
+        record(rng, "multinomial", n=5, pvals=[0.6, 0.6, 0.1]),
+        record(rng, "multinomial", n=5, pvals=[-0.1, 1.1]),
+        record(rng, "multinomial", n=-1, pvals=[0.5, 0.5]),
+        record(rng, "random_sample"),
+    ]
+
+
 def scenarios():
     cases = []
     for seed in [0, 42, 2**32 - 1]:
         cases.append({"seed": seed, "calls": mixed_calls(np.random.RandomState(seed))})
     for seed in [[1, 2, 3], [0], list(range(700))]:
         cases.append({"seed": seed, "calls": mixed_calls(np.random.RandomState(seed))})
+    for seed in [0, 123]:
+        cases.append({"seed": seed, "calls": binomial_calls(np.random.RandomState(seed))})
     return cases
 
 

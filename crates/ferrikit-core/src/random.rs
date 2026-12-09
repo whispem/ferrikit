@@ -469,6 +469,210 @@ impl RandomState {
         Ok(found)
     }
 
+    /// One binomial value, as `binomial(n, p)`, with the inversion and BTPE
+    /// algorithms of NumPy's legacy `RandomState`.
+    pub fn binomial(&mut self, n: i64, p: f64) -> Result<i64> {
+        check_binomial(n, p)?;
+        Ok(self.legacy_binomial(n, p))
+    }
+
+    /// Binomial values, as `binomial(n, p, size=shape)`.
+    pub fn binomial_array(&mut self, n: i64, p: f64, shape: &[usize]) -> Result<ArrayD<i64>> {
+        check_binomial(n, p)?;
+        Ok(self.fill(shape, |rs| rs.legacy_binomial(n, p)))
+    }
+
+    /// Multinomial counts, as `multinomial(n, pvals, size=shape)`. The
+    /// result has shape `shape + [pvals.len()]`; `size` of `None` gives one
+    /// draw of shape `[pvals.len()]`.
+    pub fn multinomial(
+        &mut self,
+        n: i64,
+        pvals: &[f64],
+        size: Option<&[usize]>,
+    ) -> Result<ArrayD<i64>> {
+        if pvals.iter().any(|p| !(0.0..=1.0).contains(p)) {
+            return Err(Error::invalid_input(
+                "pvals < 0, pvals > 1 or pvals contains NaNs",
+            ));
+        }
+        let d = pvals.len();
+        if d > 0 && kahan_sum(&pvals[..d - 1]) > 1.0 + 1e-12 {
+            return Err(Error::invalid_input("sum(pvals[:-1]) > 1.0"));
+        }
+        let mut shape: Vec<usize> = size.map(<[usize]>::to_vec).unwrap_or_default();
+        shape.push(d);
+        if n < 0 {
+            return Err(Error::invalid_input("n < 0"));
+        }
+        let draws = shape_size(&shape).checked_div(d).unwrap_or(0);
+        let mut counts = vec![0_i64; shape_size(&shape)];
+        for draw in 0..draws {
+            let out = &mut counts[draw * d..(draw + 1) * d];
+            let mut remaining_p = 1.0;
+            let mut remaining_n = n;
+            for j in 0..d - 1 {
+                out[j] = self.legacy_binomial(remaining_n, pvals[j] / remaining_p);
+                remaining_n -= out[j];
+                if remaining_n <= 0 {
+                    break;
+                }
+                remaining_p -= pvals[j];
+            }
+            if remaining_n > 0 {
+                out[d - 1] = remaining_n;
+            }
+        }
+        Ok(ArrayD::from_shape_vec(IxDyn(&shape), counts).expect("counts fill the shape"))
+    }
+
+    /// `legacy_random_binomial_original`, without argument checks.
+    fn legacy_binomial(&mut self, n: i64, p: f64) -> i64 {
+        if p <= 0.5 {
+            if p * n as f64 <= 30.0 {
+                self.binomial_inversion(n, p)
+            } else {
+                self.binomial_btpe(n, p)
+            }
+        } else {
+            let q = 1.0 - p;
+            if q * n as f64 <= 30.0 {
+                n - self.binomial_inversion(n, q)
+            } else {
+                n - self.binomial_btpe(n, q)
+            }
+        }
+    }
+
+    /// `legacy_random_binomial_inversion`.
+    fn binomial_inversion(&mut self, n: i64, p: f64) -> i64 {
+        let q = 1.0 - p;
+        let qn = (n as f64 * q.ln()).exp();
+        let np = n as f64 * p;
+        let bound = (n as f64).min(np + 10.0 * (np * q + 1.0).sqrt()) as i64;
+        let mut x: i64 = 0;
+        let mut px = qn;
+        let mut u = self.mt.next_double();
+        while u > px {
+            x += 1;
+            if x > bound {
+                x = 0;
+                px = qn;
+                u = self.mt.next_double();
+            } else {
+                u -= px;
+                px = ((n - x + 1) as f64 * p * px) / (x as f64 * q);
+            }
+        }
+        x
+    }
+
+    /// `legacy_random_binomial_btpe`, including the error terms that NumPy
+    /// keeps for stream compatibility.
+    #[allow(clippy::many_single_char_names)]
+    fn binomial_btpe(&mut self, n: i64, p: f64) -> i64 {
+        let r = p.min(1.0 - p);
+        let q = 1.0 - r;
+        let fm = n as f64 * r + r;
+        let m = fm.floor() as i64;
+        let p1 = (2.195 * (n as f64 * r * q).sqrt() - 4.6 * q).floor() + 0.5;
+        let xm = m as f64 + 0.5;
+        let xl = xm - p1;
+        let xr = xm + p1;
+        let c = 0.134 + 20.5 / (15.3 + m as f64);
+        let a = (fm - xl) / (fm - xl * r);
+        let laml = a * (1.0 + a / 2.0);
+        let a = (xr - fm) / (xr * q);
+        let lamr = a * (1.0 + a / 2.0);
+        let p2 = p1 * (1.0 + 2.0 * c);
+        let p3 = p2 + c / laml;
+        let p4 = p3 + c / lamr;
+        let nrq = n as f64 * r * q;
+        let stirling = |value: f64| {
+            let squared = value * value;
+            (13680. - (462. - (132. - (99. - 140. / squared) / squared) / squared) / squared)
+                / value
+                / 166320.
+        };
+
+        let y = loop {
+            let u = self.mt.next_double() * p4;
+            let mut v = self.mt.next_double();
+            let y;
+            if u <= p1 {
+                break (xm - p1 * v + u).floor() as i64;
+            } else if u <= p2 {
+                let x = xl + (u - p1) / c;
+                v = v * c + 1.0 - (m as f64 - x + 0.5).abs() / p1;
+                if v > 1.0 {
+                    continue;
+                }
+                y = x.floor() as i64;
+            } else if u <= p3 {
+                let candidate = (xl + v.ln() / laml).floor();
+                if candidate < 0.0 || v == 0.0 {
+                    continue;
+                }
+                y = candidate as i64;
+                v *= (u - p2) * laml;
+            } else {
+                let candidate = (xr - v.ln() / lamr).floor();
+                if v == 0.0 || candidate > n as f64 {
+                    continue;
+                }
+                y = candidate as i64;
+                v *= (u - p3) * lamr;
+            }
+
+            let k = (y - m).abs();
+            if !(k > 20 && (k as f64) < nrq / 2.0 - 1.0) {
+                let s = r / q;
+                let a = s * (n + 1) as f64;
+                let mut f = 1.0;
+                if m < y {
+                    for i in m + 1..=y {
+                        f *= a / i as f64 - s;
+                    }
+                } else if m > y {
+                    for i in y + 1..=m {
+                        f /= a / i as f64 - s;
+                    }
+                }
+                if v > f {
+                    continue;
+                }
+                break y;
+            }
+
+            let k = k as f64;
+            let rho = (k / nrq) * ((k * (k / 3.0 + 0.625) + 0.166_666_666_666_666_66) / nrq + 0.5);
+            let t = -(k * k) / (2.0 * nrq);
+            let log_v = v.ln();
+            if log_v < t - rho {
+                break y;
+            }
+            if log_v > t + rho {
+                continue;
+            }
+            let x1 = y as f64 + 1.0;
+            let f1 = m as f64 + 1.0;
+            let z = n as f64 + 1.0 - m as f64;
+            let w = n as f64 - y as f64 + 1.0;
+            let bound = xm * (f1 / x1).ln()
+                + ((n - m) as f64 + 0.5) * (z / w).ln()
+                + (y - m) as f64 * (w * r / (x1 * q)).ln()
+                + stirling(f1)
+                + stirling(z)
+                + stirling(x1)
+                + stirling(w);
+            if log_v > bound {
+                continue;
+            }
+            break y;
+        };
+        if p > 0.5 { n - y } else { y }
+    }
+
     fn fill<T>(&mut self, shape: &[usize], mut draw: impl FnMut(&mut Self) -> T) -> ArrayD<T> {
         let values: Vec<T> = (0..shape_size(shape)).map(|_| draw(self)).collect();
         ArrayD::from_shape_vec(IxDyn(shape), values).expect("one value per element")
@@ -484,6 +688,16 @@ fn mask_for(max: u64) -> u64 {
     mask |= mask >> 8;
     mask |= mask >> 16;
     mask | (mask >> 32)
+}
+
+fn check_binomial(n: i64, p: f64) -> Result<()> {
+    if !(0.0..=1.0).contains(&p) {
+        return Err(Error::invalid_input("p < 0, p > 1 or p is NaN"));
+    }
+    if n < 0 {
+        return Err(Error::invalid_input("n < 0"));
+    }
+    Ok(())
 }
 
 fn kahan_sum(values: &[f64]) -> f64 {
