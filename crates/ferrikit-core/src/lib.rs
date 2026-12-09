@@ -8,6 +8,7 @@
 pub mod data;
 pub mod error;
 pub mod estimator;
+pub mod multiclass;
 pub mod params;
 pub mod pyfmt;
 pub mod tags;
