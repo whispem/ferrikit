@@ -108,9 +108,14 @@ unknown type, which grid search and pipelines need.
 - Sparse inputs use a CSR and CSC type defined in `ferrikit-core`. The choice
   between an own type and the `sprs` crate is made in the first brick that
   needs sparse data.
-- Class labels are generic over a `Label` trait (`Clone + Eq + Hash + Ord`),
-  so that integer and string labels work. `classes_` is sorted, as in
+- Class labels and targets are generic over a `Label` trait, implemented
+  for booleans, integers, floats and strings. Labels are ordered with
+  `Label::label_cmp`, a total order that matches `numpy.unique`, so float
+  labels work although `f64` is not `Ord`. `classes_` is sorted, as in
   scikit-learn.
+- Validation functions take typed arrays. The dtype, order and dimension
+  options of scikit-learn are expressed by the argument types, and the
+  functions check values and shapes only.
 - Heterogeneous tabular input (columns of different types, as in a pandas
   DataFrame) is needed by `ColumnTransformer` and the categorical encoders.
   Its representation is decided in the first brick that needs it.

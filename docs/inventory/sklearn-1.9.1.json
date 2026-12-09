@@ -73870,7 +73870,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Messages compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. Sparse input is not supported yet.",
    "parameters": [
     {
      "default": null,
@@ -73898,9 +73898,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::assert_all_finite",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Throw a ValueError if X contains NaN or infinity.",
    "symbol": "assert_all_finite"
   },
@@ -74691,7 +74691,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Dense input; y of any label type, one- or two-dimensional. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. dtype, order, copy, force_writeable, allow_nd and ensure_2d are expressed by the argument types. Sparse input is not supported yet. y_numeric has no effect because labels are typed.",
    "parameters": [
     {
      "default": null,
@@ -74791,9 +74791,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_x_y",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Input validation for standard estimators.",
    "symbol": "check_X_y"
   },
@@ -74816,7 +74816,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Dense two-dimensional float arrays. ensure_all_finite, ensure_non_negative, ensure_min_samples, ensure_min_features, estimator and input_name are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. dtype, order, copy, force_writeable, allow_nd and ensure_2d are expressed by the argument types. Sparse input is not supported yet. Returns no array because no conversion happens.",
    "parameters": [
     {
      "default": null,
@@ -74910,9 +74910,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_array",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Input validation on an array, list, sparse matrix or similar.",
    "symbol": "check_array"
   },
@@ -74928,7 +74928,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Takes the number of samples of each input instead of the inputs. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
    "parameters": [
     {
      "default": null,
@@ -74938,9 +74938,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_consistent_length",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "verified",
    "summary": "Check that all arrays have consistent first dimensions.",
    "symbol": "check_consistent_length"
   },
@@ -75016,7 +75016,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "The target_type check is done by the argument types. Values are compared as f64. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
    "parameters": [
     {
      "default": null,
@@ -75056,9 +75056,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_scalar",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "verified",
    "summary": "Validate scalar parameters type and value.",
    "symbol": "check_scalar"
   },
@@ -75148,7 +75148,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Dense input, compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. Sparse input is not supported yet.",
    "parameters": [
     {
      "default": null,
@@ -75176,9 +75176,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_symmetric",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Make sure that array is 2D, square and symmetric.",
    "symbol": "validation.check_symmetric"
   },
@@ -75192,7 +75192,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "dtype is expressed by the argument type and device has no equivalent. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
    "parameters": [
     {
      "default": null,
@@ -75226,9 +75226,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::column_or_1d",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "verified",
    "summary": "Ravel column or 1d numpy array, else raises an error.",
    "symbol": "validation.column_or_1d"
   },
@@ -75467,7 +75467,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. Sparse input is not supported yet.",
    "parameters": [
     {
      "default": null,
@@ -75477,9 +75477,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::multiclass::is_multilabel",
    "section": "Dealing with multiclass target in classifiers",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Check if ``y`` is in a multilabel format.",
    "symbol": "multiclass.is_multilabel"
   },
@@ -75501,7 +75501,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs, including the NumPy cast warning. Sparse input is not supported yet. With raise_unknown, the message describes the shape instead of printing the array.",
    "parameters": [
     {
      "default": null,
@@ -75523,9 +75523,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::multiclass::type_of_target",
    "section": "Dealing with multiclass target in classifiers",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Determine the type of data indicated by the target.",
    "symbol": "multiclass.type_of_target"
   },
@@ -75540,7 +75540,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. The ys_types parameter is not implemented. Sparse input is not supported yet. Inputs share one label type, so the string and number mix error cannot occur. For unknown label types the message names the type instead of printing the arrays, and the types of the mix error are sorted.",
    "parameters": [
     {
      "default": null,
@@ -75556,9 +75556,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::multiclass::unique_labels",
    "section": "Dealing with multiclass target in classifiers",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Extract an ordered array of unique labels.",
    "symbol": "multiclass.unique_labels"
   },

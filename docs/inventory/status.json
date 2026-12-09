@@ -138,9 +138,59 @@
   "rust_equivalent": "ferrikit_core::TransformerTags",
   "status": "verified"
  },
+ "sklearn.utils.assert_all_finite": {
+  "notes": "Messages compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. Sparse input is not supported yet.",
+  "rust_equivalent": "ferrikit_core::validation::assert_all_finite",
+  "status": "functionally_implemented"
+ },
+ "sklearn.utils.check_X_y": {
+  "notes": "Dense input; y of any label type, one- or two-dimensional. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. dtype, order, copy, force_writeable, allow_nd and ensure_2d are expressed by the argument types. Sparse input is not supported yet. y_numeric has no effect because labels are typed.",
+  "rust_equivalent": "ferrikit_core::validation::check_x_y",
+  "status": "functionally_implemented"
+ },
+ "sklearn.utils.check_array": {
+  "notes": "Dense two-dimensional float arrays. ensure_all_finite, ensure_non_negative, ensure_min_samples, ensure_min_features, estimator and input_name are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. dtype, order, copy, force_writeable, allow_nd and ensure_2d are expressed by the argument types. Sparse input is not supported yet. Returns no array because no conversion happens.",
+  "rust_equivalent": "ferrikit_core::validation::check_array",
+  "status": "functionally_implemented"
+ },
+ "sklearn.utils.check_consistent_length": {
+  "notes": "Takes the number of samples of each input instead of the inputs. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
+  "rust_equivalent": "ferrikit_core::validation::check_consistent_length",
+  "status": "verified"
+ },
+ "sklearn.utils.check_scalar": {
+  "notes": "The target_type check is done by the argument types. Values are compared as f64. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
+  "rust_equivalent": "ferrikit_core::validation::check_scalar",
+  "status": "verified"
+ },
  "sklearn.utils.get_tags": {
   "notes": "Returns Estimator::tags; compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs.",
   "rust_equivalent": "ferrikit_core::get_tags",
+  "status": "verified"
+ },
+ "sklearn.utils.multiclass.is_multilabel": {
+  "notes": "Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. Sparse input is not supported yet.",
+  "rust_equivalent": "ferrikit_core::multiclass::is_multilabel",
+  "status": "functionally_implemented"
+ },
+ "sklearn.utils.multiclass.type_of_target": {
+  "notes": "Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs, including the NumPy cast warning. Sparse input is not supported yet. With raise_unknown, the message describes the shape instead of printing the array.",
+  "rust_equivalent": "ferrikit_core::multiclass::type_of_target",
+  "status": "functionally_implemented"
+ },
+ "sklearn.utils.multiclass.unique_labels": {
+  "notes": "Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. The ys_types parameter is not implemented. Sparse input is not supported yet. Inputs share one label type, so the string and number mix error cannot occur. For unknown label types the message names the type instead of printing the arrays, and the types of the mix error are sorted.",
+  "rust_equivalent": "ferrikit_core::multiclass::unique_labels",
+  "status": "functionally_implemented"
+ },
+ "sklearn.utils.validation.check_symmetric": {
+  "notes": "Dense input, compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. Sparse input is not supported yet.",
+  "rust_equivalent": "ferrikit_core::validation::check_symmetric",
+  "status": "functionally_implemented"
+ },
+ "sklearn.utils.validation.column_or_1d": {
+  "notes": "dtype is expressed by the argument type and device has no equivalent. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
+  "rust_equivalent": "ferrikit_core::validation::column_or_1d",
   "status": "verified"
  }
 }

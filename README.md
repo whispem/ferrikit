@@ -10,8 +10,9 @@ runtime.
 ## Status
 
 No estimator is implemented. The repository contains the specification, the
-workspace skeleton, the errors and warnings of `sklearn.exceptions`, and the
-parameter, cloning and tag parts of `sklearn.base`.
+workspace skeleton, the errors and warnings of `sklearn.exceptions`, the
+parameter, cloning and tag parts of `sklearn.base`, and dense input validation
+and target types from `sklearn.utils`.
 Nothing is published on crates.io.
 
 The status of every scikit-learn symbol is in the
@@ -53,6 +54,9 @@ cargo test --workspace --all-targets --locked
   beyond 80 characters and shortens them beyond 700 non-blank characters.
 - Parameter types are checked by `set_params`, not by `fit`.
 - `get_params` returns unfitted copies of nested estimators.
+- Input validation accepts dense arrays only.
+- Messages that print a NumPy array in scikit-learn describe its shape or
+  type instead.
 - `sklearn.callback` is out of scope until the callback API is stable
   upstream.
 

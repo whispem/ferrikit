@@ -39,3 +39,10 @@ and this project adheres to
   booleans.
 - `ferrikit::base`, `ferrikit::exceptions` and `ferrikit::utils` modules in the
   facade crate.
+- `Float` for `f32` and `f64` features and `Label` for target values, with
+  the sorting of `numpy.unique`.
+- Dense input validation: `assert_all_finite`, `check_array`, `check_x_y`,
+  `check_consistent_length`, `column_or_1d`, `check_scalar` and
+  `check_symmetric`.
+- `type_of_target`, `is_multilabel` and `unique_labels`.
+- `ferrikit::utils::validation` and `ferrikit::utils::multiclass` in the facade.
