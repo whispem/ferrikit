@@ -181,10 +181,23 @@ def classify(obj):
     return "object", []
 
 
+def defining_class(cls, name):
+    for base in inspect.getmro(cls):
+        if name in base.__dict__:
+            return base
+    return None
+
+
 def public_members(cls):
+    # Members inherited from Python built-in types (dict for Bunch, Exception
+    # for the exception classes) are excluded: their signatures and docstrings
+    # change between Python versions and they are not scikit-learn API.
     methods, properties = [], []
     for name, member in inspect.getmembers(cls):
         if name.startswith("_"):
+            continue
+        owner = defining_class(cls, name)
+        if owner is not None and owner.__module__ == "builtins":
             continue
         raw = inspect.getattr_static(cls, name, None)
         if isinstance(raw, property):

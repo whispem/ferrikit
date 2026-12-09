@@ -23529,32 +23529,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.ConvergenceWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -23589,32 +23564,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.DataConversionWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -23646,32 +23596,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.DataDimensionalityWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -23706,32 +23631,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.EfficiencyWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -23765,32 +23665,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.FitFailedWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -23822,32 +23697,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.InconsistentVersionWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -23922,32 +23772,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.NotFittedError",
    "kind": "exception",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -23985,32 +23810,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.UndefinedMetricWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -24042,32 +23842,7 @@
    "estimator_roles": [],
    "id": "sklearn.exceptions.EstimatorCheckFailedWarning",
    "kind": "warning",
-   "methods": [
-    {
-     "name": "add_note",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.add_note(note) --"
-    },
-    {
-     "name": "with_traceback",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "object",
-       "required": true
-      }
-     ],
-     "summary": "Exception.with_traceback(tb) --"
-    }
-   ],
+   "methods": [],
    "module": "sklearn.exceptions",
    "notes": "",
    "parameters": [
@@ -29749,44 +29524,7 @@
    "estimator_roles": [],
    "id": "sklearn.gaussian_process.kernels.Hyperparameter",
    "kind": "class",
-   "methods": [
-    {
-     "name": "count",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "value",
-       "required": true
-      }
-     ],
-     "summary": "Return number of occurrences of value."
-    },
-    {
-     "name": "index",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "value",
-       "required": true
-      },
-      {
-       "default": "0",
-       "kind": "positional_only",
-       "name": "start",
-       "required": false
-      },
-      {
-       "default": "9223372036854775807",
-       "kind": "positional_only",
-       "name": "stop",
-       "required": false
-      }
-     ],
-     "summary": "Return first index of value."
-    }
-   ],
+   "methods": [],
    "module": "sklearn.gaussian_process",
    "notes": "",
    "parameters": [
@@ -74019,102 +73757,7 @@
    "estimator_roles": [],
    "id": "sklearn.utils.Bunch",
    "kind": "class",
-   "methods": [
-    {
-     "name": "clear",
-     "parameters": [],
-     "summary": "Remove all items from the dict."
-    },
-    {
-     "name": "copy",
-     "parameters": [],
-     "summary": "Return a shallow copy of the dict."
-    },
-    {
-     "name": "fromkeys",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "iterable",
-       "required": true
-      },
-      {
-       "default": "None",
-       "kind": "positional_only",
-       "name": "value",
-       "required": false
-      }
-     ],
-     "summary": "Create a new dictionary with keys from iterable and values set to value."
-    },
-    {
-     "name": "get",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "key",
-       "required": true
-      },
-      {
-       "default": "None",
-       "kind": "positional_only",
-       "name": "default",
-       "required": false
-      }
-     ],
-     "summary": "Return the value for key if key is in the dictionary, else default."
-    },
-    {
-     "name": "items",
-     "parameters": [],
-     "summary": "Return a set-like object providing a view on the dict's items."
-    },
-    {
-     "name": "keys",
-     "parameters": [],
-     "summary": "Return a set-like object providing a view on the dict's keys."
-    },
-    {
-     "name": "pop",
-     "parameters": null,
-     "summary": "D.pop(k[,d]) -> v, remove specified key and return the corresponding value."
-    },
-    {
-     "name": "popitem",
-     "parameters": [],
-     "summary": "Remove and return a (key, value) pair as a 2-tuple."
-    },
-    {
-     "name": "setdefault",
-     "parameters": [
-      {
-       "default": null,
-       "kind": "positional_only",
-       "name": "key",
-       "required": true
-      },
-      {
-       "default": "None",
-       "kind": "positional_only",
-       "name": "default",
-       "required": false
-      }
-     ],
-     "summary": "Insert key with a value of default if key is not in the dictionary."
-    },
-    {
-     "name": "update",
-     "parameters": null,
-     "summary": "D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F."
-    },
-    {
-     "name": "values",
-     "parameters": [],
-     "summary": "Return an object providing a view on the dict's values."
-    }
-   ],
+   "methods": [],
    "module": "sklearn.utils",
    "notes": "",
    "parameters": [
