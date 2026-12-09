@@ -1,0 +1,6 @@
+{
+ "sklearn.callback": {
+  "status": "unsupported",
+  "notes": "Experimental callback API (SLEP023) with a minimal implementation in the reference version. Deferred until the API is stable upstream."
+ }
+}
