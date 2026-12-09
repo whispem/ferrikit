@@ -49,7 +49,7 @@ def call(function):
     }
 
 
-def case(name, params, x, y, x_test, sample_weight=None, score_weight=None):
+def case(name, params, x, y, x_test, sample_weight=None, score_weight=None, fixture_rtol=None):
     regressor = LinearRegression(**params)
     weights = None if sample_weight is None else np.asarray(sample_weight, dtype="float64")
     entry = {
@@ -62,6 +62,8 @@ def case(name, params, x, y, x_test, sample_weight=None, score_weight=None):
         "sample_weight": encode(weights),
         "score_weight": encode(score_weight),
     }
+    if fixture_rtol is not None:
+        entry["fixture_rtol"] = fixture_rtol
     kwargs = {} if weights is None else {"sample_weight": weights}
     # With copy_X=False, scikit-learn centers X in place. ferrikit never
     # modifies its inputs, so fit receives a copy here.
@@ -121,7 +123,16 @@ def cases():
         case("wide", {}, wide, y_wide, wide[:2]),
         case("scaled_columns", {}, scaled, y, x_test),
         case("near_collinear_default_tol", {}, near, y, np.column_stack([x_test, x_test[:, 1]])),
-        case("near_collinear_tol_zero", {"tol": 0.0}, near, y, np.column_stack([x_test, x_test[:, 1]])),
+        # The kept singular values span a condition number of about 1e8, which
+        # amplifies the CPU-dependent rounding of LAPACK to about 1e-8 relative.
+        case(
+            "near_collinear_tol_zero",
+            {"tol": 0.0},
+            near,
+            y,
+            np.column_stack([x_test, x_test[:, 1]]),
+            fixture_rtol=1e-6,
+        ),
         case("large_tol", {"tol": 0.5}, x, y, x_test),
         case("integers", {}, integers, y_integers, integers[:3]),
         case("single_sample", {}, x[:1], y[:1], x_test),

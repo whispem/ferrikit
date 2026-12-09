@@ -4610,6 +4610,7 @@
     "result": null,
     "warnings": []
    },
+   "fixture_rtol": 1e-06,
    "name": "near_collinear_tol_zero",
    "params": {
     "tol": 0.0
