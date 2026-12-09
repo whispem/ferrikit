@@ -35,7 +35,7 @@ pub enum Error {
         message: String,
     },
 
-    /// Input data has an invalid value or shape.
+    /// Input data or an argument has an invalid value or shape.
     ///
     /// Corresponds to `ValueError`.
     #[error("{message}")]
@@ -49,6 +49,15 @@ pub enum Error {
     /// Corresponds to `TypeError`.
     #[error("{message}")]
     InvalidType {
+        /// Full error message.
+        message: String,
+    },
+
+    /// An attribute or method is not available on the object.
+    ///
+    /// Corresponds to `AttributeError`.
+    #[error("{message}")]
+    Attribute {
         /// Full error message.
         message: String,
     },
@@ -107,6 +116,13 @@ impl Error {
         }
     }
 
+    /// Builds a [`Error::Attribute`] error.
+    pub fn attribute(message: impl Into<String>) -> Self {
+        Self::Attribute {
+            message: message.into(),
+        }
+    }
+
     /// Builds a [`Error::NotImplemented`] error.
     pub fn not_implemented(message: impl Into<String>) -> Self {
         Self::NotImplemented {
@@ -132,6 +148,7 @@ impl Error {
             Self::InvalidParameter { .. } => Some("InvalidParameterError"),
             Self::InvalidInput { .. } => Some("ValueError"),
             Self::InvalidType { .. } => Some("TypeError"),
+            Self::Attribute { .. } => Some("AttributeError"),
             Self::NotImplemented { .. } => Some("NotImplementedError"),
             Self::Unsupported { .. } => None,
         }
@@ -195,6 +212,7 @@ mod tests {
             (Error::invalid_parameter("p", "m"), "InvalidParameterError"),
             (Error::invalid_input("m"), "ValueError"),
             (Error::invalid_type("m"), "TypeError"),
+            (Error::attribute("m"), "AttributeError"),
             (Error::not_implemented("m"), "NotImplementedError"),
         ];
         for (error, expected) in cases {
