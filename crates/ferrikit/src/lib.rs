@@ -54,6 +54,11 @@ pub mod metrics {
     pub use ferrikit_metrics::*;
 }
 
+/// Linear models, as `sklearn.linear_model`.
+pub mod linear_model {
+    pub use ferrikit_linear::linear_model::*;
+}
+
 /// Baseline estimators, as `sklearn.dummy`.
 pub mod dummy {
     pub use ferrikit_linear::dummy::*;
