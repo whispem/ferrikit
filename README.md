@@ -9,10 +9,10 @@ runtime.
 
 ## Status
 
-No estimator is implemented. The repository contains the specification, the
-workspace skeleton, the errors and warnings of `sklearn.exceptions`, the
-parameter, cloning and tag parts of `sklearn.base`, and dense input validation
-and target types from `sklearn.utils`.
+The first estimator, `StandardScaler`, is implemented for dense input. The
+repository also contains the errors and warnings of `sklearn.exceptions`, the
+estimator contract of `sklearn.base`, and dense input validation and target
+types from `sklearn.utils`.
 Nothing is published on crates.io.
 
 The status of every scikit-learn symbol is in the
@@ -38,6 +38,22 @@ of reference version is a documented migration.
   inventory (`tools/inventory`) and the differential test fixtures
   (`tools/oracle/regenerate.sh`).
 
+## Example
+
+```rust
+use ferrikit::base::{FitTransform, InverseTransform};
+use ferrikit::preprocessing::StandardScaler;
+use ndarray::array;
+
+let x = array![[1.0, 10.0], [3.0, 30.0]];
+let mut scaler = StandardScaler::new();
+let scaled = scaler.fit_transform(x.view()).unwrap();
+assert_eq!(scaled, array![[-1.0, -1.0], [1.0, 1.0]]);
+assert_eq!(scaler.inverse_transform(scaled.view()).unwrap(), x);
+```
+
+The same code runs as a test in `crates/ferrikit/tests/module_paths.rs`.
+
 ## Building and testing
 
 ```sh
@@ -46,7 +62,9 @@ cargo test --workspace --all-targets --locked
 
 ## Known limitations
 
-- No estimator, metric or utility is implemented yet.
+- Only `StandardScaler` is implemented among the estimators. No metric is
+  implemented yet.
+- Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.
 - The default warning handler does not deduplicate repeated warnings.
@@ -54,7 +72,6 @@ cargo test --workspace --all-targets --locked
   beyond 80 characters and shortens them beyond 700 non-blank characters.
 - Parameter types are checked by `set_params`, not by `fit`.
 - `get_params` returns unfitted copies of nested estimators.
-- Input validation accepts dense arrays only.
 - Messages that print a NumPy array in scikit-learn describe its shape or
   type instead.
 - `sklearn.callback` is out of scope until the callback API is stable

@@ -19,6 +19,11 @@
   "rust_equivalent": "ferrikit_core::Tags::density_mixin",
   "status": "in_progress"
  },
+ "sklearn.base.OneToOneFeatureMixin": {
+  "notes": "get_feature_names_out for estimators fitted without feature names, compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_standard_scaler.rs. feature_names_in_ does not exist because ferrikit has no data frames.",
+  "rust_equivalent": "ferrikit_core::validation::check_feature_names_in",
+  "status": "functionally_implemented"
+ },
  "sklearn.base.OutlierMixin": {
   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_predict comes with the capability traits.",
   "rust_equivalent": "ferrikit_core::Tags::outlier_mixin",
@@ -30,8 +35,8 @@
   "status": "in_progress"
  },
  "sklearn.base.TransformerMixin": {
-  "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_transform and set_output come with the capability traits.",
-  "rust_equivalent": "ferrikit_core::Tags::transformer_mixin",
+  "notes": "fit_transform and the tag changes of __sklearn_tags__ are implemented. set_output is not implemented.",
+  "rust_equivalent": "ferrikit_core::FitTransform",
   "status": "in_progress"
  },
  "sklearn.base.clone": {
@@ -106,6 +111,11 @@
  "sklearn.exceptions.UndefinedMetricWarning": {
   "notes": "Emission sites come with the estimators that emit it.",
   "rust_equivalent": "ferrikit_core::Warning::UndefinedMetric",
+  "status": "functionally_implemented"
+ },
+ "sklearn.preprocessing.StandardScaler": {
+  "notes": "Dense input. fit, partial_fit, transform, inverse_transform, fit_transform, get_feature_names_out, sample weights, NaN handling, near-constant features and fitted attributes are compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_standard_scaler.rs, including errors and NumPy warnings, for float64 and float32. Not implemented: sparse input, set_output, set_callbacks (callback API), metadata routing methods and feature_names_in_ (no data frames). The copy parameter has no effect because transformations return new arrays. Fitted attributes are methods that return NotFittedError before fit, where scikit-learn raises AttributeError. A fit that fails leaves the scaler unfitted. The sparse and array_api_support tags are false.",
+  "rust_equivalent": "ferrikit_preprocessing::StandardScaler",
   "status": "functionally_implemented"
  },
  "sklearn.utils.ClassifierTags": {
@@ -183,6 +193,11 @@
   "rust_equivalent": "ferrikit_core::multiclass::unique_labels",
   "status": "functionally_implemented"
  },
+ "sklearn.utils.validation.check_is_fitted": {
+  "notes": "Uses Estimator::is_fitted and the requires_fit tag; msg is supported. The attributes and all_or_any parameters are not implemented because fitted attributes are not looked up by name.",
+  "rust_equivalent": "ferrikit_core::validation::check_is_fitted",
+  "status": "functionally_implemented"
+ },
  "sklearn.utils.validation.check_symmetric": {
   "notes": "Dense input, compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs. Sparse input is not supported yet.",
   "rust_equivalent": "ferrikit_core::validation::check_symmetric",
@@ -192,5 +207,10 @@
   "notes": "dtype is expressed by the argument type and device has no equivalent. Compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_validation.rs.",
   "rust_equivalent": "ferrikit_core::validation::column_or_1d",
   "status": "verified"
+ },
+ "sklearn.utils.validation.validate_data": {
+  "notes": "The check of the number of features against n_features_in_ is implemented, with check_array for X. Feature name checks, y validation through validate_data and the reset logic are left to each estimator.",
+  "rust_equivalent": "ferrikit_core::validation::check_n_features",
+  "status": "in_progress"
  }
 }

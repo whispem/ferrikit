@@ -67,7 +67,8 @@ ferrikit keeps this model:
 
 - An estimator is a struct with parameter fields and a private fitted state.
   It implements the `Estimator` trait.
-- `fit(&mut self, ...) -> Result<&mut Self>` replaces the fitted state.
+- `fit` replaces the fitted state. A failed `fit` leaves the estimator
+  unfitted.
 - Methods that need a fitted state return `Error::NotFitted` when it is
   absent. Fitted attributes are read through methods that return the same
   error.
@@ -84,10 +85,18 @@ ferrikit keeps this model:
   scikit-learn.
 - `clone_unfitted()` returns a copy with the same parameters and no fitted
   state, as `sklearn.base.clone` does.
-- Capabilities are traits: `Fit`, `Predict`, `PredictProba`,
-  `DecisionFunction`, `Transform`, `InverseTransform`, `Score`,
-  `PartialFit`, and so on. Each trait is object safe so that meta-estimators
-  can hold `Box<dyn ...>`.
+- Capabilities are traits generic over the float type of the features:
+  `Fit`, `PartialFit`, `Transform`, `InverseTransform`, `FitTransform` and
+  `FeatureNamesOut` exist; `Predict`, `PredictProba`, `DecisionFunction` and
+  `Score` come with the first supervised estimators. Each trait is object
+  safe so that meta-estimators can hold `Box<dyn ...>`, and methods return
+  `Result<()>` instead of `&mut Self` for that reason.
+- `Fit` takes the features only, as unsupervised `fit(X, y=None)`.
+  Supervised estimators get a separate trait. Optional fit arguments such as
+  `sample_weight` are inherent methods of the estimators that accept them,
+  for example `fit_with_sample_weight`, until metadata routing is designed.
+- Fitted attributes are methods named after the attribute without the
+  trailing underscore, such as `mean()` for `mean_`.
 - Estimator tags (`__sklearn_tags__`) are a `Tags` struct returned by
   `Estimator::tags`. The changes made by each scikit-learn mixin are methods
   of `Tags`, applied from the mixin closest to `BaseEstimator` outwards.

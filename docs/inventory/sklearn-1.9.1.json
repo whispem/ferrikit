@@ -718,7 +718,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "",
+   "notes": "get_feature_names_out for estimators fitted without feature names, compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_standard_scaler.rs. feature_names_in_ does not exist because ferrikit has no data frames.",
    "parameters": [
     {
      "default": null,
@@ -734,9 +734,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_feature_names_in",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Provides `get_feature_names_out` for simple transformers.",
    "symbol": "OneToOneFeatureMixin"
   },
@@ -911,7 +911,7 @@
     }
    ],
    "module": "sklearn.base",
-   "notes": "The tag changes of __sklearn_tags__ are implemented and compared with scikit-learn 1.9.1 in crates/ferrikit-core/tests/sklearn_base.rs. fit_transform and set_output come with the capability traits.",
+   "notes": "fit_transform and the tag changes of __sklearn_tags__ are implemented. set_output is not implemented.",
    "parameters": [
     {
      "default": null,
@@ -927,7 +927,7 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": "ferrikit_core::Tags::transformer_mixin",
+   "rust_equivalent": "ferrikit_core::FitTransform",
    "section": null,
    "status": "in_progress",
    "summary": "Mixin class for all transformers in scikit-learn.",
@@ -68218,7 +68218,7 @@
     }
    ],
    "module": "sklearn.preprocessing",
-   "notes": "",
+   "notes": "Dense input. fit, partial_fit, transform, inverse_transform, fit_transform, get_feature_names_out, sample weights, NaN handling, near-constant features and fitted attributes are compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_standard_scaler.rs, including errors and NumPy warnings, for float64 and float32. Not implemented: sparse input, set_output, set_callbacks (callback API), metadata routing methods and feature_names_in_ (no data frames). The copy parameter has no effect because transformations return new arrays. Fitted attributes are methods that return NotFittedError before fit, where scikit-learn raises AttributeError. A fit that fails leaves the scaler unfitted. The sparse and array_api_support tags are false.",
    "parameters": [
     {
      "default": "True",
@@ -68240,9 +68240,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_preprocessing::StandardScaler",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Standardize features by removing the mean and scaling to unit variance.",
    "symbol": "StandardScaler"
   },
@@ -75078,7 +75078,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "Uses Estimator::is_fitted and the requires_fit tag; msg is supported. The attributes and all_or_any parameters are not implemented because fitted attributes are not looked up by name.",
    "parameters": [
     {
      "default": null,
@@ -75106,9 +75106,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_is_fitted",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Perform is_fitted validation for estimator.",
    "symbol": "validation.check_is_fitted"
   },
@@ -75280,7 +75280,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.utils",
-   "notes": "",
+   "notes": "The check of the number of features against n_features_in_ is implemented, with check_array for X. Feature name checks, y validation through validate_data and the reset logic are left to each estimator.",
    "parameters": [
     {
      "default": null,
@@ -75326,9 +75326,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_core::validation::check_n_features",
    "section": "Input and parameter validation",
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Validate input data and set or check feature names and counts of the input.",
    "symbol": "validation.validate_data"
   },

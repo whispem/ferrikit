@@ -46,3 +46,11 @@ and this project adheres to
   `check_symmetric`.
 - `type_of_target`, `is_multilabel` and `unique_labels`.
 - `ferrikit::utils::validation` and `ferrikit::utils::multiclass` in the facade.
+- Capability traits `Fit`, `PartialFit`, `Transform`, `InverseTransform`,
+  `FitTransform` and `FeatureNamesOut`, and `Estimator::is_fitted`.
+- `check_is_fitted`, `check_n_features`, `check_sample_weight` and
+  `check_feature_names_in`.
+- `ferrikit-preprocessing` crate with `StandardScaler`, exposed as
+  `ferrikit::preprocessing`.
+- `ferrikit-testing` crate with fixture decoding and tolerance assertions for
+  tests.
