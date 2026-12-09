@@ -30,11 +30,11 @@ jobs:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --workspace --no-deps --locked
 
-  inventory:
+  reference:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - name: Install the inventory requirements
+      - name: Install the reference requirements
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install -r tools/inventory/requirements.txt
@@ -48,3 +48,7 @@ jobs:
             --status-file docs/inventory/status.json
       - name: Check that the committed inventory is up to date
         run: git diff --exit-code -- docs/inventory
+      - name: Regenerate the differential test fixtures
+        run: PYTHON="$RUNNER_TEMP/venv/bin/python" sh tools/oracle/regenerate.sh
+      - name: Check that the committed fixtures are up to date
+        run: git diff --exit-code
