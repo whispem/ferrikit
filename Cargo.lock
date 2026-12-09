@@ -10,7 +10,7 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "ferrikit"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "ferrikit-core",
  "ferrikit-preprocessing",
@@ -19,7 +19,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "ndarray",
  "num-traits",
@@ -29,7 +29,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-preprocessing"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "ferrikit-core",
  "ferrikit-testing",
@@ -39,7 +39,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-testing"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "ndarray",
  "serde_json",

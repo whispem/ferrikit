@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
+First release. Dense `StandardScaler` and the core of the estimator API.
+Nothing is published on crates.io.
+
 ### Added
 
 - Compatibility inventory of the 585 public symbols of scikit-learn 1.9.1.
@@ -54,3 +59,14 @@ and this project adheres to
   `ferrikit::preprocessing`.
 - `ferrikit-testing` crate with fixture decoding and tolerance assertions for
   tests.
+
+### Known limitations
+
+- `StandardScaler` is the only estimator. No metric is implemented.
+- Sparse input, data frames, `set_output` and metadata routing are not
+  supported.
+- Estimator representations are always on one line.
+- See the compatibility matrix for the status of every symbol.
+
+[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/whispem/ferrikit/releases/tag/v0.1.0

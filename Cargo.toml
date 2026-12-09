@@ -8,7 +8,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 license = "Apache-2.0"
@@ -17,8 +17,8 @@ repository = "https://github.com/whispem/ferrikit"
 publish = false
 
 [workspace.dependencies]
-ferrikit-core = { path = "crates/ferrikit-core", version = "0.0.0" }
-ferrikit-preprocessing = { path = "crates/ferrikit-preprocessing", version = "0.0.0" }
+ferrikit-core = { path = "crates/ferrikit-core", version = "0.1.0" }
+ferrikit-preprocessing = { path = "crates/ferrikit-preprocessing", version = "0.1.0" }
 ferrikit-testing = { path = "crates/ferrikit-testing" }
 ndarray = { version = "0.17", default-features = false, features = ["std"] }
 num-traits = "0.2"

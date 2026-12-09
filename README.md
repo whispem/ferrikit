@@ -79,7 +79,25 @@ cargo test --workspace --all-targets --locked
 
 ## Versions
 
-No version has been released.
+### 0.1.0
+
+First release. It is not published on crates.io.
+
+- `StandardScaler` for dense `f32` and `f64` input: `fit`, `partial_fit`,
+  `transform`, `inverse_transform`, `fit_transform`,
+  `get_feature_names_out`, sample weights and missing values.
+- Estimator contract of `sklearn.base`: parameters by name, `clone`, the
+  representation and tags.
+- Errors and warnings of `sklearn.exceptions`.
+- Dense input validation and target types from `sklearn.utils`.
+- Compatibility inventory of the 585 public symbols of scikit-learn 1.9.1:
+  14 verified, 20 functionally implemented, 8 in progress, 8 unsupported and
+  535 not started.
+
+Breaking changes: none, this is the first release.
+
+Known limitations: no other estimator and no metric; no sparse input, data
+frames, `set_output` or metadata routing.
 
 ## License
 
