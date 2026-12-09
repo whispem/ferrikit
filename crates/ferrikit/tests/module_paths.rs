@@ -2,7 +2,9 @@
 
 use ferrikit::base::{Estimator, Param, ParamValue, clone, is_classifier};
 use ferrikit::exceptions::{Error, Result, Warning, capture_warnings, warn};
-use ferrikit::utils::{Tags, get_tags};
+use ferrikit::utils::multiclass::{TargetType, type_of_target};
+use ferrikit::utils::validation::{CheckOptions, column_or_1d};
+use ferrikit::utils::{Tags, check_array, get_tags};
 
 #[derive(Debug, Clone)]
 struct Constant {
@@ -49,4 +51,16 @@ fn core_items_are_reachable_through_the_facade() {
         })
     });
     assert_eq!(warnings.len(), 1);
+}
+
+#[test]
+fn validation_is_reachable_through_the_facade() {
+    let x = ndarray::array![[1.0, 2.0], [3.0, 4.0]];
+    assert_eq!(check_array(x.view(), &CheckOptions::default()), Ok(()));
+    let y = ndarray::array![[0_i64], [1]];
+    let flat = column_or_1d(y.view(), false).unwrap();
+    assert_eq!(
+        type_of_target(flat.view(), "y", false),
+        Ok(TargetType::Binary)
+    );
 }

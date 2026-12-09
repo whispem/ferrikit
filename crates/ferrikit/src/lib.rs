@@ -23,8 +23,21 @@ pub mod exceptions {
 
 /// Utilities, as `sklearn.utils`.
 pub mod utils {
-    pub use ferrikit_core::{
-        ClassifierTags, EstimatorType, InputTags, RegressorTags, Tags, TargetTags, TransformerTags,
-        get_tags,
+    pub use ferrikit_core::validation::{
+        assert_all_finite, check_array, check_consistent_length, check_scalar, check_x_y,
     };
+    pub use ferrikit_core::{
+        ClassifierTags, EstimatorType, Float, InputTags, Label, RegressorTags, Tags, TargetTags,
+        TransformerTags, get_tags,
+    };
+
+    /// Input validation, as `sklearn.utils.validation`.
+    pub mod validation {
+        pub use ferrikit_core::validation::*;
+    }
+
+    /// Target types and class labels, as `sklearn.utils.multiclass`.
+    pub mod multiclass {
+        pub use ferrikit_core::multiclass::*;
+    }
 }
