@@ -1,0 +1,2010 @@
+{
+ "accuracy_score": [
+  {
+   "error": null,
+   "name": "binary",
+   "normalize": true,
+   "result": 0.75,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "multiclass_str",
+   "normalize": true,
+   "result": 0.75,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     "a",
+     "c",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     "a",
+     "b",
+     "c",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "float_labels",
+   "normalize": true,
+   "result": 0.6666666666666666,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "bool",
+   "normalize": true,
+   "result": 0.6666666666666666,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     true,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     true,
+     false,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "not_normalized",
+   "normalize": false,
+   "result": 3.0,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2,
+     0,
+     4
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "weighted",
+   "normalize": true,
+   "result": 0.5384615384615384,
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2,
+     0,
+     4
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "weighted_not_normalized",
+   "normalize": false,
+   "result": 3.5,
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     3.0,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2,
+     0,
+     4
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ZeroDivisionError",
+    "message": "Weights sum to zero, can't be normalized"
+   },
+   "name": "weights_sum_to_zero",
+   "normalize": true,
+   "result": null,
+   "sample_weight": {
+    "data": [
+     1.0,
+     -1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Sample weights must contain at least one non-zero number."
+   },
+   "name": "weights_all_zero",
+   "normalize": true,
+   "result": null,
+   "sample_weight": {
+    "data": [
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 3, 2]"
+   },
+   "name": "weights_length",
+   "normalize": true,
+   "result": null,
+   "sample_weight": {
+    "data": [
+     1.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input sample_weight contains NaN."
+   },
+   "name": "weights_nan",
+   "normalize": true,
+   "result": null,
+   "sample_weight": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "multilabel",
+   "normalize": true,
+   "result": 0.6666666666666666,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Multi-label binary indicator input with different numbers of labels"
+   },
+   "name": "multilabel_widths",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "column_vectors",
+   "normalize": true,
+   "result": 0.6666666666666666,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "error": null,
+   "name": "binary_and_multiclass",
+   "normalize": true,
+   "result": 0.6666666666666666,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 2]"
+   },
+   "name": "length_mismatch",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Classification metrics can't handle a mix of continuous and binary targets"
+   },
+   "name": "continuous_mix",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "continuous is not supported"
+   },
+   "name": "continuous",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.5,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "multiclass-multioutput is not supported"
+   },
+   "name": "multiclass_multioutput",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Classification metrics can't handle a mix of multilabel-indicator and binary targets"
+   },
+   "name": "multilabel_and_multiclass",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found empty input array (e.g., `y_true` or `y_pred`) while a minimum of 1 sample is required."
+   },
+   "name": "empty",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   },
+   "y_true": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input y_true contains NaN."
+   },
+   "name": "nan_true",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     1.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     "nan",
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input y_pred contains NaN."
+   },
+   "name": "nan_pred",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     1.0,
+     "nan"
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   }
+  }
+ ],
+ "r2_score": [
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "basic",
+   "result": 0.9486081370449679,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0,
+     8.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "perfect",
+   "result": 1.0,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "negative",
+   "result": -3.0,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     3.0,
+     2.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "weighted",
+   "result": 0.9463401210787011,
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     3.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0,
+     8.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "float32",
+   "result": 0.9486081600189209,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0,
+     8.0
+    ],
+    "dtype": "float32",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float32",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "multi_uniform",
+   "result": 0.9368005266622779,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     -1.0,
+     2.0,
+     8.0,
+     -5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "raw_values",
+   "name": "multi_raw",
+   "result": {
+    "data": [
+     0.9654377880184332,
+     0.9081632653061225
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     -1.0,
+     2.0,
+     8.0,
+     -5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "variance_weighted",
+   "name": "multi_variance",
+   "result": 0.9382566585956417,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     -1.0,
+     2.0,
+     8.0,
+     -5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": [
+    0.3,
+    0.7
+   ],
+   "name": "multi_custom",
+   "result": 0.9253456221198156,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     -1.0,
+     2.0,
+     8.0,
+     -5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "raw_values",
+   "name": "raw_single_output",
+   "result": {
+    "data": [
+     0.9486081370449679
+    ],
+    "dtype": "float64",
+    "shape": [
+     1
+    ]
+   },
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0,
+     8.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "raw_values",
+   "name": "constant_raw",
+   "result": {
+    "data": [
+     0.0,
+     0.75
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.0,
+     2.5,
+     2.0,
+     3.0,
+     1.0,
+     4.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     2.0,
+     1.0,
+     3.0,
+     1.0,
+     4.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": false,
+   "multioutput": "raw_values",
+   "name": "constant_raw_not_finite",
+   "result": {
+    "data": [
+     "-inf",
+     0.75
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "divide by zero encountered in divide"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     1.0,
+     2.5,
+     2.0,
+     3.0,
+     1.0,
+     4.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     2.0,
+     1.0,
+     3.0,
+     1.0,
+     4.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "constant_perfect",
+   "result": 1.0,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": false,
+   "multioutput": "uniform_average",
+   "name": "constant_perfect_not_finite",
+   "result": "nan",
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in divide"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": false,
+   "multioutput": "uniform_average",
+   "name": "constant_wrong_not_finite",
+   "result": "-inf",
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "divide by zero encountered in divide"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     2.0,
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "variance_weighted",
+   "name": "constant_variance_weighted",
+   "result": 0.0,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.0,
+     4.0,
+     2.0,
+     5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     5.0,
+     1.0,
+     5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "one_sample",
+   "result": "nan",
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "UndefinedMetricWarning",
+     "message": "R^2 score is not well-defined with less than two samples."
+    }
+   ],
+   "y_pred": {
+    "data": [
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     1
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     1
+    ]
+   }
+  },
+  {
+   "error": null,
+   "force_finite": true,
+   "multioutput": "raw_values",
+   "name": "one_sample_raw",
+   "result": "nan",
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "UndefinedMetricWarning",
+     "message": "R^2 score is not well-defined with less than two samples."
+    }
+   ],
+   "y_pred": {
+    "data": [
+     2.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     1,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 sample(s) (shape=(0,)) while a minimum of 1 is required."
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "empty",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [],
+    "dtype": "float64",
+    "shape": [
+     0
+    ]
+   },
+   "y_true": {
+    "data": [],
+    "dtype": "float64",
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_true and y_pred have different number of output (2!=1)"
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "outputs_mismatch",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Custom weights are useful only in multi-output cases."
+   },
+   "force_finite": true,
+   "multioutput": [
+    1.0
+   ],
+   "name": "custom_single_output",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0,
+     8.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "There must be equally many custom weights (3) as outputs (2)."
+   },
+   "force_finite": true,
+   "multioutput": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "name": "custom_wrong_count",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     -1.0,
+     2.0,
+     8.0,
+     -5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains NaN."
+   },
+   "force_finite": true,
+   "multioutput": [
+    "nan",
+    1.0
+   ],
+   "name": "custom_nan",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     -1.0,
+     2.0,
+     8.0,
+     -5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ZeroDivisionError",
+    "message": "Weights sum to zero, can't be normalized"
+   },
+   "force_finite": true,
+   "multioutput": [
+    1.0,
+    -1.0
+   ],
+   "name": "custom_zero_sum",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     2.0,
+     -1.0,
+     2.0,
+     8.0,
+     -5.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.0,
+     -1.0,
+     1.0,
+     7.0,
+     -6.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ZeroDivisionError",
+    "message": "Weights sum to zero, can't be normalized"
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "weights_zero_sum",
+   "result": null,
+   "sample_weight": {
+    "data": [
+     1.0,
+     -1.0,
+     1.0,
+     -1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0,
+     8.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [4, 4, 2]"
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "weights_length",
+   "result": null,
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0,
+     8.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [4, 3]"
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "length_mismatch",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     0.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains NaN."
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "nan_pred",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2.5,
+     "nan",
+     2.0,
+     8.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     3.0,
+     -0.5,
+     2.0,
+     7.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains infinity or a value too large for dtype('float32')."
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "inf_true_float32",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float32",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     "inf"
+    ],
+    "dtype": "float32",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with dim 3, while dim <= 2 is required."
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "cube",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2,
+     1,
+     1
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 feature(s) (shape=(3, 0)) while a minimum of 1 is required."
+   },
+   "force_finite": true,
+   "multioutput": "uniform_average",
+   "name": "no_outputs",
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_pred": {
+    "data": [],
+    "dtype": "float64",
+    "shape": [
+     3,
+     0
+    ]
+   },
+   "y_true": {
+    "data": [],
+    "dtype": "float64",
+    "shape": [
+     3,
+     0
+    ]
+   }
+  }
+ ],
+ "sklearn_version": "1.9.1"
+}
