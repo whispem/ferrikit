@@ -11,6 +11,7 @@ pub mod estimator;
 pub mod params;
 pub mod pyfmt;
 pub mod tags;
+pub mod validation;
 pub mod warning;
 
 pub use data::{Float, Label, LabelKind};
