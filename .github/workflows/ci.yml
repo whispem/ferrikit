@@ -48,7 +48,13 @@ jobs:
             --status-file docs/inventory/status.json
       - name: Check that the committed inventory is up to date
         run: git diff --exit-code -- docs/inventory
+      - name: Save the committed fixtures
+        run: |
+          mkdir -p "$RUNNER_TEMP/committed"
+          git ls-files '*/tests/fixtures/*.json' | xargs -I{} cp --parents {} "$RUNNER_TEMP/committed/"
       - name: Regenerate the differential test fixtures
         run: PYTHON="$RUNNER_TEMP/venv/bin/python" sh tools/oracle/regenerate.sh
       - name: Check that the committed fixtures are up to date
-        run: git diff --exit-code
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tools/oracle/compare_fixtures.py "$RUNNER_TEMP/committed" .
+          test -z "$(git ls-files --others --exclude-standard)"
