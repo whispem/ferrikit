@@ -1,0 +1,56 @@
+# ferrikit
+
+ferrikit is a reimplementation of scikit-learn in Rust.
+
+The target is functional parity with the public API of scikit-learn 1.9.1:
+the same estimators, preprocessing, metrics, model selection, pipelines and
+reproducibility rules. The library is pure Rust and does not need Python at
+runtime.
+
+## Status
+
+No estimator is implemented. The repository contains the specification and
+the workspace skeleton. Nothing is published on crates.io.
+
+The status of every scikit-learn symbol is in the
+[compatibility matrix](docs/inventory/compatibility-matrix.md).
+
+## Reference version
+
+ferrikit follows scikit-learn 1.9.1, commit
+`866c0f51e7560ef0303cbcc5f159df5382ea9e3f`. The reference is frozen. A change
+of reference version is a documented migration.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Parity criteria](docs/parity-criteria.md)
+- [Compatibility inventory](docs/inventory/README.md)
+- [Changelog](CHANGELOG.md)
+
+## Requirements
+
+- Rust 1.97 or later. The repository pins 1.97.0 in `rust-toolchain.toml`.
+- Python 3.11 or later and scikit-learn 1.9.1, only to regenerate the
+  inventory and the test fixtures.
+
+## Building and testing
+
+```sh
+cargo test --workspace --all-targets --locked
+```
+
+## Known limitations
+
+- No estimator, metric or utility is implemented yet.
+- `sklearn.callback` is out of scope until the callback API is stable
+  upstream.
+
+## Versions
+
+No version has been released.
+
+## License
+
+Apache License 2.0. Copyright 2026 Emilie PERETTI. See [LICENSE](LICENSE) and
+[NOTICE](NOTICE).
