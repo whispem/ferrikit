@@ -89,3 +89,29 @@ pub trait Score<F: Float, T: Label>: Estimator {
         sample_weight: Option<ArrayView1<'_, f64>>,
     ) -> Result<f64>;
 }
+
+/// Class probabilities, as returned by `predict_proba`.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Probabilities {
+    /// One matrix of shape `(n_samples, n_classes)` for a single output.
+    Single(Array2<f64>),
+    /// One matrix per output, as the list returned by scikit-learn for
+    /// multi-output classifiers.
+    PerOutput(Vec<Array2<f64>>),
+}
+
+impl Probabilities {
+    /// The matrices, one per output.
+    pub fn outputs(&self) -> Vec<&Array2<f64>> {
+        match self {
+            Self::Single(matrix) => vec![matrix],
+            Self::PerOutput(matrices) => matrices.iter().collect(),
+        }
+    }
+}
+
+/// Predicts class probabilities, as `predict_proba`.
+pub trait PredictProba<F: Float>: Estimator {
+    /// Returns the probability of each class, in the order of `classes_`.
+    fn predict_proba(&self, x: ArrayView2<'_, F>) -> Result<Probabilities>;
+}

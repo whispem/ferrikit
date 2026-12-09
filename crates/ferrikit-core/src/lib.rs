@@ -19,7 +19,7 @@ pub mod warning;
 
 pub use capability::{
     FeatureNamesOut, Fit, FitSupervised, FitTransform, InverseTransform, PartialFit, Predict,
-    Score, Transform,
+    PredictProba, Probabilities, Score, Transform,
 };
 pub use data::{Float, Label, LabelKind};
 pub use error::{Error, Result};

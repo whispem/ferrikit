@@ -10,8 +10,8 @@ pub use ferrikit_core::SKLEARN_REFERENCE_VERSION;
 pub mod base {
     pub use ferrikit_core::{
         Estimator, FeatureNamesOut, Fit, FitSupervised, FitTransform, InverseTransform, Param,
-        ParamValue, PartialFit, Predict, Score, Transform, clone, is_classifier, is_clusterer,
-        is_outlier_detector, is_regressor,
+        ParamValue, PartialFit, Predict, PredictProba, Probabilities, Score, Transform, clone,
+        is_classifier, is_clusterer, is_outlier_detector, is_regressor,
     };
 }
 
