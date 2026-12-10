@@ -91,6 +91,48 @@ pub fn weighted_percentile(values: &[f64], weights: &[f64], percentile_rank: f64
     values[order[index]]
 }
 
+/// Weighted percentile with `average=True`, as
+/// `sklearn.utils.stats._weighted_percentile`: the "inverted CDF with
+/// averaging" definition of Hyndman and Fan, which averages two values when
+/// the rank falls exactly on a cumulative weight. Values must be finite.
+/// Returns NaN when all weights are zero.
+pub fn weighted_percentile_average(values: &[f64], weights: &[f64], percentile_rank: f64) -> f64 {
+    if weights.iter().all(|w| *w == 0.0) {
+        return f64::NAN;
+    }
+    let n = values.len();
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_by(|&i, &j| values[i].total_cmp(&values[j]));
+    let mut cdf = Vec::with_capacity(n);
+    let mut total = 0.0;
+    for &i in &order {
+        total += weights[i];
+        cdf.push(total);
+    }
+    let mut adjusted = percentile_rank / 100.0 * total;
+    if adjusted == 0.0 {
+        // Ignore leading zero weights for the 0th percentile.
+        adjusted = f64::from_bits(1);
+    }
+    let max_index = n - 1;
+    let index = cdf
+        .partition_point(|value| *value < adjusted)
+        .min(max_index);
+    let fraction_above = cdf[index] - adjusted;
+    let mut next = order[(index + 1).min(max_index)];
+    if weights[next] == 0.0 {
+        // Skip the samples of zero weight that follow.
+        let after = cdf.partition_point(|value| *value <= cdf[index]);
+        next = order[if after > max_index { index } else { after }];
+    }
+    let value = values[order[index]];
+    if fraction_above > f64::EPSILON {
+        value
+    } else {
+        (value + values[next]) / 2.0
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -117,6 +159,30 @@ mod tests {
         assert_eq!(weighted_percentile(&values, &[3.0, 1.0, 1.0], 50.0), 1.0);
         assert_eq!(weighted_percentile(&values, &[1.0, 1.0, 1.0], 0.0), 1.0);
         assert!(weighted_percentile(&values, &[0.0, 0.0, 0.0], 50.0).is_nan());
+    }
+
+    #[test]
+    fn averaged_weighted_percentile_splits_exact_ranks() {
+        let values = [1.0, 2.0, 3.0, 4.0];
+        // The median rank falls on the cumulative weight of 2: average 2 and 3.
+        assert_eq!(weighted_percentile_average(&values, &[1.0; 4], 50.0), 2.5);
+        // The rank 3 falls exactly on the first cumulative weight.
+        assert_eq!(
+            weighted_percentile_average(&values, &[3.0, 1.0, 1.0, 1.0], 50.0),
+            1.5
+        );
+        // A zero weight after the rank is skipped.
+        assert_eq!(
+            weighted_percentile_average(&values, &[1.0, 1.0, 0.0, 2.0], 50.0),
+            3.0
+        );
+        // Trailing zero weights at the 100th percentile: the value is not
+        // averaged with a sample of zero weight.
+        assert_eq!(
+            weighted_percentile_average(&values, &[1.0, 1.0, 0.0, 0.0], 100.0),
+            2.0
+        );
+        assert!(weighted_percentile_average(&values, &[0.0; 4], 50.0).is_nan());
     }
 
     #[test]
