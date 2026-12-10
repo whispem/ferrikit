@@ -76,9 +76,15 @@ def case(name, params, x, y, x_test, sample_weight=None, score_weight=None, fixt
         "n_features_in": regressor.n_features_in_,
         "coef": encode(regressor.coef_),
         "intercept": encode(regressor.intercept_),
-        "rank": int(regressor.rank_),
-        "singular": encode(regressor.singular_),
     }
+    if params.get("positive", False):
+        # Non-negative least squares sets neither rank_ nor singular_.
+        entry["state"]["attribute_errors"] = {
+            name: call(lambda: getattr(regressor, name))["error"] for name in ["rank_", "singular_"]
+        }
+    else:
+        entry["state"]["rank"] = int(regressor.rank_)
+        entry["state"]["singular"] = encode(regressor.singular_)
     predict = call(lambda: regressor.predict(x_test))
     predict["result"] = encode(predict["result"])
     entry["predict"] = predict
@@ -96,6 +102,8 @@ def cases():
     y = x @ coef + 0.7 + 0.1 * rng.standard_normal(30)
     x_test = rng.standard_normal((7, 4))
     y_multi = np.column_stack([y, x @ coef[::-1] - 2.0, rng.standard_normal(30)])
+    # Drawn after every other array, so that the earlier cases keep their data.
+    y_mixed = x @ np.array([1.0, -2.0, 0.5, 3.0]) + 0.1 * np.random.RandomState(5).standard_normal(30)
     weights = rng.uniform(0.0, 3.0, 30)
     weights[[3, 11]] = 0.0
     duplicated = np.column_stack([x, x[:, 0] * 2.0])
@@ -138,6 +146,16 @@ def cases():
         case("single_sample", {}, x[:1], y[:1], x_test),
         case("float32", {}, x32, y.astype(np.float32), x_test.astype(np.float32)),
         case("ignored_parameters", {"copy_X": False, "n_jobs": 2}, x, y, x_test),
+        case("positive", {"positive": True}, x, y_mixed, x_test),
+        case("positive_no_intercept", {"positive": True, "fit_intercept": False}, x, y_mixed, x_test),
+        case("positive_multi_output", {"positive": True}, x, y_multi, x_test),
+        case("positive_column_target", {"positive": True}, x, y_mixed[:, None], x_test),
+        case("positive_sample_weight", {"positive": True}, x, y_mixed, x_test, sample_weight=weights),
+        case("positive_wide", {"positive": True}, wide, y_wide, wide[:2]),
+        case("positive_duplicated_column", {"positive": True}, duplicated, y, np.column_stack([x_test, x_test[:, 0]])),
+        case("positive_all_negative", {"positive": True}, x, -y_mixed - 5.0 * x[:, 0], x_test),
+        case("positive_float32", {"positive": True}, x32, y_mixed.astype(np.float32), x_test.astype(np.float32)),
+        case("positive_single_sample", {"positive": True}, x[:1], y[:1], x_test),
         case("nan_x", {}, np.where(np.arange(120).reshape(30, 4) == 5, np.nan, x), y, x_test),
         case("inf_y", {}, x, np.where(np.arange(30) == 2, np.inf, y), x_test),
         case("three_dimensional_y", {}, x, y.reshape(30, 1, 1), x_test),

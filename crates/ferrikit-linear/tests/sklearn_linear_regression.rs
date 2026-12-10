@@ -126,21 +126,37 @@ fn run_case<F: Float>(case: &Value, tolerance: (f64, f64)) {
         regressor.n_features_in().unwrap() as u64,
         state["n_features_in"].as_u64().unwrap()
     );
-    assert_eq!(
-        regressor.rank().unwrap() as u64,
-        state["rank"].as_u64().unwrap(),
-        "{name} rank_"
-    );
-    let singular = regressor.singular().unwrap();
-    let scale = singular.iter().fold(0.0_f64, |m, v| m.max(*v));
-    // Singular values that are zero in exact arithmetic come out as
-    // different multiples of the machine precision.
-    close(
-        singular.view().into_dyn(),
-        &state["singular"],
-        (tolerance.0, tolerance.1.max(1e-12 * scale)),
-        &format!("{name} singular_"),
-    );
+    if let Some(errors) = state.get("attribute_errors") {
+        // positive=True sets neither rank_ nor singular_.
+        check_outcome(
+            &format!("{name} rank_"),
+            &serde_json::json!({"error": errors["rank_"], "warnings": []}),
+            &regressor.rank(),
+            &[],
+        );
+        check_outcome(
+            &format!("{name} singular_"),
+            &serde_json::json!({"error": errors["singular_"], "warnings": []}),
+            &regressor.singular(),
+            &[],
+        );
+    } else {
+        assert_eq!(
+            regressor.rank().unwrap() as u64,
+            state["rank"].as_u64().unwrap(),
+            "{name} rank_"
+        );
+        let singular = regressor.singular().unwrap();
+        let scale = singular.iter().fold(0.0_f64, |m, v| m.max(*v));
+        // Singular values that are zero in exact arithmetic come out as
+        // different multiples of the machine precision.
+        close(
+            singular.view().into_dyn(),
+            &state["singular"],
+            (tolerance.0, tolerance.1.max(1e-12 * scale)),
+            &format!("{name} singular_"),
+        );
+    }
     close(
         regressor.coef().unwrap().view(),
         &state["coef"],
@@ -207,7 +223,7 @@ fn fixture_comes_from_the_reference_version() {
 fn cases_match_python() {
     let fixture = fixture();
     let cases = fixture["cases"].as_array().expect("cases");
-    assert!(cases.len() > 30);
+    assert!(cases.len() > 40);
     for case in cases {
         match text(&case["x"]["dtype"]) {
             "float64" => run_case::<f64>(case, (F64_RTOL, F64_ATOL)),
