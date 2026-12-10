@@ -124,9 +124,9 @@
   "status": "functionally_implemented"
  },
  "sklearn.linear_model.LinearRegression": {
-  "notes": "Implemented for dense input with positive=False: fit_intercept, tol, sample weights, multi-output targets, coef_, intercept_, rank_, singular_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_linear_regression.rs, including rank-deficient and wide inputs, errors and warnings. The least squares solver is compared with scipy.linalg.lstsq of SciPy 1.18.1 in crates/ferrikit-numeric/tests/scipy_lstsq.rs. positive=True (non-negative least squares) returns NotImplementedError. copy_X and n_jobs have no effect: inputs are never modified and computations use one thread. float32 inputs are solved in f64. Not implemented: sparse input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
+  "notes": "fit_intercept, tol, positive, sample weights, multi-output targets, coef_, intercept_, rank_, singular_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_linear_regression.rs, including rank-deficient and wide inputs, errors and warnings. The solvers are compared with SciPy 1.18.1: scipy.linalg.lstsq in crates/ferrikit-numeric/tests/scipy_lstsq.rs and scipy.optimize.nnls, for positive=True, in crates/ferrikit-numeric/tests/scipy_nnls.rs. copy_X and n_jobs have no effect: inputs are never modified and computations use one thread. float32 inputs are solved in f64. Not implemented: sparse input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
   "rust_equivalent": "ferrikit_linear::linear_model::LinearRegression",
-  "status": "in_progress"
+  "status": "functionally_implemented"
  },
  "sklearn.metrics.accuracy_score": {
   "notes": "Binary, multiclass and dense multilabel targets of any label type, normalize and sample_weight, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and warnings. y_true and y_pred must have the same label type, where scikit-learn compares values of different dtypes. Sparse multilabel input is not supported.",

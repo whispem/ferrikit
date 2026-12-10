@@ -40,8 +40,11 @@ and this project adheres to
 - `ferrikit_numeric::linalg` with `svd` and `lstsq`, built on `faer`.
 - `check_sample_weight_with` and `SampleWeightOptions`, for
   `ensure_non_negative`.
-- `LinearRegression` for dense input, exposed as `ferrikit::linear_model`.
-  `positive=True` is not implemented yet.
+- `ferrikit_numeric::optimize::nnls`, a port of the Lawson-Hanson solver
+  of `scipy.optimize.nnls`.
+- `Error::Runtime` for `RuntimeError`.
+- `LinearRegression` for dense input, including `positive=True`, exposed as
+  `ferrikit::linear_model`.
 
 ### Changed
 

@@ -10,8 +10,7 @@ runtime.
 ## Status
 
 Four estimators are implemented for dense input: `StandardScaler`,
-`DummyRegressor`, `DummyClassifier` and `LinearRegression` (without
-`positive=True`). The
+`DummyRegressor`, `DummyClassifier` and `LinearRegression`. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
