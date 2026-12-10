@@ -92,6 +92,12 @@ pub enum Warning {
         /// Warning message.
         message: String,
     },
+    /// Corresponds to `scipy.linalg.LinAlgWarning`, a subclass of
+    /// `RuntimeWarning` emitted by the solvers of SciPy.
+    LinAlg {
+        /// Warning message.
+        message: String,
+    },
 }
 
 impl Warning {
@@ -110,6 +116,7 @@ impl Warning {
             Self::User { .. } => "UserWarning",
             Self::Runtime { .. } => "RuntimeWarning",
             Self::Future { .. } => "FutureWarning",
+            Self::LinAlg { .. } => "LinAlgWarning",
         }
     }
 }
@@ -126,7 +133,8 @@ impl fmt::Display for Warning {
             | Self::PositiveSpectrum { message }
             | Self::User { message }
             | Self::Runtime { message }
-            | Self::Future { message } => f.write_str(message),
+            | Self::Future { message }
+            | Self::LinAlg { message } => f.write_str(message),
             Self::InconsistentVersion {
                 estimator_name,
                 current_version,
@@ -355,6 +363,7 @@ mod tests {
             (Warning::User { message: message() }, "UserWarning"),
             (Warning::Runtime { message: message() }, "RuntimeWarning"),
             (Warning::Future { message: message() }, "FutureWarning"),
+            (Warning::LinAlg { message: message() }, "LinAlgWarning"),
         ];
         for (warning, expected) in cases {
             assert_eq!(warning.sklearn_category(), expected);

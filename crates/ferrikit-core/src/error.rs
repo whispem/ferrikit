@@ -99,6 +99,17 @@ pub enum Error {
         message: String,
     },
 
+    /// A failure of a linear algebra routine, such as a decomposition that
+    /// does not converge or a matrix that is singular.
+    ///
+    /// Corresponds to `numpy.linalg.LinAlgError`, a subclass of `ValueError`
+    /// that SciPy also raises.
+    #[error("{message}")]
+    LinAlg {
+        /// Full error message.
+        message: String,
+    },
+
     /// A failure detected at run time that fits no other category, such as
     /// an iterative solver reaching its iteration limit.
     ///
@@ -189,6 +200,13 @@ impl Error {
         }
     }
 
+    /// Builds a [`Error::LinAlg`] error.
+    pub fn lin_alg(message: impl Into<String>) -> Self {
+        Self::LinAlg {
+            message: message.into(),
+        }
+    }
+
     /// Builds a [`Error::Runtime`] error.
     pub fn runtime(message: impl Into<String>) -> Self {
         Self::Runtime {
@@ -219,6 +237,7 @@ impl Error {
             Self::Index { .. } => Some("IndexError"),
             Self::ZeroDivision { .. } => Some("ZeroDivisionError"),
             Self::NotImplemented { .. } => Some("NotImplementedError"),
+            Self::LinAlg { .. } => Some("LinAlgError"),
             Self::Runtime { .. } => Some("RuntimeError"),
             Self::Unsupported { .. } => None,
         }
@@ -287,6 +306,7 @@ mod tests {
             (Error::index("m"), "IndexError"),
             (Error::zero_division("m"), "ZeroDivisionError"),
             (Error::not_implemented("m"), "NotImplementedError"),
+            (Error::lin_alg("m"), "LinAlgError"),
             (Error::runtime("m"), "RuntimeError"),
         ];
         for (error, expected) in cases {
