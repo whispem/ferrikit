@@ -8,6 +8,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
+First supervised estimators: `DummyRegressor`, `DummyClassifier` and
+`LinearRegression`, with the metrics, solvers and random numbers they need.
+Nothing is published on crates.io.
+
 ### Added
 
 - `RandomState`, a reimplementation of the legacy NumPy generator that
@@ -50,6 +56,21 @@ and this project adheres to
 
 - Regenerating the fixtures requires NumPy 2.5.5 and SciPy 1.18.1, pinned in
   `tools/inventory/requirements.txt`, and therefore Python 3.12 or later.
+
+### Breaking changes
+
+- `Label` gains the required methods `to_param` and `from_param`. Types
+  outside ferrikit that implement `Label` must add them.
+
+### Known limitations
+
+- Estimators: `StandardScaler`, `DummyRegressor`, `DummyClassifier` and
+  `LinearRegression`. Metrics: `accuracy_score` and `r2_score`.
+- Sparse input, data frames, `set_output` and metadata routing are not
+  supported.
+- float32 inputs of `LinearRegression` are solved in f64.
+- Estimator representations are always on one line.
+- See the compatibility matrix for the status of every symbol.
 
 ## [0.1.0] - 2026-12-09
 
@@ -111,5 +132,6 @@ Nothing is published on crates.io.
 - Estimator representations are always on one line.
 - See the compatibility matrix for the status of every symbol.
 
-[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/whispem/ferrikit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/whispem/ferrikit/releases/tag/v0.1.0

@@ -81,6 +81,31 @@ cargo test --workspace --all-targets --locked
 
 ## Versions
 
+### 0.2.0
+
+First supervised estimators. It is not published on crates.io.
+
+- `DummyRegressor` and `DummyClassifier`, with every strategy, sample
+  weights and multi-output targets; `predict_proba` and `predict_log_proba`
+  for the classifier.
+- `LinearRegression`, including `positive=True`, sample weights and
+  multi-output targets.
+- `accuracy_score`, `r2_score` and the `score` methods of `RegressorMixin`
+  and `ClassifierMixin`.
+- `RandomState`, which reproduces the streams of the legacy NumPy generator,
+  and `check_random_state`.
+- Solvers in `ferrikit-numeric`: `svd` and `lstsq` built on `faer`, and
+  `nnls`, a port of the solver of `scipy.optimize.nnls`.
+- Compatibility inventory: 16 verified, 26 functionally implemented, 6 in
+  progress, 8 unsupported and 529 not started, out of 585 symbols.
+
+Breaking changes: `Label` gains the required methods `to_param` and
+`from_param`.
+
+Known limitations: four estimators and two metrics; no sparse input, data
+frames, `set_output` or metadata routing; float32 inputs of
+`LinearRegression` are solved in f64.
+
 ### 0.1.0
 
 First release. It is not published on crates.io.
