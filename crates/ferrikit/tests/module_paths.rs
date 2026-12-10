@@ -161,3 +161,18 @@ fn linear_regression_is_reachable_through_the_facade() {
     assert!((predicted[[0]] - 9.0).abs() < 1e-12);
     assert!((regressor.score(x.view(), y.view(), None).unwrap() - 1.0).abs() < 1e-12);
 }
+
+#[test]
+fn ridge_is_reachable_through_the_facade() {
+    use ferrikit::base::{FitSupervised, Predict};
+    use ferrikit::linear_model::{Ridge, RidgeAlpha, RidgeSolver};
+
+    let x = ndarray::array![[0.0], [1.0], [2.0], [3.0]];
+    let y = ndarray::array![1.0, 3.0, 5.0, 7.0].into_dyn();
+    let mut regressor = Ridge::new()
+        .alpha(RidgeAlpha::Scalar(0.0))
+        .solver(RidgeSolver::Svd);
+    regressor.fit(x.view(), y.view()).unwrap();
+    let predicted: ndarray::ArrayD<f64> = regressor.predict(ndarray::array![[4.0]].view()).unwrap();
+    assert!((predicted[[0]] - 9.0).abs() < 1e-12);
+}
