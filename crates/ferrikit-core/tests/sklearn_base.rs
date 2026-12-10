@@ -400,7 +400,8 @@ fn set_params_rejects_values_of_the_wrong_type() {
         .unwrap_err();
     assert_eq!(
         error.to_string(),
-        "The 'fit_intercept' parameter of Leaf must be an instance of 'bool'. Got 'yes' instead."
+        "The 'fit_intercept' parameter of Leaf must be an instance of 'bool' or an instance of \
+         'numpy.bool'. Got 'yes' instead."
     );
 }
 

@@ -39,7 +39,11 @@
    "with_mean": false,
    "with_std": true
   },
-  "repr": "StandardScaler(with_mean=False)"
+  "repr": "StandardScaler(with_mean=False)",
+  "type_error": {
+   "class": "InvalidParameterError",
+   "message": "The 'with_mean' parameter of StandardScaler must be an instance of 'bool' or an instance of 'numpy.bool'. Got 'yes' instead."
+  }
  },
  "scenarios": [
   {

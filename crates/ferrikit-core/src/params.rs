@@ -63,7 +63,12 @@ impl ParamValue {
     pub fn expect_bool(&self, estimator: &str, parameter: &str) -> Result<bool> {
         match self {
             Self::Bool(value) => Ok(*value),
-            _ => Err(self.type_error(estimator, parameter, "an instance of 'bool'")),
+            // The "boolean" constraint of scikit-learn accepts both types.
+            _ => Err(self.type_error(
+                estimator,
+                parameter,
+                "an instance of 'bool' or an instance of 'numpy.bool'",
+            )),
         }
     }
 

@@ -185,6 +185,7 @@ def main():
         "params": {
             "repr": repr(scaler),
             "get_params": {key: value for key, value in scaler.get_params().items()},
+            "type_error": call(lambda: StandardScaler(with_mean="yes").fit(np.eye(2)))["error"],
         },
     }
     with open(sys.argv[1], "w", encoding="utf-8") as file:

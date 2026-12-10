@@ -263,6 +263,14 @@ fn params_match_python() {
     let fixture = fixture();
     let scaler = StandardScaler::new().with_mean(false);
     assert_eq!(scaler.repr(), text(&fixture["params"]["repr"]));
+    // Types are checked by set_params rather than fit, as documented in the
+    // known limitations.
+    let error = StandardScaler::new()
+        .set_params(&[("with_mean", "yes".into())])
+        .unwrap_err();
+    let expected = &fixture["params"]["type_error"];
+    assert_eq!(error.sklearn_exception(), expected["class"].as_str());
+    assert_eq!(error.to_string(), text(&expected["message"]));
     let expected = fixture["params"]["get_params"].as_object().unwrap();
     let actual = scaler.get_params(true);
     assert_eq!(actual.len(), expected.len());
