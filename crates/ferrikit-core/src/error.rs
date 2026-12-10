@@ -99,6 +99,16 @@ pub enum Error {
         message: String,
     },
 
+    /// A failure detected at run time that fits no other category, such as
+    /// an iterative solver reaching its iteration limit.
+    ///
+    /// Corresponds to `RuntimeError`.
+    #[error("{message}")]
+    Runtime {
+        /// Full error message.
+        message: String,
+    },
+
     /// A feature of scikit-learn that ferrikit does not implement.
     ///
     /// scikit-learn has no corresponding exception: the feature works there.
@@ -179,6 +189,13 @@ impl Error {
         }
     }
 
+    /// Builds a [`Error::Runtime`] error.
+    pub fn runtime(message: impl Into<String>) -> Self {
+        Self::Runtime {
+            message: message.into(),
+        }
+    }
+
     /// Builds a [`Error::Unsupported`] error.
     pub fn unsupported(feature: impl Into<String>) -> Self {
         Self::Unsupported {
@@ -202,6 +219,7 @@ impl Error {
             Self::Index { .. } => Some("IndexError"),
             Self::ZeroDivision { .. } => Some("ZeroDivisionError"),
             Self::NotImplemented { .. } => Some("NotImplementedError"),
+            Self::Runtime { .. } => Some("RuntimeError"),
             Self::Unsupported { .. } => None,
         }
     }
@@ -269,6 +287,7 @@ mod tests {
             (Error::index("m"), "IndexError"),
             (Error::zero_division("m"), "ZeroDivisionError"),
             (Error::not_implemented("m"), "NotImplementedError"),
+            (Error::runtime("m"), "RuntimeError"),
         ];
         for (error, expected) in cases {
             assert_eq!(error.sklearn_exception(), Some(expected), "{error:?}");
