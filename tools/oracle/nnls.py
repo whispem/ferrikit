@@ -67,6 +67,9 @@ def main():
     cases = []
     for name, a, b, maxiter in problems():
         entry = {"name": name, "a": encode(a), "b": encode(b), "maxiter": maxiter}
+        # Residual norms of consistent systems are rounding noise around zero,
+        # at the scale of b.
+        entry["fixture_atol"] = 1e-12 * max(float(np.linalg.norm(b)), 1.0)
         try:
             x, rnorm = nnls(a, b, maxiter=maxiter)
             entry["error"] = None

@@ -139,6 +139,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 5.5904597961840525e-12,
    "maxiter": null,
    "name": "random_20x5",
    "rnorm": 5.408986244907573,
@@ -1225,6 +1226,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 7.921650122759074e-12,
    "maxiter": null,
    "name": "random_50x20",
    "rnorm": 6.918756580432252,
@@ -2206,6 +2208,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 4.269558837011331e-12,
    "maxiter": null,
    "name": "random_30x30",
    "rnorm": 2.385657985216345,
@@ -2395,6 +2398,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 2.1134844392120596e-12,
    "maxiter": null,
    "name": "random_8x15",
    "rnorm": 0.0,
@@ -6541,6 +6545,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 1.0093277407507807e-11,
    "maxiter": null,
    "name": "random_100x40",
    "rnorm": 9.272676706022834,
@@ -6696,6 +6701,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 3.697252763999054e-12,
    "maxiter": null,
    "name": "random_12x6",
    "rnorm": 2.7239951905995534,
@@ -6873,6 +6879,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 2.1584199505590402e-11,
    "maxiter": null,
    "name": "feasible",
    "rnorm": 2.647767184983369e-15,
@@ -7050,6 +7057,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 2.1584199505590402e-11,
    "maxiter": null,
    "name": "all_negative",
    "rnorm": 21.5841995055904,
@@ -7227,6 +7235,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 2.1393720382396448e-11,
    "maxiter": null,
    "name": "mixed_signs",
    "rnorm": 17.669430117014677,
@@ -7404,6 +7413,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 1e-12,
    "maxiter": null,
    "name": "zero_b",
    "rnorm": 0.0,
@@ -7601,6 +7611,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 3.4437174263277302e-12,
    "maxiter": null,
    "name": "zero_column",
    "rnorm": 3.1971401726476474,
@@ -7799,6 +7810,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 4.692196760476027e-12,
    "maxiter": null,
    "name": "duplicated_column",
    "rnorm": 4.06407292218001,
@@ -7877,6 +7889,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 4.118738194437995e-12,
    "maxiter": null,
    "name": "single_column",
    "rnorm": 4.118738194437995,
@@ -7916,6 +7929,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 2e-12,
    "maxiter": null,
    "name": "single_row",
    "rnorm": 0.0,
@@ -7955,6 +7969,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 5e-12,
    "maxiter": null,
    "name": "no_column",
    "rnorm": 5.0,
@@ -8125,6 +8140,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 5.062908956067159e-12,
    "maxiter": null,
    "name": "nonnegative_data",
    "rnorm": 2.408363664004009,
@@ -8302,6 +8318,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 3.683089271452733e-12,
    "maxiter": null,
    "name": "scaled_columns",
    "rnorm": 3.4992897198047412,
@@ -9392,6 +9409,7 @@
     "class": "RuntimeError",
     "message": "Maximum number of iterations reached."
    },
+   "fixture_atol": 7.921650122759074e-12,
    "maxiter": 2,
    "name": "maxiter_reached"
   },
@@ -10467,6 +10485,7 @@
     "class": "RuntimeError",
     "message": "Maximum number of iterations reached."
    },
+   "fixture_atol": 7.921650122759074e-12,
    "maxiter": 8,
    "name": "maxiter_boundary_fail"
   },
@@ -11539,6 +11558,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 7.921650122759074e-12,
    "maxiter": 9,
    "name": "maxiter_boundary_ok",
    "rnorm": 6.918756580432252,
@@ -11730,6 +11750,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 4.024238375072661e-12,
    "maxiter": 100,
    "name": "explicit_maxiter",
    "rnorm": 3.929650076366605,
@@ -11895,6 +11916,7 @@
     "class": "ValueError",
     "message": "Incompatible dimensions. The first dimension of A is 20, while the shape of b is (5,)"
    },
+   "fixture_atol": 2.2360679774997897e-12,
    "maxiter": null,
    "name": "mismatch"
   },
@@ -11992,6 +12014,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 6.110482150872705e-12,
    "maxiter": null,
    "name": "exact_duplicate_0",
    "rnorm": 0.37534859773636753,
@@ -12102,6 +12125,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 8.398398616833085e-12,
    "maxiter": null,
    "name": "exact_duplicate_1",
    "rnorm": 0.3316845601498932,
@@ -12212,6 +12236,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 8.234230968358737e-12,
    "maxiter": null,
    "name": "exact_duplicate_2",
    "rnorm": 0.33967157506680784,
@@ -12322,6 +12347,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 7.887876636644851e-12,
    "maxiter": null,
    "name": "exact_duplicate_3",
    "rnorm": 0.3481131259692773,
@@ -12432,6 +12458,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 6.816473202191963e-12,
    "maxiter": null,
    "name": "exact_duplicate_4",
    "rnorm": 0.35488405298318704,
@@ -12542,6 +12569,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 8.231707650766734e-12,
    "maxiter": null,
    "name": "exact_duplicate_5",
    "rnorm": 0.4068899286236978,
@@ -12652,6 +12680,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 8.820194036068542e-12,
    "maxiter": null,
    "name": "exact_duplicate_6",
    "rnorm": 0.29753660799457565,
@@ -12762,6 +12791,7 @@
     ]
    },
    "error": null,
+   "fixture_atol": 6.51254109004518e-12,
    "maxiter": null,
    "name": "exact_duplicate_7",
    "rnorm": 0.3160545856180597,
