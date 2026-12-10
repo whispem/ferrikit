@@ -9,6 +9,7 @@ use ferrikit_core::{
 };
 use ferrikit_metrics::regressor_score;
 use ferrikit_numeric::linalg::lstsq;
+use ferrikit_numeric::optimize::nnls;
 use ferrikit_numeric::stats::average;
 use ndarray::{Array1, Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Axis, IxDyn};
 
@@ -24,15 +25,17 @@ struct LinearFitted {
     coef: Array2<f64>,
     /// Intercept of each target. Empty when `fit_intercept` is false.
     intercept: Option<Array1<f64>>,
-    rank: usize,
-    singular: Array1<f64>,
+    /// Rank and singular values of the centered features. `positive=True`
+    /// solves with non-negative least squares, which computes neither.
+    decomposition: Option<(usize, Array1<f64>)>,
 }
 
 /// Ordinary least squares, as `sklearn.linear_model.LinearRegression`.
 ///
 /// The coefficients minimize the residual sum of squares, with the
 /// minimum-norm solution of [`ferrikit_numeric::linalg::lstsq`] when the
-/// centered features are rank deficient.
+/// centered features are rank deficient. With `positive`, each target is
+/// solved by [`ferrikit_numeric::optimize::nnls`].
 #[derive(Debug, Clone, PartialEq)]
 pub struct LinearRegression {
     /// Whether to fit an intercept. Without it, the data is expected to be
@@ -47,8 +50,7 @@ pub struct LinearRegression {
     /// `n_jobs`. ferrikit computes on one thread, so the value has no
     /// effect; it is kept for parameter compatibility.
     pub n_jobs: Option<i64>,
-    /// Constrain the coefficients to be non-negative. Not implemented yet:
-    /// `fit` returns [`Error::NotImplemented`] when it is true.
+    /// Constrain the coefficients to be non-negative.
     pub positive: bool,
     fitted: Option<LinearFitted>,
 }
@@ -137,13 +139,31 @@ impl LinearRegression {
     }
 
     /// Rank of the centered features, as `rank_`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::Attribute`] after a fit with `positive=True`, where
+    /// scikit-learn does not set the attribute.
     pub fn rank(&self) -> Result<usize> {
-        Ok(self.fitted()?.rank)
+        Ok(self.decomposition("rank_")?.0)
     }
 
     /// Singular values of the centered features, as `singular_`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::Attribute`] after a fit with `positive=True`, where
+    /// scikit-learn does not set the attribute.
     pub fn singular(&self) -> Result<Array1<f64>> {
-        Ok(self.fitted()?.singular.clone())
+        Ok(self.decomposition("singular_")?.1.clone())
+    }
+
+    fn decomposition(&self, attribute: &str) -> Result<&(usize, Array1<f64>)> {
+        self.fitted()?.decomposition.as_ref().ok_or_else(|| {
+            Error::attribute(format!(
+                "'{REGRESSOR}' object has no attribute '{attribute}'"
+            ))
+        })
     }
 
     /// Checks the parameters as `_validate_params` does before `fit`.
@@ -184,12 +204,6 @@ impl LinearRegression {
             )?),
             None => None,
         };
-        if self.positive {
-            return Err(Error::not_implemented(
-                "LinearRegression with positive=True is not implemented yet",
-            ));
-        }
-
         let mut x = x.mapv(Float::as_f64);
         let mut y = if single_output {
             y.mapv(Float::as_f64)
@@ -217,8 +231,19 @@ impl LinearRegression {
             y *= &sqrt;
         }
 
-        let solution = lstsq(x.view(), y.view(), Some(self.tol))?;
-        let coef = solution.solution.reversed_axes();
+        let (coef, decomposition) = if self.positive {
+            let mut coef = Array2::<f64>::zeros((n_targets, n_features));
+            for (target, mut row) in coef.axis_iter_mut(Axis(0)).enumerate() {
+                row.assign(&nnls(x.view(), y.column(target), None)?.x);
+            }
+            (coef, None)
+        } else {
+            let solution = lstsq(x.view(), y.view(), Some(self.tol))?;
+            (
+                solution.solution.reversed_axes(),
+                Some((solution.rank, solution.singular_values)),
+            )
+        };
         let intercept = offsets.map(|(x_offset, y_offset)| y_offset - coef.dot(&x_offset));
         debug_assert_eq!(coef.dim(), (n_targets, n_features));
         self.fitted = Some(LinearFitted {
@@ -226,8 +251,7 @@ impl LinearRegression {
             single_output,
             coef,
             intercept,
-            rank: solution.rank,
-            singular: solution.singular_values,
+            decomposition,
         });
         Ok(())
     }
@@ -374,17 +398,18 @@ mod tests {
     }
 
     #[test]
-    fn positive_is_not_implemented() {
-        let mut regressor = LinearRegression::new().positive(true);
-        let error = regressor
-            .fit_with_sample_weight(
-                array![[1.0], [2.0]].view(),
-                array![1.0, 2.0].view().into_dyn(),
-                None,
-            )
-            .unwrap_err();
-        assert_eq!(error.sklearn_exception(), Some("NotImplementedError"));
-        assert!(!regressor.is_fitted());
+    fn positive_clamps_negative_coefficients() {
+        let x = array![[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, 1.0]];
+        let y: Array1<f64> = x.column(0).mapv(|v| 2.0 * v) - x.column(1);
+        let mut regressor = LinearRegression::new().positive(true).fit_intercept(false);
+        FitSupervised::<f64, f64>::fit(&mut regressor, x.view(), y.view().into_dyn()).unwrap();
+        let coef = regressor.coef().unwrap();
+        assert!(coef[[0]] > 0.0);
+        assert_eq!(coef[[1]], 0.0);
+        assert_eq!(
+            regressor.rank().unwrap_err().to_string(),
+            "'LinearRegression' object has no attribute 'rank_'"
+        );
     }
 
     #[test]
