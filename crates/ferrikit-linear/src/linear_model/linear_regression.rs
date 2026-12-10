@@ -1,8 +1,7 @@
 //! `sklearn.linear_model.LinearRegression`.
 
 use ferrikit_core::validation::{
-    CheckOptions, SampleWeightOptions, check_array, check_is_fitted, check_n_features,
-    check_sample_weight_with, check_x_y,
+    CheckOptions, SampleWeightOptions, check_is_fitted, check_sample_weight_with, check_x_y,
 };
 use ferrikit_core::{
     Error, Estimator, FitSupervised, Float, Param, ParamValue, Predict, Result, Score, Tags, pyfmt,
@@ -10,21 +9,16 @@ use ferrikit_core::{
 use ferrikit_metrics::regressor_score;
 use ferrikit_numeric::linalg::lstsq;
 use ferrikit_numeric::optimize::nnls;
-use ferrikit_numeric::stats::average;
-use ndarray::{Array1, Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Axis, IxDyn};
+use ndarray::{Array1, Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Axis};
+
+use super::base::{LinearState, Preprocessed, missing_attribute, preprocess, rescale};
 
 const REGRESSOR: &str = "LinearRegression";
 const BOOL: &str = "an instance of 'bool' or an instance of 'numpy.bool'";
 
 #[derive(Debug, Clone, PartialEq)]
 struct LinearFitted {
-    n_features_in: usize,
-    /// Whether `y` was one-dimensional.
-    single_output: bool,
-    /// Coefficients, of shape `(n_targets, n_features)`.
-    coef: Array2<f64>,
-    /// Intercept of each target. Empty when `fit_intercept` is false.
-    intercept: Option<Array1<f64>>,
+    state: LinearState,
     /// Rank and singular values of the centered features. `positive=True`
     /// solves with non-negative least squares, which computes neither.
     decomposition: Option<(usize, Array1<f64>)>,
@@ -112,30 +106,20 @@ impl LinearRegression {
 
     /// Number of features seen during `fit`, as `n_features_in_`.
     pub fn n_features_in(&self) -> Result<usize> {
-        Ok(self.fitted()?.n_features_in)
+        Ok(self.fitted()?.state.n_features_in)
     }
 
     /// Coefficients, as `coef_`: of shape `(n_features,)` for a
     /// one-dimensional target, `(n_targets, n_features)` otherwise.
     pub fn coef(&self) -> Result<ArrayD<f64>> {
-        let fitted = self.fitted()?;
-        Ok(if fitted.single_output {
-            fitted.coef.row(0).to_owned().into_dyn()
-        } else {
-            fitted.coef.clone().into_dyn()
-        })
+        Ok(self.fitted()?.state.coef())
     }
 
     /// Intercept, as `intercept_`: a scalar (zero-dimensional array) for a
     /// one-dimensional target or without `fit_intercept`, `(n_targets,)`
     /// otherwise.
     pub fn intercept(&self) -> Result<ArrayD<f64>> {
-        let fitted = self.fitted()?;
-        Ok(match &fitted.intercept {
-            None => ArrayD::zeros(IxDyn(&[])),
-            Some(intercept) if fitted.single_output => ArrayD::from_elem(IxDyn(&[]), intercept[0]),
-            Some(intercept) => intercept.clone().into_dyn(),
-        })
+        Ok(self.fitted()?.state.intercept())
     }
 
     /// Rank of the centered features, as `rank_`.
@@ -159,11 +143,10 @@ impl LinearRegression {
     }
 
     fn decomposition(&self, attribute: &str) -> Result<&(usize, Array1<f64>)> {
-        self.fitted()?.decomposition.as_ref().ok_or_else(|| {
-            Error::attribute(format!(
-                "'{REGRESSOR}' object has no attribute '{attribute}'"
-            ))
-        })
+        self.fitted()?
+            .decomposition
+            .as_ref()
+            .ok_or_else(|| missing_attribute(REGRESSOR, attribute))
     }
 
     /// Checks the parameters as `_validate_params` does before `fit`.
@@ -192,8 +175,8 @@ impl LinearRegression {
         self.validate_params()?;
         check_x_y(x, y.view(), true, &CheckOptions::for_estimator(REGRESSOR))?;
         let (n_samples, n_features) = x.dim();
-        let single_output = y.ndim() == 1;
-        let n_targets = if single_output { 1 } else { y.shape()[1] };
+        let y_ndim = y.ndim();
+        let n_targets = if y_ndim == 1 { 1 } else { y.shape()[1] };
         let sample_weight = match sample_weight {
             Some(weights) => Some(check_sample_weight_with(
                 Some(weights),
@@ -204,31 +187,13 @@ impl LinearRegression {
             )?),
             None => None,
         };
-        let mut x = x.mapv(Float::as_f64);
-        let mut y = if single_output {
-            y.mapv(Float::as_f64)
-                .into_shape_with_order((n_samples, 1))
-                .expect("one column")
-        } else {
-            y.mapv(Float::as_f64)
-                .into_dimensionality()
-                .expect("two-dimensional target")
-        };
-
-        let offsets = if self.fit_intercept {
-            let weights = sample_weight.as_ref().map(|w| w.as_slice().expect("owned"));
-            let x_offset = column_averages(&x, weights)?;
-            let y_offset = column_averages(&y, weights)?;
-            x -= &x_offset;
-            y -= &y_offset;
-            Some((x_offset, y_offset))
-        } else {
-            None
-        };
+        let Preprocessed {
+            mut x,
+            mut y,
+            offsets,
+        } = preprocess(x, y, self.fit_intercept, sample_weight.as_ref())?;
         if let Some(weights) = &sample_weight {
-            let sqrt = weights.mapv(f64::sqrt).insert_axis(Axis(1));
-            x *= &sqrt;
-            y *= &sqrt;
+            rescale(&mut x, &mut y, weights);
         }
 
         let (coef, decomposition) = if self.positive {
@@ -244,26 +209,13 @@ impl LinearRegression {
                 Some((solution.rank, solution.singular_values)),
             )
         };
-        let intercept = offsets.map(|(x_offset, y_offset)| y_offset - coef.dot(&x_offset));
         debug_assert_eq!(coef.dim(), (n_targets, n_features));
         self.fitted = Some(LinearFitted {
-            n_features_in: n_features,
-            single_output,
-            coef,
-            intercept,
+            state: LinearState::new(n_features, y_ndim, coef, offsets, false),
             decomposition,
         });
         Ok(())
     }
-}
-
-/// Weighted mean of each column, as `numpy.average(a, axis=0, weights=w)`.
-fn column_averages(a: &Array2<f64>, weights: Option<&[f64]>) -> Result<Array1<f64>> {
-    a.columns()
-        .into_iter()
-        .map(|column| average(&column.to_vec(), weights))
-        .collect::<Result<Vec<f64>>>()
-        .map(Array1::from)
 }
 
 impl Estimator for LinearRegression {
@@ -351,19 +303,7 @@ impl<F: Float, T: Float> Predict<F, T> for LinearRegression {
     /// one-dimensional training target, `(n_samples, n_targets)` otherwise.
     fn predict(&self, x: ArrayView2<'_, F>) -> Result<ArrayD<T>> {
         check_is_fitted(self, None)?;
-        let fitted = self.fitted()?;
-        check_array(x, &CheckOptions::for_estimator(REGRESSOR))?;
-        check_n_features(REGRESSOR, fitted.n_features_in, x.ncols())?;
-        let mut prediction = x.mapv(Float::as_f64).dot(&fitted.coef.t());
-        if let Some(intercept) = &fitted.intercept {
-            prediction += intercept;
-        }
-        let prediction = prediction.mapv(T::from_f64);
-        Ok(if fitted.single_output {
-            prediction.column(0).to_owned().into_dyn()
-        } else {
-            prediction.into_dyn()
-        })
+        self.fitted()?.state.predict(REGRESSOR, x)
     }
 }
 
