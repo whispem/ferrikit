@@ -8,6 +8,21 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `Error::LinAlg` for `LinAlgError` and `Warning::LinAlg` for
+  `LinAlgWarning`.
+- `ferrikit_numeric::linalg::solve_positive_definite`, as
+  `scipy.linalg.solve(assume_a="pos")`.
+- `Ridge` for dense input with the `auto`, `cholesky` and `svd` solvers,
+  exposed as `ferrikit::linear_model`. The other solvers and
+  `positive=True` are not supported yet.
+
+### Changed
+
+- `svd` and `lstsq` report a decomposition that does not converge as
+  `Error::LinAlg` instead of `Error::InvalidInput`.
+
 ## [0.2.0] - 2026-12-10
 
 First supervised estimators: `DummyRegressor`, `DummyClassifier` and

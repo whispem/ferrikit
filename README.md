@@ -9,8 +9,9 @@ runtime.
 
 ## Status
 
-Four estimators are implemented for dense input: `StandardScaler`,
-`DummyRegressor`, `DummyClassifier` and `LinearRegression`. The
+Five estimators are implemented for dense input: `StandardScaler`,
+`DummyRegressor`, `DummyClassifier`, `LinearRegression` and `Ridge` (with
+the `auto`, `cholesky` and `svd` solvers). The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -64,8 +65,11 @@ cargo test --workspace --all-targets --locked
 
 ## Known limitations
 
-- Only `StandardScaler`, `DummyRegressor`, `DummyClassifier` and
-  `LinearRegression` are implemented among the estimators, and only `accuracy_score` and `r2_score` among the metrics.
+- Only `StandardScaler`, `DummyRegressor`, `DummyClassifier`,
+  `LinearRegression` and `Ridge` are implemented among the estimators, and
+  only `accuracy_score` and `r2_score` among the metrics.
+- `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
+  `positive=True`.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.

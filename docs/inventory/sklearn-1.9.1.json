@@ -36193,7 +36193,7 @@
     }
    ],
    "module": "sklearn.linear_model",
-   "notes": "",
+   "notes": "Implemented for dense input with the auto, cholesky and svd solvers: scalar and per-target alpha, fit_intercept, sample weights, multi-output targets, coef_, intercept_, solver_, n_iter_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_ridge.rs, including the kernel form for wide inputs, the fallbacks when the Cholesky factorization fails, errors and warnings. The Cholesky solver is compared with scipy.linalg.solve(assume_a=\"pos\") of SciPy 1.18.1 in crates/ferrikit-numeric/tests/scipy_solve_positive_definite.rs. The ill-conditioned matrix warning prints the exact reciprocal condition number instead of the LAPACK estimate. Unsupported: the lsqr, sparse_cg, sag, saga and lbfgs solvers and positive=True. copy_X has no effect: inputs are never modified. float32 inputs are solved in f64. Not implemented: sparse input, array API dispatch, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit; alpha accepts a number or a list.",
    "parameters": [
     {
      "default": "1.0",
@@ -36245,9 +36245,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::linear_model::Ridge",
    "section": "Classical linear regressors",
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Linear least squares with l2 regularization.",
    "symbol": "Ridge"
   },
