@@ -12,6 +12,7 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/nnls.py crates/ferrikit-numeric/tests/fixtures/nnls.json
 "$python" tools/oracle/solve_positive_definite.py crates/ferrikit-numeric/tests/fixtures/solve_positive_definite.json
 "$python" tools/oracle/metrics.py crates/ferrikit-metrics/tests/fixtures/metrics.json
+"$python" tools/oracle/regression_metrics.py crates/ferrikit-metrics/tests/fixtures/regression_metrics.json
 "$python" tools/oracle/standard_scaler.py crates/ferrikit-preprocessing/tests/fixtures/standard_scaler.json
 "$python" tools/oracle/dummy_regressor.py crates/ferrikit-linear/tests/fixtures/dummy_regressor.json
 "$python" tools/oracle/dummy_classifier.py crates/ferrikit-linear/tests/fixtures/dummy_classifier.json

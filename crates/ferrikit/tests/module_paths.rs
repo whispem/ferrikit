@@ -176,3 +176,15 @@ fn ridge_is_reachable_through_the_facade() {
     let predicted: ndarray::ArrayD<f64> = regressor.predict(ndarray::array![[4.0]].view()).unwrap();
     assert!((predicted[[0]] - 9.0).abs() < 1e-12);
 }
+
+#[test]
+fn regression_metrics_are_reachable_through_the_facade() {
+    use ferrikit::metrics::{Multioutput, max_error, mean_squared_error};
+
+    let y_true = ndarray::array![3.0, -0.5, 2.0, 7.0];
+    let y_pred = ndarray::array![2.5, 0.0, 2.0, 8.0];
+    let mse =
+        mean_squared_error(y_true.view(), y_pred.view(), None, &Multioutput::default()).unwrap();
+    assert_eq!(mse.as_scalar(), Some(0.375));
+    assert_eq!(max_error(y_true.view(), y_pred.view()), Ok(1.0));
+}
