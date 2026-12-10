@@ -22,6 +22,16 @@ and this project adheres to
   and `explained_variance_score`.
 - `ferrikit_numeric::stats::weighted_percentile_average`, the weighted
   percentile with averaging of `_weighted_percentile`.
+- `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler` for dense input,
+  exposed as `ferrikit::preprocessing`.
+- `ferrikit_numeric::special::ndtri`, a port of the Cephes function behind
+  `scipy.special.ndtri` and `scipy.stats.norm.ppf`.
+
+### Fixed
+
+- `ParamValue::expect_bool` reports the message of the `boolean` constraint
+  of scikit-learn 1.9.1, which also names `numpy.bool`. `StandardScaler`
+  and the other scalers use it.
 
 ### Changed
 

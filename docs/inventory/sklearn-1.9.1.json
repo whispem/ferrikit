@@ -65992,7 +65992,7 @@
     }
    ],
    "module": "sklearn.preprocessing",
-   "notes": "",
+   "notes": "Dense input. clip, fit, partial_fit, transform, inverse_transform, fit_transform, get_feature_names_out, NaN handling, near-constant features and fitted attributes, compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_scalers.rs, including errors and NumPy warnings, for float64 and float32. Statistics are computed in f64, where scikit-learn computes float32 input in float32. Not implemented: sparse input, set_output, metadata routing and feature_names_in_ (no data frames). The copy parameter has no effect because transformations return new arrays. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "True",
@@ -66008,9 +66008,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_preprocessing::MaxAbsScaler",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Scale each feature by its maximum absolute value.",
    "symbol": "MaxAbsScaler"
   },
@@ -66207,7 +66207,7 @@
     }
    ],
    "module": "sklearn.preprocessing",
-   "notes": "",
+   "notes": "Dense input. feature_range, clip, fit, partial_fit, transform, inverse_transform, fit_transform, get_feature_names_out, NaN handling, near-constant features and fitted attributes, compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_scalers.rs, including errors and NumPy warnings, for float64 and float32. Statistics are computed in f64, where scikit-learn computes float32 input in float32. Not implemented: sparse input, set_output, metadata routing and feature_names_in_ (no data frames). The copy parameter has no effect because transformations return new arrays. Parameter types are checked by set_params instead of fit. feature_range takes a tuple of two numbers, where scikit-learn reads the first two items of any tuple. array_api_support is false.",
    "parameters": [
     {
      "default": "(0, 1)",
@@ -66229,9 +66229,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_preprocessing::MinMaxScaler",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Transform features by scaling each feature to a given range.",
    "symbol": "MinMaxScaler"
   },
@@ -67666,7 +67666,7 @@
     }
    ],
    "module": "sklearn.preprocessing",
-   "notes": "",
+   "notes": "Dense input. with_centering, with_scaling, quantile_range, unit_variance, fit, transform, inverse_transform, fit_transform, get_feature_names_out, NaN handling, near-constant features and fitted attributes, compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_scalers.rs, including errors and NumPy warnings, for float64 and float32. Statistics are computed in f64, where scikit-learn computes float32 input in float32. Not implemented: sparse input, set_output, metadata routing and feature_names_in_ (no data frames). The copy parameter has no effect because transformations return new arrays. Parameter types are checked by set_params instead of fit. quantile_range takes a tuple of two numbers. unit_variance uses ferrikit_numeric::special::ndtri, compared with scipy.special.ndtri of SciPy 1.18.1 in crates/ferrikit-numeric/tests/scipy_ndtri.rs.",
    "parameters": [
     {
      "default": "True",
@@ -67700,9 +67700,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_preprocessing::RobustScaler",
    "section": null,
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Scale features using statistics that are robust to outliers.",
    "symbol": "RobustScaler"
   },
