@@ -17,6 +17,11 @@ and this project adheres to
 - `Ridge` for dense input with the `auto`, `cholesky` and `svd` solvers,
   exposed as `ferrikit::linear_model`. The other solvers and
   `positive=True` are not supported yet.
+- `mean_absolute_error`, `mean_squared_error`, `root_mean_squared_error`,
+  `mean_absolute_percentage_error`, `median_absolute_error`, `max_error`
+  and `explained_variance_score`.
+- `ferrikit_numeric::stats::weighted_percentile_average`, the weighted
+  percentile with averaging of `_weighted_percentile`.
 
 ### Changed
 

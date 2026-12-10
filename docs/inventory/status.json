@@ -138,9 +138,44 @@
   "rust_equivalent": "ferrikit_metrics::accuracy_score",
   "status": "functionally_implemented"
  },
+ "sklearn.metrics.explained_variance_score": {
+  "notes": "Single and multi-output targets, sample_weight, every multioutput option and force_finite, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::explained_variance_score",
+  "status": "verified"
+ },
+ "sklearn.metrics.max_error": {
+  "notes": "Single-output targets, and the error for multi-output targets, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::max_error",
+  "status": "verified"
+ },
+ "sklearn.metrics.mean_absolute_error": {
+  "notes": "Single and multi-output targets, sample_weight and every multioutput option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::mean_absolute_error",
+  "status": "verified"
+ },
+ "sklearn.metrics.mean_absolute_percentage_error": {
+  "notes": "Single and multi-output targets, sample_weight, every multioutput option and the machine precision floor of the true values, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::mean_absolute_percentage_error",
+  "status": "verified"
+ },
+ "sklearn.metrics.mean_squared_error": {
+  "notes": "Single and multi-output targets, sample_weight and every multioutput option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::mean_squared_error",
+  "status": "verified"
+ },
+ "sklearn.metrics.median_absolute_error": {
+  "notes": "Single and multi-output targets, every multioutput option, and sample_weight through the weighted percentile with averaging, including zero weights, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::median_absolute_error",
+  "status": "verified"
+ },
  "sklearn.metrics.r2_score": {
   "notes": "Single and multi-output targets, sample_weight, every multioutput option and force_finite, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
   "rust_equivalent": "ferrikit_metrics::r2_score",
+  "status": "verified"
+ },
+ "sklearn.metrics.root_mean_squared_error": {
+  "notes": "Single and multi-output targets, sample_weight and every multioutput option, including the TypeError of numpy.average for custom weights of another length, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
+  "rust_equivalent": "ferrikit_metrics::root_mean_squared_error",
   "status": "verified"
  },
  "sklearn.preprocessing.StandardScaler": {

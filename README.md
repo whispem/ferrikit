@@ -15,7 +15,10 @@ the `auto`, `cholesky` and `svd` solvers). The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
-streams of NumPy, and the `accuracy_score` and `r2_score` metrics.
+streams of NumPy, `accuracy_score`, and the regression metrics `r2_score`,
+`mean_absolute_error`, `mean_squared_error`, `root_mean_squared_error`,
+`mean_absolute_percentage_error`, `median_absolute_error`, `max_error` and
+`explained_variance_score`.
 Nothing is published on crates.io.
 
 The status of every scikit-learn symbol is in the
@@ -67,7 +70,7 @@ cargo test --workspace --all-targets --locked
 
 - Only `StandardScaler`, `DummyRegressor`, `DummyClassifier`,
   `LinearRegression` and `Ridge` are implemented among the estimators, and
-  only `accuracy_score` and `r2_score` among the metrics.
+  only `accuracy_score` and the regression metrics among the metrics.
 - `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
   `positive=True`.
 - Sparse input is not supported.
