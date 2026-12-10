@@ -10,6 +10,7 @@ use ferrikit_core::{
 };
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, Axis};
 
+use crate::common::apply_per_feature;
 use crate::moments::{incremental_mean_and_var, sqrt_warning_on_invalid};
 
 const NAME: &str = "StandardScaler";
@@ -233,40 +234,6 @@ fn is_constant_feature(var: f64, mean: f64, n_samples: f64) -> bool {
     let eps = f64::EPSILON;
     let mean_term = n_samples * mean * eps;
     var <= n_samples * eps * var + mean_term * mean_term
-}
-
-/// Applies a per-feature operation in place with the broadcasting rules
-/// NumPy uses for `X op= vector`, including its errors.
-fn apply_per_feature<F: Float>(
-    x: &mut Array2<F>,
-    vector: &Array1<f64>,
-    operation: impl Fn(F, F) -> F,
-) -> Result<()> {
-    let (rows, columns) = x.dim();
-    let length = vector.len();
-    if length != columns && length != 1 {
-        let message = if columns == 1 {
-            format!(
-                "non-broadcastable output operand with shape ({rows},1) doesn't match the \
-                 broadcast shape ({rows},{length})"
-            )
-        } else {
-            format!(
-                "operands could not be broadcast together with shapes ({rows},{columns}) \
-                 ({length},) ({rows},{columns}) "
-            )
-        };
-        return Err(Error::invalid_input(message));
-    }
-    let factors: Vec<F> = (0..columns)
-        .map(|j| F::from_f64(vector[if length == 1 { 0 } else { j }]))
-        .collect();
-    for mut row in x.rows_mut() {
-        for (value, factor) in row.iter_mut().zip(&factors) {
-            *value = operation(*value, *factor);
-        }
-    }
-    Ok(())
 }
 
 fn require<'a>(value: &'a Option<Array1<f64>>, attribute: &str) -> Result<&'a Array1<f64>> {

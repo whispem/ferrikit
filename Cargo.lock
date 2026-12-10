@@ -232,6 +232,7 @@ name = "ferrikit-preprocessing"
 version = "0.2.0"
 dependencies = [
  "ferrikit-core",
+ "ferrikit-numeric",
  "ferrikit-testing",
  "ndarray",
  "serde_json",
