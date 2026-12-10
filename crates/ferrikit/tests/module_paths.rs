@@ -188,3 +188,17 @@ fn regression_metrics_are_reachable_through_the_facade() {
     assert_eq!(mse.as_scalar(), Some(0.375));
     assert_eq!(max_error(y_true.view(), y_pred.view()), Ok(1.0));
 }
+
+#[test]
+fn scalers_are_reachable_through_the_facade() {
+    use ferrikit::base::FitTransform;
+    use ferrikit::preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler};
+
+    let x = ndarray::array![[1.0, -4.0], [3.0, 2.0], [2.0, 0.0]];
+    let scaled = MinMaxScaler::new().fit_transform(x.view()).unwrap();
+    assert_eq!(scaled.column(0).to_vec(), vec![0.0, 1.0, 0.5]);
+    let scaled = MaxAbsScaler::new().fit_transform(x.view()).unwrap();
+    assert_eq!(scaled.column(1).to_vec(), vec![-1.0, 0.5, 0.0]);
+    let scaled = RobustScaler::new().fit_transform(x.view()).unwrap();
+    assert_eq!(scaled.column(0).to_vec(), vec![-1.0, 1.0, 0.0]);
+}
