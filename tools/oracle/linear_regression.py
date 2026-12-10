@@ -62,6 +62,10 @@ def case(name, params, x, y, x_test, sample_weight=None, score_weight=None, fixt
         "sample_weight": encode(weights),
         "score_weight": encode(score_weight),
     }
+    if fixture_rtol is None and np.asarray(x).dtype == np.float32:
+        # scikit-learn computes in float32, scalars such as the score
+        # included, and their last digits vary with the CPU.
+        fixture_rtol = 1e-5
     if fixture_rtol is not None:
         entry["fixture_rtol"] = fixture_rtol
     kwargs = {} if weights is None else {"sample_weight": weights}

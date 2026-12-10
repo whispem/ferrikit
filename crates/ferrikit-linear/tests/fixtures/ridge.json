@@ -9063,6 +9063,7 @@
     "result": null,
     "warnings": []
    },
+   "fixture_rtol": 1e-05,
    "name": "float32",
    "params": {},
    "predict": {
