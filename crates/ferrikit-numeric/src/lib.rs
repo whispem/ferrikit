@@ -2,4 +2,5 @@
 
 pub mod linalg;
 pub mod optimize;
+pub mod special;
 pub mod stats;
