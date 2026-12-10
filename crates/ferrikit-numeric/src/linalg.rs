@@ -5,8 +5,10 @@
 //! default `gelsd` driver; values agree with LAPACK within rounding, not bit
 //! for bit.
 
+use faer::Side;
+use faer::linalg::solvers::{DenseSolveCore, Solve};
 use faer_ext::{IntoFaer, IntoNdarray};
-use ferrikit_core::{Error, Result};
+use ferrikit_core::{Error, Result, Warning, pyfmt, warn};
 use ndarray::{Array1, Array2, ArrayView2, Axis};
 
 /// Thin singular value decomposition `a = u * diag(s) * vt`.
@@ -28,8 +30,8 @@ pub struct Svd {
 ///
 /// # Errors
 ///
-/// Returns [`Error::InvalidInput`] when `a` has a non-finite value or when
-/// the decomposition does not converge.
+/// Returns [`Error::InvalidInput`] when `a` has a non-finite value and
+/// [`Error::LinAlg`] when the decomposition does not converge.
 pub fn svd(a: ArrayView2<'_, f64>) -> Result<Svd> {
     thin_svd(a, "SVD did not converge")
 }
@@ -41,7 +43,7 @@ fn thin_svd(a: ArrayView2<'_, f64>, failure: &str) -> Result<Svd> {
     let decomposition = a
         .into_faer()
         .thin_svd()
-        .map_err(|_| Error::invalid_input(failure))?;
+        .map_err(|_| Error::lin_alg(failure))?;
     let u = decomposition.U().into_ndarray().to_owned();
     let s = Array1::from_iter(decomposition.S().column_vector().iter().copied());
     let vt = decomposition.V().into_ndarray().t().to_owned();
@@ -74,8 +76,9 @@ pub struct Lstsq {
 ///
 /// # Errors
 ///
-/// Returns [`Error::InvalidInput`] when the numbers of rows differ, when an
-/// input has a non-finite value or when the decomposition does not converge.
+/// Returns [`Error::InvalidInput`] when the numbers of rows differ or when an
+/// input has a non-finite value, and [`Error::LinAlg`] when the
+/// decomposition does not converge.
 pub fn lstsq(a: ArrayView2<'_, f64>, b: ArrayView2<'_, f64>, cond: Option<f64>) -> Result<Lstsq> {
     let (m, n) = a.dim();
     if b.nrows() != m {
@@ -111,6 +114,70 @@ pub fn lstsq(a: ArrayView2<'_, f64>, b: ArrayView2<'_, f64>, cond: Option<f64>) 
         rank,
         singular_values: s,
     })
+}
+
+/// Solution of `a x = b` for a symmetric positive definite `a`, as
+/// `scipy.linalg.solve(a, b, assume_a="pos")`.
+///
+/// Returns `Ok(None)` when the Cholesky factorization fails because `a` is
+/// not positive definite, where SciPy raises `LinAlgError`: callers choose
+/// their fallback. Only the lower triangle of `a` is read.
+///
+/// Emits a [`Warning::LinAlg`] when the reciprocal condition number in the
+/// 1-norm is below the machine precision, as SciPy does. SciPy prints the
+/// LAPACK `pocon` estimate of it; ferrikit prints the exact value, computed
+/// from the inverse, so the number in the message may differ.
+///
+/// # Errors
+///
+/// Returns [`Error::InvalidInput`] when the shapes do not match or an input
+/// has a non-finite value.
+pub fn solve_positive_definite(
+    a: ArrayView2<'_, f64>,
+    b: ArrayView2<'_, f64>,
+) -> Result<Option<Array2<f64>>> {
+    check_finite(a)?;
+    check_finite(b)?;
+    let n = a.nrows();
+    if a.ncols() != n || b.nrows() != n {
+        return Err(Error::invalid_input(format!(
+            "incompatible shapes: a1.shape=({n}, {}) and b1.shape=({}, {})",
+            a.ncols(),
+            b.nrows(),
+            b.ncols()
+        )));
+    }
+    if n == 0 || b.ncols() == 0 {
+        return Ok(Some(Array2::zeros(b.dim())));
+    }
+    let Ok(factor) = a.into_faer().llt(Side::Lower) else {
+        return Ok(None);
+    };
+    let anorm = symmetric_norm1(a);
+    let ainvnorm = symmetric_norm1(factor.inverse().as_ref().into_ndarray());
+    let rcond = 1.0 / (anorm * ainvnorm);
+    if rcond.is_nan() || rcond < f64::EPSILON {
+        warn(Warning::LinAlg {
+            message: format!(
+                "An ill-conditioned matrix detected: slice 0 has rcond = {}.",
+                pyfmt::format_float(rcond)
+            ),
+        });
+    }
+    let solution = factor.solve(b.into_faer());
+    Ok(Some(solution.as_ref().into_ndarray().to_owned()))
+}
+
+/// 1-norm of the symmetric matrix whose lower triangle is stored in `a`.
+fn symmetric_norm1(a: ArrayView2<'_, f64>) -> f64 {
+    let n = a.nrows();
+    (0..n)
+        .map(|j| {
+            (0..n)
+                .map(|i| if i >= j { a[[i, j]] } else { a[[j, i]] }.abs())
+                .sum::<f64>()
+        })
+        .fold(0.0, f64::max)
 }
 
 #[cfg(test)]
@@ -174,6 +241,37 @@ mod tests {
         assert_eq!(result.rank, 0);
         assert_eq!(result.solution, Array2::zeros((2, 1)));
         assert_eq!(result.singular_values, Array1::zeros(2));
+    }
+
+    #[test]
+    fn positive_definite_systems_are_solved() {
+        let a = array![[4.0, 1.0], [1.0, 3.0]];
+        let b = array![[1.0], [2.0]];
+        let x = solve_positive_definite(a.view(), b.view())
+            .unwrap()
+            .unwrap();
+        assert_close(&a.dot(&x), &b, 1e-15);
+    }
+
+    #[test]
+    fn indefinite_systems_report_the_failure() {
+        let a = array![[1.0, 2.0], [2.0, 1.0]];
+        let b = array![[1.0], [2.0]];
+        assert_eq!(solve_positive_definite(a.view(), b.view()), Ok(None));
+    }
+
+    #[test]
+    fn ill_conditioned_systems_warn() {
+        let a = array![[1.0, 0.0], [0.0, 1e-20]];
+        let b = array![[1.0], [1.0]];
+        let (result, warnings) =
+            ferrikit_core::capture_warnings(|| solve_positive_definite(a.view(), b.view()));
+        assert!(result.unwrap().is_some());
+        assert_eq!(warnings.len(), 1);
+        assert_eq!(
+            warnings[0].to_string(),
+            "An ill-conditioned matrix detected: slice 0 has rcond = 1e-20."
+        );
     }
 
     #[test]
