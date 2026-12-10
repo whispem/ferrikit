@@ -20,7 +20,11 @@ with these tolerances:
   out as different multiples of the machine precision;
 - an object with a "fixture_rtol" key uses that rtol for everything it
   contains. Oracles set it on ill-conditioned cases, with the reason next to
-  the case.
+  the case;
+- an object with a "fixture_atol" key uses at least that atol for
+  everything it contains. Oracles set it to the scale of a problem, so that
+  scalars that are zero in exact arithmetic, such as the residual norm of a
+  consistent system, are compared with the precision of that scale.
 
 Usage:
     python compare_fixtures.py COMMITTED_DIR REGENERATED_DIR
@@ -61,10 +65,11 @@ def compare(committed, regenerated, path, differences, rtol=RTOL, atol=0.0):
             differences.append(f"{path}: keys {sorted(committed)} != {sorted(regenerated)}")
             return
         rtol = committed.get("fixture_rtol", rtol)
+        atol = max(atol, committed.get("fixture_atol", 0.0))
         if is_array(committed) and committed["dtype"] == "float32":
             rtol = max(rtol, FLOAT32_RTOL)
         if is_array(committed) and isinstance(committed["data"], list):
-            atol = rtol * magnitude(committed["data"])
+            atol = max(atol, rtol * magnitude(committed["data"]))
         for key in committed:
             compare(committed[key], regenerated[key], f"{path}.{key}", differences, rtol, atol)
     elif isinstance(committed, list) and isinstance(regenerated, list):
