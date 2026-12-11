@@ -45739,7 +45739,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.metrics",
-   "notes": "",
+   "notes": "Binary and multiclass targets, sample_weight and adjusted, including classes predicted but absent from y_true, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_confusion.rs, including errors and warnings, for integer, float, boolean and string labels.",
    "parameters": [
     {
      "default": null,
@@ -45767,9 +45767,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_metrics::balanced_accuracy_score",
    "section": "Classification metrics",
-   "status": "not_started",
+   "status": "verified",
    "summary": "Compute the balanced accuracy.",
    "symbol": "balanced_accuracy_score"
   },
@@ -46029,7 +46029,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.metrics",
-   "notes": "",
+   "notes": "Binary and multiclass targets, labels (subsets, extra, duplicated), sample_weight and every normalize option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_confusion.rs, including errors and warnings, for integer, float, boolean and string labels. Values are returned as f64, where scikit-learn returns int64 without sample weights; counts are exact below 2^53.",
    "parameters": [
     {
      "default": null,
@@ -46063,9 +46063,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_metrics::confusion_matrix",
    "section": "Classification metrics",
-   "status": "not_started",
+   "status": "verified",
    "summary": "Compute confusion matrix to evaluate the accuracy of a classification.",
    "symbol": "confusion_matrix"
   },
@@ -46809,7 +46809,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.metrics",
-   "notes": "",
+   "notes": "Binary, multiclass and dense multilabel indicator targets, labels, sample_weight and samplewise, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_confusion.rs, including errors and warnings, for integer, float, boolean and string labels. Values are returned as f64, where scikit-learn returns int64 without sample weights. Not implemented: sparse matrix input.",
    "parameters": [
     {
      "default": null,
@@ -46843,9 +46843,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_metrics::multilabel_confusion_matrix",
    "section": "Classification metrics",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Compute a confusion matrix for each class or sample.",
    "symbol": "multilabel_confusion_matrix"
   },

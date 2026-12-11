@@ -8,6 +8,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `confusion_matrix` with `labels`, `sample_weight` and `normalize`,
+  `multilabel_confusion_matrix` with `samplewise`, and
+  `balanced_accuracy_score` with `adjusted`.
+
 ## [0.3.0] - 2026-12-11
 
 Regularized linear models, regression metrics and scalers: `Ridge`, seven

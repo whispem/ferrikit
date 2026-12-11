@@ -138,6 +138,16 @@
   "rust_equivalent": "ferrikit_metrics::accuracy_score",
   "status": "functionally_implemented"
  },
+ "sklearn.metrics.balanced_accuracy_score": {
+  "notes": "Binary and multiclass targets, sample_weight and adjusted, including classes predicted but absent from y_true, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_confusion.rs, including errors and warnings, for integer, float, boolean and string labels.",
+  "rust_equivalent": "ferrikit_metrics::balanced_accuracy_score",
+  "status": "verified"
+ },
+ "sklearn.metrics.confusion_matrix": {
+  "notes": "Binary and multiclass targets, labels (subsets, extra, duplicated), sample_weight and every normalize option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_confusion.rs, including errors and warnings, for integer, float, boolean and string labels. Values are returned as f64, where scikit-learn returns int64 without sample weights; counts are exact below 2^53.",
+  "rust_equivalent": "ferrikit_metrics::confusion_matrix",
+  "status": "verified"
+ },
  "sklearn.metrics.explained_variance_score": {
   "notes": "Single and multi-output targets, sample_weight, every multioutput option and force_finite, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
   "rust_equivalent": "ferrikit_metrics::explained_variance_score",
@@ -167,6 +177,11 @@
   "notes": "Single and multi-output targets, every multioutput option, and sample_weight through the weighted percentile with averaging, including zero weights, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
   "rust_equivalent": "ferrikit_metrics::median_absolute_error",
   "status": "verified"
+ },
+ "sklearn.metrics.multilabel_confusion_matrix": {
+  "notes": "Binary, multiclass and dense multilabel indicator targets, labels, sample_weight and samplewise, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_confusion.rs, including errors and warnings, for integer, float, boolean and string labels. Values are returned as f64, where scikit-learn returns int64 without sample weights. Not implemented: sparse matrix input.",
+  "rust_equivalent": "ferrikit_metrics::multilabel_confusion_matrix",
+  "status": "functionally_implemented"
  },
  "sklearn.metrics.r2_score": {
   "notes": "Single and multi-output targets, sample_weight, every multioutput option and force_finite, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
