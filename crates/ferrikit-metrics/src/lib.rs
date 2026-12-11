@@ -1,10 +1,14 @@
 //! Metrics, as `sklearn.metrics`.
 
 mod classification;
+mod confusion;
 mod regression;
 mod scoring;
 
 pub use classification::accuracy_score;
+pub use confusion::{
+    Normalize, balanced_accuracy_score, confusion_matrix, multilabel_confusion_matrix,
+};
 pub use regression::{
     MetricValue, Multioutput, explained_variance_score, max_error, mean_absolute_error,
     mean_absolute_percentage_error, mean_squared_error, median_absolute_error, r2_score,
