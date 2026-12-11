@@ -214,3 +214,19 @@ fn confusion_matrices_are_reachable_through_the_facade() {
     let score = balanced_accuracy_score(y_true.view(), y_pred.view(), None, false).unwrap();
     assert!((score - 0.75).abs() < 1e-15);
 }
+
+#[test]
+fn precision_and_recall_are_reachable_through_the_facade() {
+    use ferrikit::metrics::{Average, PrfOptions, f1_score, precision_score};
+
+    let y_true = ndarray::array![0, 1, 2, 0, 1, 2];
+    let y_pred = ndarray::array![0, 2, 1, 0, 0, 1];
+    let options = PrfOptions {
+        average: Some(Average::Macro),
+        ..PrfOptions::default()
+    };
+    let precision = precision_score(y_true.view(), y_pred.view(), &options).unwrap();
+    assert!((precision.as_scalar().unwrap() - 2.0 / 9.0).abs() < 1e-15);
+    let f1 = f1_score(y_true.view(), y_pred.view(), &options).unwrap();
+    assert!((f1.as_scalar().unwrap() - 4.0 / 15.0).abs() < 1e-15);
+}
