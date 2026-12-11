@@ -90,6 +90,31 @@ cargo test --workspace --all-targets --locked
 
 ## Versions
 
+### 0.3.0
+
+Regularized linear models, regression metrics and scalers. It is not
+published on crates.io.
+
+- `Ridge` with the `auto`, `cholesky` and `svd` solvers, scalar or
+  per-target penalties, sample weights and multi-output targets, including
+  the fallbacks of scikit-learn when the Cholesky factorization fails.
+- `mean_absolute_error`, `mean_squared_error`, `root_mean_squared_error`,
+  `mean_absolute_percentage_error`, `median_absolute_error`, `max_error`
+  and `explained_variance_score`, all verified.
+- `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`, with NaN handling and
+  `partial_fit` where scikit-learn has it.
+- Solvers in `ferrikit-numeric`: `solve_positive_definite`, the weighted
+  percentile with averaging and `ndtri`.
+- Compatibility inventory: 23 verified, 29 functionally implemented, 7 in
+  progress, 8 unsupported and 518 not started, out of 585 symbols.
+
+Breaking changes: `Error` and `Warning` gain a `LinAlg` variant; `svd` and
+`lstsq` report non-convergence as `Error::LinAlg`.
+
+Known limitations: eight estimators and nine metrics; `Ridge` without its
+iterative solvers and `positive=True`; no sparse input, data frames,
+`set_output` or metadata routing; float32 inputs are computed in f64.
+
 ### 0.2.0
 
 First supervised estimators. It is not published on crates.io.
