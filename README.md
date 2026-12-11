@@ -17,8 +17,10 @@ repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
 streams of NumPy, the classification metrics `accuracy_score`,
-`balanced_accuracy_score`, `confusion_matrix` and
-`multilabel_confusion_matrix`, the regression metrics `r2_score`,
+`balanced_accuracy_score`, `confusion_matrix`,
+`multilabel_confusion_matrix`, `precision_recall_fscore_support`,
+`precision_score`, `recall_score`, `f1_score` and `fbeta_score`, the
+regression metrics `r2_score`,
 `mean_absolute_error`, `mean_squared_error`, `root_mean_squared_error`,
 `mean_absolute_percentage_error`, `median_absolute_error`, `max_error` and
 `explained_variance_score`.
@@ -74,8 +76,8 @@ cargo test --workspace --all-targets --locked
 - Only `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`,
   `DummyRegressor`, `DummyClassifier`, `LinearRegression` and `Ridge` are
   implemented among the estimators, and only `accuracy_score`,
-  `balanced_accuracy_score`, the confusion matrices and the regression
-  metrics among the metrics.
+  `balanced_accuracy_score`, the confusion matrices, precision, recall,
+  F-scores and the regression metrics among the metrics.
 - `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
   `positive=True`.
 - Sparse input is not supported.

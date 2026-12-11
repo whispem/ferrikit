@@ -13,6 +13,9 @@ and this project adheres to
 - `confusion_matrix` with `labels`, `sample_weight` and `normalize`,
   `multilabel_confusion_matrix` with `samplewise`, and
   `balanced_accuracy_score` with `adjusted`.
+- `precision_recall_fscore_support`, `precision_score`, `recall_score`,
+  `f1_score` and `fbeta_score`, with every `average` and `zero_division`
+  option, configured by `PrfOptions`.
 
 ## [0.3.0] - 2026-12-11
 

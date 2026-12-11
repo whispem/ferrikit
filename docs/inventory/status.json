@@ -153,6 +153,16 @@
   "rust_equivalent": "ferrikit_metrics::explained_variance_score",
   "status": "verified"
  },
+ "sklearn.metrics.f1_score": {
+  "notes": "Implemented with binary, multiclass and dense multilabel indicator targets, every average option, labels, pos_label, sample_weight and every zero_division option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_prf.rs, including the errors, the UndefinedMetricWarning messages and the pos_label warning, for integer, float, boolean and string labels. pos_label is given as the Python value; a pos_label of another type than the labels and absent from a single-class target returns Error::Unsupported. Not implemented: sparse matrix input.",
+  "rust_equivalent": "ferrikit_metrics::f1_score",
+  "status": "functionally_implemented"
+ },
+ "sklearn.metrics.fbeta_score": {
+  "notes": "Implemented beta, including 0 and infinity, with binary, multiclass and dense multilabel indicator targets, every average option, labels, pos_label, sample_weight and every zero_division option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_prf.rs, including the errors, the UndefinedMetricWarning messages and the pos_label warning, for integer, float, boolean and string labels. pos_label is given as the Python value; a pos_label of another type than the labels and absent from a single-class target returns Error::Unsupported. Not implemented: sparse matrix input.",
+  "rust_equivalent": "ferrikit_metrics::fbeta_score",
+  "status": "functionally_implemented"
+ },
  "sklearn.metrics.max_error": {
   "notes": "Single-output targets, and the error for multi-output targets, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
   "rust_equivalent": "ferrikit_metrics::max_error",
@@ -183,10 +193,25 @@
   "rust_equivalent": "ferrikit_metrics::multilabel_confusion_matrix",
   "status": "functionally_implemented"
  },
+ "sklearn.metrics.precision_recall_fscore_support": {
+  "notes": "Implemented beta, including 0 and infinity, with binary, multiclass and dense multilabel indicator targets, every average option, labels, pos_label, sample_weight and every zero_division option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_prf.rs, including the errors, the UndefinedMetricWarning messages and the pos_label warning, for integer, float, boolean and string labels. pos_label is given as the Python value; a pos_label of another type than the labels and absent from a single-class target returns Error::Unsupported. Not implemented: sparse matrix input.",
+  "rust_equivalent": "ferrikit_metrics::precision_recall_fscore_support",
+  "status": "functionally_implemented"
+ },
+ "sklearn.metrics.precision_score": {
+  "notes": "Implemented with binary, multiclass and dense multilabel indicator targets, every average option, labels, pos_label, sample_weight and every zero_division option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_prf.rs, including the errors, the UndefinedMetricWarning messages and the pos_label warning, for integer, float, boolean and string labels. pos_label is given as the Python value; a pos_label of another type than the labels and absent from a single-class target returns Error::Unsupported. Not implemented: sparse matrix input.",
+  "rust_equivalent": "ferrikit_metrics::precision_score",
+  "status": "functionally_implemented"
+ },
  "sklearn.metrics.r2_score": {
   "notes": "Single and multi-output targets, sample_weight, every multioutput option and force_finite, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
   "rust_equivalent": "ferrikit_metrics::r2_score",
   "status": "verified"
+ },
+ "sklearn.metrics.recall_score": {
+  "notes": "Implemented with binary, multiclass and dense multilabel indicator targets, every average option, labels, pos_label, sample_weight and every zero_division option, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_prf.rs, including the errors, the UndefinedMetricWarning messages and the pos_label warning, for integer, float, boolean and string labels. pos_label is given as the Python value; a pos_label of another type than the labels and absent from a single-class target returns Error::Unsupported. Not implemented: sparse matrix input.",
+  "rust_equivalent": "ferrikit_metrics::recall_score",
+  "status": "functionally_implemented"
  },
  "sklearn.metrics.root_mean_squared_error": {
   "notes": "Single and multi-output targets, sample_weight and every multioutput option, including the TypeError of numpy.average for custom weights of another length, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
