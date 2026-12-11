@@ -202,3 +202,15 @@ fn scalers_are_reachable_through_the_facade() {
     let scaled = RobustScaler::new().fit_transform(x.view()).unwrap();
     assert_eq!(scaled.column(0).to_vec(), vec![-1.0, 1.0, 0.0]);
 }
+
+#[test]
+fn confusion_matrices_are_reachable_through_the_facade() {
+    use ferrikit::metrics::{balanced_accuracy_score, confusion_matrix};
+
+    let y_true = ndarray::array![0, 1, 1, 0];
+    let y_pred = ndarray::array![0, 1, 0, 0];
+    let cm = confusion_matrix(y_true.view(), y_pred.view(), None, None, None).unwrap();
+    assert_eq!(cm, ndarray::array![[2.0, 0.0], [1.0, 1.0]]);
+    let score = balanced_accuracy_score(y_true.view(), y_pred.view(), None, false).unwrap();
+    assert!((score - 0.75).abs() < 1e-15);
+}

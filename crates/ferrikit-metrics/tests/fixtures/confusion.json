@@ -1,0 +1,3923 @@
+{
+ "cases": [
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "ints",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "strings",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     3
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     "ant",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "cat"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   },
+   "y_true": {
+    "data": [
+     "cat",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "bird"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "floats",
+   "normalize": null,
+   "result": {
+    "data": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     3
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.0,
+     1.0,
+     0.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "continuous is not supported"
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "non_integral_floats",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.5,
+     1.5,
+     0.5,
+     2.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.5,
+     1.5,
+     2.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "bools",
+   "normalize": null,
+   "result": {
+    "data": [
+     0,
+     1,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "binary",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "weighted",
+   "normalize": null,
+   "result": {
+    "data": [
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     3.0,
+     0.0,
+     1.0,
+     0.0,
+     2.0,
+     0.0,
+     0.0,
+     0.25,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     2,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "labels_subset",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     1,
+     0,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     1,
+     2,
+     3,
+     7
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   },
+   "name": "labels_extra",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     5,
+     5
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     1,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   },
+   "name": "labels_duplicated",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     "cat",
+     "dog",
+     "ant"
+    ],
+    "dtype": "str",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_strings",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     3
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     "ant",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "cat"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   },
+   "y_true": {
+    "data": [
+     "cat",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "bird"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "'labels' should contain at least one label."
+   },
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   },
+   "name": "labels_empty",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "At least one label specified must be in y_true"
+   },
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     8,
+     9
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "labels_absent_from_true",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "labels_only_in_pred",
+   "normalize": null,
+   "result": {
+    "data": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2,
+     2,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "normalize_true",
+   "normalize": "true",
+   "result": {
+    "data": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     0.0,
+     0.3333333333333333,
+     0.0,
+     0.6666666666666666,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "normalize_true_weighted",
+   "normalize": "true",
+   "result": {
+    "data": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.25,
+     0.75,
+     0.0,
+     0.3333333333333333,
+     0.0,
+     0.6666666666666666,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   },
+   "name": "normalize_true_empty_rows",
+   "normalize": "true",
+   "result": {
+    "data": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     0.0,
+     0.0,
+     0.3333333333333333,
+     0.0,
+     0.6666666666666666,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     5,
+     5
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "normalize_pred",
+   "normalize": "pred",
+   "result": {
+    "data": [
+     0.6666666666666666,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.3333333333333333,
+     0.0,
+     0.3333333333333333,
+     0.0,
+     0.6666666666666666,
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "normalize_pred_weighted",
+   "normalize": "pred",
+   "result": {
+    "data": [
+     0.6666666666666666,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.8,
+     0.6,
+     0.0,
+     0.3333333333333333,
+     0.0,
+     0.4,
+     0.0,
+     0.0,
+     0.2,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   },
+   "name": "normalize_pred_empty_rows",
+   "normalize": "pred",
+   "result": {
+    "data": [
+     0.6666666666666666,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.3333333333333333,
+     0.0,
+     0.0,
+     0.3333333333333333,
+     0.0,
+     0.6666666666666666,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     5,
+     5
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "normalize_all",
+   "normalize": "all",
+   "result": {
+    "data": [
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.125,
+     0.125,
+     0.0,
+     0.125,
+     0.0,
+     0.25,
+     0.0,
+     0.0,
+     0.125,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "normalize_all_weighted",
+   "normalize": "all",
+   "result": {
+    "data": [
+     0.21621621621621623,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.10810810810810811,
+     0.32432432432432434,
+     0.0,
+     0.10810810810810811,
+     0.0,
+     0.21621621621621623,
+     0.0,
+     0.0,
+     0.02702702702702703,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     4
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   },
+   "name": "normalize_all_empty_rows",
+   "normalize": "all",
+   "result": {
+    "data": [
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.125,
+     0.125,
+     0.0,
+     0.0,
+     0.125,
+     0.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.125,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     5,
+     5
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "single_label",
+   "normalize": null,
+   "result": {
+    "data": [
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     1,
+     1
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels."
+    }
+   ],
+   "y_pred": {
+    "data": [
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "single_label_with_labels",
+   "normalize": null,
+   "result": {
+    "data": [
+     0,
+     0,
+     0,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "multilabel-indicator is not supported"
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "multilabel",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "continuous is not supported"
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "continuous",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.5,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.2
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Classification metrics can't handle a mix of multiclass and multilabel-indicator targets"
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "mixed_types",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 2, 3]"
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "length_mismatch",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 3, 2]"
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "weight_length",
+   "normalize": null,
+   "result": null,
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Found empty input array (e.g., `y_true` or `y_pred`) while a minimum of 1 sample is required."
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "empty",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   },
+   "y_true": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with dim 3, while dim <= 2 is required."
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "cube",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     1,
+     1
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Input y_true contains NaN."
+   },
+   "function": "confusion_matrix",
+   "labels": null,
+   "name": "nan",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [
+    {
+     "category": "RuntimeWarning",
+     "message": "invalid value encountered in cast"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.0,
+     "nan"
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "ints",
+   "normalize": null,
+   "result": {
+    "data": [
+     5,
+     1,
+     0,
+     2,
+     5,
+     1,
+     1,
+     1,
+     4,
+     1,
+     1,
+     2,
+     7,
+     0,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "floats",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     3,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.0,
+     1.0,
+     0.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "strings",
+   "normalize": null,
+   "result": {
+    "data": [
+     3,
+     1,
+     0,
+     2,
+     5,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     "ant",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "cat"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   },
+   "y_true": {
+    "data": [
+     "cat",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "bird"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "binary",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     1,
+     0,
+     2,
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "weighted",
+   "normalize": null,
+   "result": {
+    "data": [
+     6.25,
+     1.0,
+     0.0,
+     2.0,
+     5.0,
+     0.25,
+     3.0,
+     1.0,
+     3.25,
+     3.0,
+     1.0,
+     2.0,
+     9.0,
+     0.0,
+     0.25,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2,
+     2
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": {
+    "data": [
+     3,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "labels_subset",
+   "normalize": null,
+   "result": {
+    "data": [
+     7,
+     0,
+     1,
+     0,
+     5,
+     1,
+     0,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     7,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_extra",
+   "normalize": null,
+   "result": {
+    "data": [
+     5,
+     1,
+     0,
+     2,
+     8,
+     0,
+     0,
+     0,
+     4,
+     1,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     7,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_extra_weighted",
+   "normalize": null,
+   "result": {
+    "data": [
+     6.25,
+     1.0,
+     0.0,
+     2.0,
+     9.25,
+     0.0,
+     0.0,
+     0.0,
+     3.25,
+     3.0,
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2,
+     2
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "multilabel",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     0,
+     0,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "multilabel_weighted",
+   "normalize": null,
+   "result": {
+    "data": [
+     3.5,
+     0.0,
+     0.5,
+     1.0,
+     2.5,
+     0.0,
+     0.0,
+     2.5,
+     0.5,
+     2.0,
+     1.0,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2,
+     2
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": {
+    "data": [
+     2,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "multilabel_labels",
+   "normalize": null,
+   "result": {
+    "data": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     2,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "multilabel_samplewise",
+   "normalize": null,
+   "result": {
+    "data": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     2,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": true,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "multilabel_samplewise_weighted",
+   "normalize": null,
+   "result": {
+    "data": [
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     2.0,
+     2.0,
+     0.0,
+     2.0,
+     0.5,
+     0.0,
+     0.5,
+     0.5,
+     3.0,
+     0.0,
+     0.0,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     2,
+     2
+    ]
+   },
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "samplewise": true,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": {
+    "data": [
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "multilabel_samplewise_labels",
+   "normalize": null,
+   "result": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": true,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "All labels must be in [0, n labels) for multilabel targets. Got 3 > 2"
+   },
+   "function": "multilabel_confusion_matrix",
+   "labels": {
+    "data": [
+     0,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "multilabel_labels_too_large",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "All labels must be in [0, n labels) for multilabel targets. Got -1 < 0"
+   },
+   "function": "multilabel_confusion_matrix",
+   "labels": {
+    "data": [
+     -1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "multilabel_labels_negative",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "multilabel_floats",
+   "normalize": null,
+   "result": {
+    "data": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     0,
+     0,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2,
+     2
+    ]
+   },
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Samplewise metrics are not available outside of multilabel classification."
+   },
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "samplewise_one_dimensional",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": true,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "continuous is not supported"
+   },
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "continuous",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0.5,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.5,
+     1.2
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Found empty input array (e.g., `y_true` or `y_pred`) while a minimum of 1 sample is required."
+   },
+   "function": "multilabel_confusion_matrix",
+   "labels": null,
+   "name": "empty",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   },
+   "y_true": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "ints",
+   "normalize": null,
+   "result": 0.5416666666666666,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "bools",
+   "normalize": null,
+   "result": 0.3333333333333333,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "strings",
+   "normalize": null,
+   "result": 0.5555555555555555,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     "ant",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "cat"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   },
+   "y_true": {
+    "data": [
+     "cat",
+     "ant",
+     "cat",
+     "cat",
+     "ant",
+     "bird"
+    ],
+    "dtype": "str",
+    "shape": [
+     6
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "weighted",
+   "normalize": null,
+   "result": 0.47916666666666663,
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": true,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "adjusted",
+   "normalize": null,
+   "result": 0.38888888888888884,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": true,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "adjusted_weighted",
+   "normalize": null,
+   "result": 0.3055555555555555,
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5,
+     3.0,
+     1.0,
+     0.25
+    ],
+    "dtype": "float64",
+    "shape": [
+     8
+    ]
+   },
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "class_only_in_pred",
+   "normalize": null,
+   "result": 0.75,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "y_pred contains classes not in y_true"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "adjusted": true,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "class_only_in_pred_adjusted",
+   "normalize": null,
+   "result": 0.5,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "y_pred contains classes not in y_true"
+    }
+   ],
+   "y_pred": {
+    "data": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "perfect",
+   "normalize": null,
+   "result": 1.0,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     3
+    ],
+    "dtype": "int64",
+    "shape": [
+     8
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": null,
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "single_class",
+   "normalize": null,
+   "result": 1.0,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels."
+    }
+   ],
+   "y_pred": {
+    "data": [
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "multilabel-indicator is not supported"
+   },
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "multilabel",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "adjusted": false,
+   "error": {
+    "class": "ValueError",
+    "message": "Found empty input array (e.g., `y_true` or `y_pred`) while a minimum of 1 sample is required."
+   },
+   "function": "balanced_accuracy_score",
+   "labels": null,
+   "name": "empty",
+   "normalize": null,
+   "result": null,
+   "sample_weight": null,
+   "samplewise": false,
+   "warnings": [],
+   "y_pred": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   },
+   "y_true": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   }
+  }
+ ],
+ "sklearn_version": "1.9.1"
+}
