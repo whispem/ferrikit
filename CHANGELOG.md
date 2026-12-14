@@ -8,6 +8,13 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `ferrikit_numeric::optimize::minimize_lbfgsb`, a port of the L-BFGS-B
+  code and driver of `scipy.optimize.minimize(method="L-BFGS-B")`, with
+  bounds and the options `maxcor`, `ftol`, `gtol`, `maxfun`, `maxiter` and
+  `maxls`.
+
 ## [0.4.0] - 2026-12-14
 
 Classification metrics: confusion matrices, balanced accuracy, precision,
