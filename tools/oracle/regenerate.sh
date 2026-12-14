@@ -16,6 +16,7 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/regression_metrics.py crates/ferrikit-metrics/tests/fixtures/regression_metrics.json
 "$python" tools/oracle/confusion.py crates/ferrikit-metrics/tests/fixtures/confusion.json
 "$python" tools/oracle/prf.py crates/ferrikit-metrics/tests/fixtures/prf.json
+"$python" tools/oracle/log_loss.py crates/ferrikit-metrics/tests/fixtures/log_loss.json
 "$python" tools/oracle/standard_scaler.py crates/ferrikit-preprocessing/tests/fixtures/standard_scaler.json
 "$python" tools/oracle/scalers.py crates/ferrikit-preprocessing/tests/fixtures/scalers.json
 "$python" tools/oracle/dummy_regressor.py crates/ferrikit-linear/tests/fixtures/dummy_regressor.json

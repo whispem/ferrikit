@@ -230,3 +230,13 @@ fn precision_and_recall_are_reachable_through_the_facade() {
     let f1 = f1_score(y_true.view(), y_pred.view(), &options).unwrap();
     assert!((f1.as_scalar().unwrap() - 4.0 / 15.0).abs() < 1e-15);
 }
+
+#[test]
+fn log_loss_is_reachable_through_the_facade() {
+    use ferrikit::metrics::log_loss;
+
+    let y_true = ndarray::array![0, 1];
+    let y_proba = ndarray::array![0.5, 0.5];
+    let loss = log_loss(y_true.view(), y_proba.view(), true, None, None).unwrap();
+    assert!((loss - std::f64::consts::LN_2).abs() < 1e-15);
+}

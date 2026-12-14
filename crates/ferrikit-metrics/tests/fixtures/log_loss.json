@@ -1,0 +1,1709 @@
+{
+ "cases": [
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_one_column",
+   "normalize": true,
+   "result": 0.24945958581286196,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_column_vector",
+   "normalize": true,
+   "result": 0.24945958581286196,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5,
+     1
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_two_columns",
+   "normalize": true,
+   "result": 0.24945958581286196,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.9,
+     0.1,
+     0.19999999999999996,
+     0.8,
+     0.4,
+     0.6,
+     0.7,
+     0.3,
+     0.050000000000000044,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_weighted",
+   "normalize": true,
+   "result": 0.2631046960856477,
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_sum",
+   "normalize": false,
+   "result": 1.2472979290643098,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_weighted_sum",
+   "normalize": false,
+   "result": 1.3155234804282385,
+   "sample_weight": {
+    "data": [
+     1.0,
+     0.5,
+     2.0,
+     0.0,
+     1.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_strings",
+   "normalize": true,
+   "result": 0.24945958581286196,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     "no",
+     "yes",
+     "yes",
+     "no",
+     "yes"
+    ],
+    "dtype": "str",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_bools",
+   "normalize": true,
+   "result": 0.24945958581286196,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "dtype": "bool",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "binary_floats",
+   "normalize": true,
+   "result": 0.24945958581286196,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "multiclass",
+   "normalize": true,
+   "result": 0.5017337127232719,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "multiclass_weighted",
+   "normalize": true,
+   "result": 0.3937628969489378,
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0,
+     0.5,
+     1.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     4
+    ]
+   },
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "multiclass_strings",
+   "normalize": true,
+   "result": 0.5017337127232719,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     "c",
+     "a",
+     "b",
+     "c"
+    ],
+    "dtype": "str",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": {
+    "data": [
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_ordered",
+   "normalize": true,
+   "result": 0.5017337127232719,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": {
+    "data": [
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_extra",
+   "normalize": true,
+   "result": 1.8546452256870318,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": {
+    "data": [
+     2,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_unordered",
+   "normalize": true,
+   "result": 0.5017337127232719,
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "Labels passed were [2 0 1]. But this function assumes labels are ordered lexicographically. Pass the ordered labels=[0, 1, 2] and ensure that the columns of y_prob correspond to this ordering."
+    }
+   ],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": {
+    "data": [
+     "c",
+     "b",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_unordered_strings",
+   "normalize": true,
+   "result": 0.5017337127232719,
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "Labels passed were ['c' 'b' 'a']. But this function assumes labels are ordered lexicographically. Pass the ordered labels=['a', 'b', 'c'] and ensure that the columns of y_prob correspond to this ordering."
+    }
+   ],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     "c",
+     "a",
+     "b",
+     "c"
+    ],
+    "dtype": "str",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_true contains values {np.int64(3), np.int64(5)} not belonging to the passed labels [0 1 2]."
+   },
+   "labels": {
+    "data": [
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_undeclared",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     3,
+     5
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_true contains values {np.str_('y'), np.str_('z')} not belonging to the passed labels ['a' 'b' 'c']."
+   },
+   "labels": {
+    "data": [
+     "a",
+     "b",
+     "c"
+    ],
+    "dtype": "str",
+    "shape": [
+     3
+    ]
+   },
+   "name": "labels_undeclared_strings",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     "a",
+     "z",
+     "b",
+     "y"
+    ],
+    "dtype": "str",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "The labels array needs to contain at least two labels, got [1]."
+   },
+   "labels": {
+    "data": [
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     1
+    ]
+   },
+   "name": "labels_single",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "The number of classes in labels is different from that in y_prob. Classes found in labels: [0 1]"
+   },
+   "labels": {
+    "data": [
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     2
+    ]
+   },
+   "name": "labels_count_mismatch",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_true and y_prob contain different number of classes: 2 vs 3. Please provide the true labels explicitly through the labels argument. Classes found in y_true: [0 1]"
+   },
+   "labels": null,
+   "name": "count_mismatch",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_true contains only one label (1). Please provide the list of all expected class labels explicitly through the labels argument."
+   },
+   "labels": null,
+   "name": "single_label",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.9,
+     0.8,
+     0.7
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_true contains only one label (a). Please provide the list of all expected class labels explicitly through the labels argument."
+   },
+   "labels": null,
+   "name": "single_label_strings",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.9,
+     0.8
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     "a",
+     "a"
+    ],
+    "dtype": "str",
+    "shape": [
+     2
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "certain_predictions",
+   "normalize": true,
+   "result": 12.014551129705717,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "fixture_rtol": 1e-05,
+   "labels": null,
+   "name": "float32",
+   "normalize": true,
+   "result": 0.24945957958698273,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.10000000149011612,
+     0.800000011920929,
+     0.6000000238418579,
+     0.30000001192092896,
+     0.949999988079071
+    ],
+    "dtype": "float32",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "fixture_rtol": 1e-05,
+   "labels": null,
+   "name": "float32_certain",
+   "normalize": true,
+   "result": 5.314128398895264,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "dtype": "float32",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     3
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "not_summing_to_one",
+   "normalize": true,
+   "result": 0.5017337127232719,
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "The y_prob values do not sum to one. Make sure to pass probabilities."
+    }
+   ],
+   "y_proba": {
+    "data": [
+     0.2,
+     0.2,
+     0.7,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "nearly_summing_to_one",
+   "normalize": true,
+   "result": 0.501733705580415,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.2,
+     0.70000002,
+     0.8,
+     0.1,
+     0.1,
+     0.3,
+     0.4,
+     0.3,
+     0.2,
+     0.2,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": null,
+   "fixture_rtol": 1e-05,
+   "labels": null,
+   "name": "nearly_summing_to_one_float32",
+   "normalize": true,
+   "result": 0.5016979575157166,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.10000000149011612,
+     0.20000000298023224,
+     0.7001000046730042,
+     0.800000011920929,
+     0.10000000149011612,
+     0.10000000149011612,
+     0.30000001192092896,
+     0.4000000059604645,
+     0.30000001192092896,
+     0.20000000298023224,
+     0.20000000298023224,
+     0.6000000238418579
+    ],
+    "dtype": "float32",
+    "shape": [
+     4,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "dtype": "int64",
+    "shape": [
+     4
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_prob contains values greater than 1: 1.2"
+   },
+   "labels": null,
+   "name": "greater_than_one",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     1.2,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_prob contains values greater than 1: 1.2000000476837158"
+   },
+   "fixture_rtol": 1e-05,
+   "labels": null,
+   "name": "greater_than_one_float32",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.10000000149011612,
+     1.2000000476837158,
+     0.6000000238418579,
+     0.30000001192092896,
+     0.949999988079071
+    ],
+    "dtype": "float32",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "y_prob contains values lower than 0: -0.25"
+   },
+   "labels": null,
+   "name": "lower_than_zero",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     -0.25,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Input contains NaN."
+   },
+   "labels": null,
+   "name": "nan",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     "nan",
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [3, 5]"
+   },
+   "labels": null,
+   "name": "length_mismatch",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6
+    ],
+    "dtype": "float64",
+    "shape": [
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found input variables with inconsistent numbers of samples: [5, 5, 2]"
+   },
+   "labels": null,
+   "name": "weight_length",
+   "normalize": true,
+   "result": null,
+   "sample_weight": {
+    "data": [
+     1.0,
+     2.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     2
+    ]
+   },
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Sample weights must contain at least one non-zero number."
+   },
+   "labels": null,
+   "name": "weights_all_zero",
+   "normalize": true,
+   "result": null,
+   "sample_weight": {
+    "data": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.1,
+     0.8,
+     0.6,
+     0.3,
+     0.95
+    ],
+    "dtype": "float64",
+    "shape": [
+     5
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": null,
+   "labels": null,
+   "name": "multilabel_indicator",
+   "normalize": true,
+   "result": 0.8256461600462744,
+   "sample_weight": null,
+   "warnings": [
+    {
+     "category": "UserWarning",
+     "message": "The y_prob values do not sum to one. Make sure to pass probabilities."
+    }
+   ],
+   "y_proba": {
+    "data": [
+     0.8,
+     0.3,
+     0.6,
+     0.2,
+     0.7,
+     0.1,
+     0.5,
+     0.5,
+     0.2
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     3
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Multioutput target data is not supported with label binarization"
+   },
+   "labels": null,
+   "name": "multioutput",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.8,
+     0.2,
+     0.2,
+     0.8,
+     0.5,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     3,
+     2
+    ]
+   },
+   "y_true": {
+    "data": [
+     1,
+     2,
+     0,
+     1,
+     2,
+     0
+    ],
+    "dtype": "int64",
+    "shape": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with dim 3, while dim <= 2 is required."
+   },
+   "labels": null,
+   "name": "cube",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "dtype": "float64",
+    "shape": [
+     5,
+     1,
+     1
+    ]
+   },
+   "y_true": {
+    "data": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "dtype": "int64",
+    "shape": [
+     5
+    ]
+   }
+  },
+  {
+   "error": {
+    "class": "ValueError",
+    "message": "Found array with 0 sample(s) (shape=(0,)) while a minimum of 1 is required."
+   },
+   "labels": null,
+   "name": "empty",
+   "normalize": true,
+   "result": null,
+   "sample_weight": null,
+   "warnings": [],
+   "y_proba": {
+    "data": [],
+    "dtype": "float64",
+    "shape": [
+     0
+    ]
+   },
+   "y_true": {
+    "data": [],
+    "dtype": "int64",
+    "shape": [
+     0
+    ]
+   }
+  }
+ ],
+ "sklearn_version": "1.9.1"
+}
