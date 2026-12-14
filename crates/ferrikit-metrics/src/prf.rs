@@ -152,7 +152,7 @@ fn py_str(value: &ParamValue) -> String {
 }
 
 /// `str()` of a one-dimensional NumPy array of labels.
-fn numpy_str<T: Label>(labels: &[T]) -> String {
+pub(crate) fn numpy_str<T: Label>(labels: &[T]) -> String {
     let items: Vec<String> = labels
         .iter()
         .map(|label| match label.to_param() {
