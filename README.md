@@ -19,7 +19,8 @@ types from `sklearn.utils`, a `RandomState` that reproduces the random
 streams of NumPy, the classification metrics `accuracy_score`,
 `balanced_accuracy_score`, `confusion_matrix`,
 `multilabel_confusion_matrix`, `precision_recall_fscore_support`,
-`precision_score`, `recall_score`, `f1_score` and `fbeta_score`, the
+`precision_score`, `recall_score`, `f1_score`, `fbeta_score` and
+`log_loss`, the
 regression metrics `r2_score`,
 `mean_absolute_error`, `mean_squared_error`, `root_mean_squared_error`,
 `mean_absolute_percentage_error`, `median_absolute_error`, `max_error` and
@@ -77,7 +78,7 @@ cargo test --workspace --all-targets --locked
   `DummyRegressor`, `DummyClassifier`, `LinearRegression` and `Ridge` are
   implemented among the estimators, and only `accuracy_score`,
   `balanced_accuracy_score`, the confusion matrices, precision, recall,
-  F-scores and the regression metrics among the metrics.
+  F-scores, `log_loss` and the regression metrics among the metrics.
 - `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
   `positive=True`.
 - Sparse input is not supported.

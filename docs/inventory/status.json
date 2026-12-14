@@ -163,6 +163,11 @@
   "rust_equivalent": "ferrikit_metrics::fbeta_score",
   "status": "functionally_implemented"
  },
+ "sklearn.metrics.log_loss": {
+  "notes": "Binary, multiclass and dense multilabel indicator targets, probabilities given as one or several columns, normalize, sample_weight and labels, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_log_loss.rs, including the clipping to the precision of the dtype, errors and warnings, for integer, float, boolean and string labels and float64 or float32 probabilities. Float32 probabilities are computed in f64. The y_pred argument, deprecated in scikit-learn 1.9 in favour of y_proba, has no equivalent.",
+  "rust_equivalent": "ferrikit_metrics::log_loss",
+  "status": "functionally_implemented"
+ },
  "sklearn.metrics.max_error": {
   "notes": "Single-output targets, and the error for multi-output targets, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_regression_metrics.rs, including errors and NumPy warnings. Values are computed in f64 also for f32 input, where scikit-learn computes in float32; results agree within the float32 tolerance.",
   "rust_equivalent": "ferrikit_metrics::max_error",

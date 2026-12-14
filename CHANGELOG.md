@@ -16,6 +16,7 @@ and this project adheres to
 - `precision_recall_fscore_support`, `precision_score`, `recall_score`,
   `f1_score` and `fbeta_score`, with every `average` and `zero_division`
   option, configured by `PrfOptions`.
+- `log_loss` with `normalize`, `sample_weight` and `labels`.
 
 ## [0.3.0] - 2026-12-11
 

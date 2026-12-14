@@ -46659,7 +46659,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.metrics",
-   "notes": "",
+   "notes": "Binary, multiclass and dense multilabel indicator targets, probabilities given as one or several columns, normalize, sample_weight and labels, compared with scikit-learn 1.9.1 in crates/ferrikit-metrics/tests/sklearn_log_loss.rs, including the clipping to the precision of the dtype, errors and warnings, for integer, float, boolean and string labels and float64 or float32 probabilities. Float32 probabilities are computed in f64. The y_pred argument, deprecated in scikit-learn 1.9 in favour of y_proba, has no equivalent.",
    "parameters": [
     {
      "default": null,
@@ -46699,9 +46699,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_metrics::log_loss",
    "section": "Classification metrics",
-   "status": "not_started",
+   "status": "functionally_implemented",
    "summary": "Log loss, aka logistic loss or cross-entropy loss.",
    "symbol": "log_loss"
   },
