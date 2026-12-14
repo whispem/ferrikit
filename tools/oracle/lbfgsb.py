@@ -315,11 +315,15 @@ def run(case):
     bounds = case["bounds"]
     if bounds is not None:
         bounds = [tuple(pair) for pair in bounds]
+    # Near a minimum the gradient is the Hessian times the distance to it,
+    # so its differences between machines scale with the gradient at x0.
+    _, initial_gradient = fun([float(value) for value in case["x0"]])
+    gradient_scale = max([1.0] + [abs(v) for v in initial_gradient if math.isfinite(v)])
     res = minimize(wrapped, np.array(case["x0"]), jac=True, method="L-BFGS-B", bounds=bounds, options=options)
     return {
         "x": encode(res.x),
         "fun": float(res.fun),
-        "jac": encode(res.jac),
+        "jac": dict(encode(res.jac), fixture_atol=1e-5 * gradient_scale),
         "nfev": int(res.nfev),
         "njev": int(res.njev),
         "nit": int(res.nit),
