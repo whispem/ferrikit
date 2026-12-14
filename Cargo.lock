@@ -172,7 +172,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "ferrikit-core",
  "ferrikit-linear",
@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "getrandom",
  "ndarray",
@@ -194,7 +194,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-linear"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "ferrikit-core",
  "ferrikit-metrics",
@@ -206,7 +206,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-metrics"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "ferrikit-core",
  "ferrikit-numeric",
@@ -217,7 +217,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-numeric"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "faer",
  "faer-ext",
@@ -229,7 +229,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-preprocessing"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "ferrikit-core",
  "ferrikit-numeric",
@@ -240,7 +240,7 @@ dependencies = [
 
 [[package]]
 name = "ferrikit-testing"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "ndarray",
  "serde_json",

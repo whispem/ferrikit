@@ -96,6 +96,26 @@ cargo test --workspace --all-targets --locked
 
 ## Versions
 
+### 0.4.0
+
+Classification metrics. It is not published on crates.io.
+
+- `confusion_matrix` with `labels`, `sample_weight` and `normalize`, and
+  `multilabel_confusion_matrix` with `samplewise`.
+- `balanced_accuracy_score` with `adjusted`.
+- `precision_recall_fscore_support`, `precision_score`, `recall_score`,
+  `f1_score` and `fbeta_score`, with every `average` and `zero_division`
+  option.
+- `log_loss` with `normalize`, `sample_weight` and `labels`.
+- Compatibility inventory: 25 verified, 36 functionally implemented, 7 in
+  progress, 8 unsupported and 509 not started, out of 585 symbols.
+
+No breaking changes.
+
+Known limitations: no classifier beyond `DummyClassifier` yet;
+classification metrics do not accept sparse matrices; no sparse input, data
+frames, `set_output` or metadata routing.
+
 ### 0.3.0
 
 Regularized linear models, regression metrics and scalers. It is not

@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
+Classification metrics: confusion matrices, balanced accuracy, precision,
+recall, F-scores and the logistic loss. Nothing is published on crates.io.
+
 ### Added
 
 - `confusion_matrix` with `labels`, `sample_weight` and `normalize`,
@@ -17,6 +22,19 @@ and this project adheres to
   `f1_score` and `fbeta_score`, with every `average` and `zero_division`
   option, configured by `PrfOptions`.
 - `log_loss` with `normalize`, `sample_weight` and `labels`.
+
+### Known limitations
+
+- Estimators: `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`,
+  `RobustScaler`, `DummyRegressor`, `DummyClassifier`, `LinearRegression`
+  and `Ridge`. No classifier beyond `DummyClassifier` yet.
+- Classification metrics do not accept sparse matrices.
+- `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
+  `positive=True`.
+- Sparse input, data frames, `set_output` and metadata routing are not
+  supported.
+- float32 inputs are computed in f64.
+- See the compatibility matrix for the status of every symbol.
 
 ## [0.3.0] - 2026-12-11
 
@@ -198,7 +216,8 @@ Nothing is published on crates.io.
 - Estimator representations are always on one line.
 - See the compatibility matrix for the status of every symbol.
 
-[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/whispem/ferrikit/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/whispem/ferrikit/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/whispem/ferrikit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/whispem/ferrikit/releases/tag/v0.1.0
