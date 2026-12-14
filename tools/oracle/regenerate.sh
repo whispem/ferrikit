@@ -10,6 +10,7 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/random_state.py crates/ferrikit-core/tests/fixtures/random_state.json
 "$python" tools/oracle/lstsq.py crates/ferrikit-numeric/tests/fixtures/lstsq.json
 "$python" tools/oracle/nnls.py crates/ferrikit-numeric/tests/fixtures/nnls.json
+"$python" tools/oracle/lbfgsb.py crates/ferrikit-numeric/tests/fixtures/lbfgsb.json
 "$python" tools/oracle/solve_positive_definite.py crates/ferrikit-numeric/tests/fixtures/solve_positive_definite.json
 "$python" tools/oracle/ndtri.py crates/ferrikit-numeric/tests/fixtures/ndtri.json
 "$python" tools/oracle/metrics.py crates/ferrikit-metrics/tests/fixtures/metrics.json
