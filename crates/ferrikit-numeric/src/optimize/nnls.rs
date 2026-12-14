@@ -1,4 +1,4 @@
-//! Optimization routines, as `scipy.optimize`.
+//! Non-negative least squares, as `scipy.optimize.nnls`.
 //!
 //! [`nnls`] ports the Lawson-Hanson active set algorithm of SciPy 1.18.1
 //! (`scipy/optimize/src/nnls.c`), with the LAPACK routines it calls
