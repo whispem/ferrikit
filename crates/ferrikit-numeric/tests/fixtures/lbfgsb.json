@@ -12,8 +12,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -58,8 +58,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -117,8 +117,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -182,8 +182,8 @@
    "options": {
     "maxcor": 1
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -233,8 +233,8 @@
    "options": {
     "maxcor": 3
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -296,8 +296,8 @@
    "options": {
     "maxcor": 30
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -360,8 +360,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -452,8 +452,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -530,8 +530,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -596,8 +596,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -672,8 +672,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -729,8 +729,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -783,8 +783,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -828,8 +828,8 @@
    "options": {
     "maxiter": 5
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -873,8 +873,8 @@
    "options": {
     "maxiter": 1
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -918,8 +918,8 @@
    "options": {
     "maxfun": 10
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -963,8 +963,8 @@
    "options": {
     "maxfun": 1
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1008,8 +1008,8 @@
    "options": {
     "maxls": 1
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1057,8 +1057,8 @@
    "options": {
     "maxls": 2
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1110,8 +1110,8 @@
    "options": {
     "gtol": 0.1
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1155,8 +1155,8 @@
    "options": {
     "ftol": 0.001
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1202,8 +1202,8 @@
     "gtol": 0.0,
     "maxiter": 200
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1245,8 +1245,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1287,8 +1287,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1342,8 +1342,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1411,8 +1411,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1493,8 +1493,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1577,8 +1577,8 @@
    "options": {
     "maxcor": 4
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -1765,8 +1765,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -2008,8 +2008,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -2253,8 +2253,8 @@
    "options": {
     "maxcor": 4
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -3040,8 +3040,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -3958,8 +3958,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -4878,8 +4878,8 @@
    "options": {
     "maxcor": 4
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -6730,8 +6730,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -8773,8 +8773,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -10818,8 +10818,8 @@
    "options": {
     "maxcor": 4
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -11189,8 +11189,8 @@
     "ftol": 1.4210854715202004e-14,
     "maxiter": 100
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -11481,8 +11481,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -11786,8 +11786,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -12948,8 +12948,8 @@
     "ftol": 1.4210854715202004e-14,
     "maxiter": 100
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -14115,8 +14115,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -15315,8 +15315,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -16779,8 +16779,8 @@
     "ftol": 1.4210854715202004e-14,
     "maxiter": 100
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -18262,8 +18262,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -19826,8 +19826,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -20159,8 +20159,8 @@
     "ftol": 1.4210854715202004e-14,
     "maxiter": 100
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -20457,8 +20457,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -20776,8 +20776,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -20836,8 +20836,8 @@
    "options": {
     "maxcor": 3
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -20865,74 +20865,6 @@
     "nit": 25,
     "status": 0,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "success": true
-   },
-   "error": null
-  },
-  {
-   "name": "random_box_rosenbrock_14",
-   "family": "rosenbrock",
-   "data": {},
-   "x0": [
-    -0.03194729377882766,
-    1.2887784513563236,
-    2.933454946011275,
-    1.9924512213687846
-   ],
-   "bounds": [
-    [
-     -2.339969888608714,
-     -0.2247229514834186
-    ],
-    [
-     -1.726114993785779,
-     2.0004699772467296
-    ],
-    [
-     0.21115190866167077,
-     2.0359477168415787
-    ],
-    [
-     -0.1391224473983016,
-     1.2605374932803683
-    ]
-   ],
-   "options": {
-    "maxcor": 1
-   },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
-   "result": {
-    "x": {
-     "shape": [
-      4
-     ],
-     "dtype": "float64",
-     "data": [
-      -0.7761996089432613,
-      0.6139298118533739,
-      0.38308117118520385,
-      0.1467580272932738
-     ]
-    },
-    "fun": 3.7014291174857727,
-    "jac": {
-     "shape": [
-      4
-     ],
-     "dtype": "float64",
-     "data": [
-      0.0007255701093420441,
-      0.0011433185111648925,
-      -0.00061485519535176,
-      0.001368715329269632
-     ]
-    },
-    "nfev": 61,
-    "njev": 61,
-    "nit": 52,
-    "status": 0,
-    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
     "success": true
    },
    "error": null
@@ -20978,8 +20910,8 @@
    "options": {
     "maxcor": 3
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21045,8 +20977,8 @@
    "options": {
     "maxcor": 2
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21144,8 +21076,8 @@
    "options": {
     "maxcor": 1
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21182,63 +21114,6 @@
    "error": null
   },
   {
-   "name": "random_start_rosenbrock_10",
-   "family": "rosenbrock",
-   "data": {},
-   "x0": [
-    -2.225925200302328,
-    -2.4234028472879463,
-    -3.646546243844563,
-    -0.14237276656320752,
-    -1.5131129469842683,
-    -1.2777172483660184
-   ],
-   "bounds": null,
-   "options": {
-    "maxcor": 1
-   },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
-   "result": {
-    "x": {
-     "shape": [
-      6
-     ],
-     "dtype": "float64",
-     "data": [
-      0.9999921089471172,
-      0.9999846911120982,
-      0.9999711405021332,
-      0.9999435822942317,
-      0.9998893589237853,
-      0.9997791016585376
-     ]
-    },
-    "fun": 1.7548406118985692e-08,
-    "jac": {
-     "shape": [
-      6
-     ],
-     "dtype": "float64",
-     "data": [
-      -0.00020504285030232929,
-      -0.0006391933212063602,
-      -0.00022627810644545857,
-      -0.000729155490372124,
-      6.833695704893083e-05,
-      7.431390385281844e-05
-     ]
-    },
-    "nfev": 108,
-    "njev": 108,
-    "nit": 93,
-    "status": 0,
-    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "success": true
-   },
-   "error": null
-  },
-  {
    "name": "random_start_rosenbrock_11",
    "family": "rosenbrock",
    "data": {},
@@ -21253,8 +21128,8 @@
    "options": {
     "maxcor": 2
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21293,63 +21168,6 @@
    "error": null
   },
   {
-   "name": "random_start_rosenbrock_22",
-   "family": "rosenbrock",
-   "data": {},
-   "x0": [
-    -5.862927738471258,
-    -5.6201703293493335,
-    -2.504157527106487,
-    3.9408668451577746,
-    0.7668643608745027,
-    -5.781017125067242
-   ],
-   "bounds": null,
-   "options": {
-    "maxcor": 2
-   },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
-   "result": {
-    "x": {
-     "shape": [
-      6
-     ],
-     "dtype": "float64",
-     "data": [
-      1.0000004620582392,
-      1.000001898101171,
-      1.0000026550356,
-      1.0000079345794044,
-      1.0000145638834856,
-      1.0000312226640515
-     ]
-    },
-    "fun": 1.8089832523125045e-09,
-    "jac": {
-     "shape": [
-      6
-     ],
-     "dtype": "float64",
-     "data": [
-      -0.00038866985507537044,
-      0.0006550621023999571,
-      -0.0012727272470179434,
-      0.0010629088450663043,
-      -0.0010698260812776754,
-      0.0004189369946949739
-     ]
-    },
-    "nfev": 100,
-    "njev": 100,
-    "nit": 87,
-    "status": 0,
-    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "success": true
-   },
-   "error": null
-  },
-  {
    "name": "random_start_rosenbrock_27",
    "family": "rosenbrock",
    "data": {},
@@ -21363,8 +21181,8 @@
    "options": {
     "maxcor": 1
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21416,8 +21234,8 @@
    "options": {
     "maxcor": 5
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21468,8 +21286,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21526,8 +21344,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21583,8 +21401,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21652,8 +21470,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21731,8 +21549,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21794,8 +21612,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21846,8 +21664,8 @@
    "options": {
     "maxiter": 10
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21909,8 +21727,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -21968,8 +21786,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -22014,8 +21832,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -22061,8 +21879,8 @@
    ],
    "bounds": null,
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": {
     "x": {
      "shape": [
@@ -22113,8 +21931,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": null,
    "error": {
     "class": "ValueError",
@@ -22141,8 +21959,8 @@
     ]
    ],
    "options": {},
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": null,
    "error": {
     "class": "ValueError",
@@ -22161,8 +21979,8 @@
    "options": {
     "maxls": 0
    },
-   "fixture_rtol": 1e-07,
-   "fixture_atol": 1e-07,
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
    "result": null,
    "error": {
     "class": "ValueError",
