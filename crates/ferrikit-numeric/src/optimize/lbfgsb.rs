@@ -13,7 +13,7 @@
 // Index loops follow the C code, which indexes several arrays at once.
 #![allow(clippy::needless_range_loop)]
 
-use ferrikit_core::{Error, Result};
+use ferrikit_core::{Error, Float, Result};
 
 const EPSMACH: f64 = 2.220_446_049_250_313e-16;
 
@@ -1842,6 +1842,12 @@ pub struct LbfgsbResult {
 /// As SciPy, consecutive evaluations at the same point are counted once
 /// and computed once.
 ///
+/// The iterates are `f64`. As in SciPy, the type of `x0` sets where `fun`
+/// is evaluated: without bounds, the points are rounded to `T` before each
+/// evaluation, so a `f32` start evaluates `fun` at `f32` points. With
+/// bounds, `numpy.clip` promotes the start to `f64` and the points are not
+/// rounded.
+///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] for an upper bound below its lower
@@ -1849,17 +1855,27 @@ pub struct LbfgsbResult {
 /// `maxls` of zero, and
 /// [`Error::Unsupported`] when every variable is fixed by its bounds, where
 /// SciPy takes another path. Errors of `fun` are returned as they are.
-pub fn minimize_lbfgsb<Fun>(
+pub fn minimize_lbfgsb<T, Fun>(
     mut fun: Fun,
-    x0: &[f64],
+    x0: &[T],
     bounds: Option<&[(f64, f64)]>,
     options: &LbfgsbOptions,
 ) -> Result<LbfgsbResult>
 where
+    T: Float,
     Fun: FnMut(&[f64]) -> Result<(f64, Vec<f64>)>,
 {
     let n = x0.len();
-    let mut x = x0.to_vec();
+    let mut x: Vec<f64> = x0.iter().map(|v| v.as_f64()).collect();
+    // ScalarFunction evaluates at points cast to the type of its start.
+    let round = bounds.is_none();
+    let evaluation_point = |x: &[f64]| -> Vec<f64> {
+        if round {
+            x.iter().map(|&v| T::from_f64(v).as_f64()).collect()
+        } else {
+            x.to_vec()
+        }
+    };
     let mut l = vec![0.0; n];
     let mut u = vec![0.0; n];
     let mut nbd = vec![0_i64; n];
@@ -1904,8 +1920,8 @@ where
     let factr = options.ftol / f64::EPSILON;
 
     // ScalarFunction evaluates the function at x0 when it is created.
-    let (mut f, mut g) = fun(&x)?;
-    let mut last_x = x.clone();
+    let mut last_x = evaluation_point(&x);
+    let (mut f, mut g) = fun(&last_x)?;
     let mut nfev = 1;
     if options.maxls == 0 {
         return Err(Error::invalid_input("maxls must be positive."));
@@ -1927,9 +1943,10 @@ where
         g.copy_from_slice(&g_work);
         match state.task {
             Task::Fg => {
+                // numpy.array_equal of the iterate and the last point.
                 if x != last_x {
-                    (f, g) = fun(&x)?;
-                    last_x.copy_from_slice(&x);
+                    last_x = evaluation_point(&x);
+                    (f, g) = fun(&last_x)?;
                     nfev += 1;
                 }
             }
