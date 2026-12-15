@@ -30,6 +30,8 @@ pub enum ParamValue {
     Tuple(Vec<ParamValue>),
     /// Python `list`.
     List(Vec<ParamValue>),
+    /// Python `dict`, as its items in insertion order.
+    Dict(Vec<(ParamValue, ParamValue)>),
     /// A nested estimator.
     ///
     /// Copying a parameter value copies the estimator without its fitted
@@ -53,6 +55,7 @@ impl ParamValue {
             Self::Str(_) => "str",
             Self::Tuple(_) => "tuple",
             Self::List(_) => "list",
+            Self::Dict(_) => "dict",
             Self::Estimator(estimator) => estimator.estimator_name(),
             Self::RandomState(_) => "RandomState",
         }
@@ -123,6 +126,7 @@ impl Clone for ParamValue {
             Self::Str(value) => Self::Str(value.clone()),
             Self::Tuple(items) => Self::Tuple(items.clone()),
             Self::List(items) => Self::List(items.clone()),
+            Self::Dict(items) => Self::Dict(items.clone()),
             Self::Estimator(estimator) => Self::Estimator(estimator.clone_unfitted()),
             Self::RandomState(state) => {
                 let copy = state
@@ -136,7 +140,8 @@ impl Clone for ParamValue {
 }
 
 /// Values are equal when they have the same variant and content. Floats
-/// compare with `==`, so NaN differs from NaN as in Python. Estimators are
+/// compare with `==`, so NaN differs from NaN as in Python. Dicts are equal
+/// when they have the same items in any order, as in Python. Estimators are
 /// equal when they have the same name and the same parameters, and random
 /// generators when they are the same instance or have the same state.
 impl PartialEq for ParamValue {
@@ -148,6 +153,9 @@ impl PartialEq for ParamValue {
             (Self::Float(a), Self::Float(b)) => a == b,
             (Self::Str(a), Self::Str(b)) => a == b,
             (Self::Tuple(a), Self::Tuple(b)) | (Self::List(a), Self::List(b)) => a == b,
+            (Self::Dict(a), Self::Dict(b)) => {
+                a.len() == b.len() && a.iter().all(|item| b.contains(item))
+            }
             (Self::Estimator(a), Self::Estimator(b)) => {
                 a.estimator_name() == b.estimator_name()
                     && a.get_params(false) == b.get_params(false)
@@ -182,6 +190,14 @@ impl fmt::Display for ParamValue {
             Self::Tuple(items) if items.len() == 1 => write!(f, "({},)", items[0]),
             Self::Tuple(items) => write!(f, "({})", sequence(items)),
             Self::List(items) => write!(f, "[{}]", sequence(items)),
+            Self::Dict(items) => {
+                let items = items
+                    .iter()
+                    .map(|(key, value)| format!("{key}: {value}"))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                write!(f, "{{{items}}}")
+            }
             Self::Estimator(estimator) => f.write_str(&estimator.repr()),
             Self::RandomState(_) => f.write_str("RandomState(MT19937)"),
         }
@@ -303,6 +319,17 @@ mod tests {
             "(50, 20)"
         );
         assert_eq!(ParamValue::Tuple(vec![]).to_string(), "()");
+        let dict = ParamValue::Dict(vec![
+            (ParamValue::from(0), ParamValue::from(1.0)),
+            (ParamValue::from("b"), ParamValue::from(2)),
+        ]);
+        assert_eq!(dict.to_string(), "{0: 1.0, 'b': 2}");
+        assert_eq!(ParamValue::Dict(vec![]).to_string(), "{}");
+        let reordered = ParamValue::Dict(vec![
+            (ParamValue::from("b"), ParamValue::from(2)),
+            (ParamValue::from(0), ParamValue::from(1.0)),
+        ]);
+        assert_eq!(dict, reordered);
         assert_eq!(ParamValue::List(vec![]).to_string(), "[]");
     }
 
