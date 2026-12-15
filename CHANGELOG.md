@@ -14,6 +14,12 @@ and this project adheres to
   code and driver of `scipy.optimize.minimize(method="L-BFGS-B")`, with
   bounds and the options `maxcor`, `ftol`, `gtol`, `maxfun`, `maxiter` and
   `maxls`.
+- `ferrikit_numeric::reduce::pairwise_sum`, the summation order of
+  `numpy.sum`.
+- `ferrikit_linear::loss`: `HalfBinomialLoss`, `HalfMultinomialLoss` and
+  `LinearModelLoss`, the logistic losses and their gradients that
+  `LogisticRegression` is fitted with, as the private modules
+  `sklearn._loss.loss` and `sklearn.linear_model._linear_loss`.
 
 ## [0.4.0] - 2026-12-14
 
