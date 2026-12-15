@@ -9,10 +9,11 @@ runtime.
 
 ## Status
 
-Eight estimators are implemented for dense input: `StandardScaler`,
+Nine estimators are implemented for dense input: `StandardScaler`,
 `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`, `DummyRegressor`,
-`DummyClassifier`, `LinearRegression` and `Ridge` (with the `auto`,
-`cholesky` and `svd` solvers). The
+`DummyClassifier`, `LinearRegression`, `Ridge` (with the `auto`,
+`cholesky` and `svd` solvers) and `LogisticRegression` (with the `lbfgs`
+solver). The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -75,12 +76,15 @@ cargo test --workspace --all-targets --locked
 ## Known limitations
 
 - Only `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`,
-  `DummyRegressor`, `DummyClassifier`, `LinearRegression` and `Ridge` are
-  implemented among the estimators, and only `accuracy_score`,
+  `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge` and
+  `LogisticRegression` are implemented among the estimators, and only `accuracy_score`,
   `balanced_accuracy_score`, the confusion matrices, precision, recall,
   F-scores, `log_loss` and the regression metrics among the metrics.
 - `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
   `positive=True`.
+- `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
+  or none. On ill-conditioned problems its solutions agree with
+  scikit-learn only to the stopping tolerance.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.

@@ -33473,7 +33473,7 @@
     }
    ],
    "module": "sklearn.linear_model",
-   "notes": "",
+   "notes": "Implemented for dense input with the lbfgs solver: binary and multinomial losses, C including C=np.inf, fit_intercept, tol, max_iter, class_weight (balanced or a dict), sample weights, warm_start, float32 and float64 features, integer, float, boolean and string labels, classes_, coef_, intercept_, n_iter_, decision_function, predict, predict_proba, predict_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_logistic_regression.rs, including the deprecated penalty and l1_ratio=None, the checks of _check_solver, convergence warnings, errors and warnings. The solver is compared with scipy.optimize.minimize(method=\"L-BFGS-B\") of SciPy 1.18.1 in crates/ferrikit-numeric/tests/scipy_lbfgsb.rs and the losses with sklearn._loss and LinearModelLoss in crates/ferrikit-linear/tests/sklearn_linear_loss.rs. On ill-conditioned problems the solutions agree only to the stopping tolerance. Unsupported: the liblinear, newton-cg, newton-cholesky, sag and saga solvers, which fail after the parameter checks; the l1 and elasticnet penalties and dual=True raise the errors of scikit-learn with lbfgs. verbose prints nothing; n_jobs and random_state have no effect, as in scikit-learn with lbfgs. Not implemented: sparse input, array API dispatch, callbacks, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit; intercept_scaling and a boolean verbose are stored as a float and an int.",
    "parameters": [
     {
      "default": "'deprecated'",
@@ -33561,9 +33561,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::linear_model::LogisticRegression",
    "section": "Linear classifiers",
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Logistic Regression (aka logit, MaxEnt) classifier.",
    "symbol": "LogisticRegression"
   },

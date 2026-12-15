@@ -16,6 +16,13 @@ and this project adheres to
   `maxls`.
 - `ferrikit_numeric::reduce::pairwise_sum`, the summation order of
   `numpy.sum`.
+- `LogisticRegression` with the `lbfgs` solver: binary and multinomial
+  fits, `C`, `fit_intercept`, `tol`, `max_iter`, `class_weight`, sample
+  weights, `warm_start`, float32 and float64 features, `decision_function`,
+  `predict`, `predict_proba`, `predict_log_proba` and `score`. The other
+  solvers are not supported yet.
+- `ParamValue::Dict`, for parameters such as `class_weight` that take a
+  dict.
 - `ferrikit_linear::loss`: `HalfBinomialLoss`, `HalfMultinomialLoss` and
   `LinearModelLoss`, the logistic losses and their gradients that
   `LogisticRegression` is fitted with, as the private modules
