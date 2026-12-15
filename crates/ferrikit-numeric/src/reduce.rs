@@ -1,4 +1,7 @@
 //! Reductions in the order NumPy computes them.
+//!
+//! The license of NumPy is reproduced in `THIRD_PARTY_LICENSES` at the root
+//! of the repository.
 
 use ferrikit_core::Float;
 

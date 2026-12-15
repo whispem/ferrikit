@@ -5,6 +5,8 @@
 //! with the same seed and the same sequence of calls, [`RandomState`] returns
 //! the same values as NumPy. The algorithms follow `numpy/random/mtrand.pyx`,
 //! `numpy/random/src/mt19937` and `numpy/random/src/legacy` of NumPy 2.5.5.
+//! The licenses of NumPy, `numpy.random` and its MT19937 are reproduced in
+//! `THIRD_PARTY_LICENSES` at the root of the repository.
 
 use std::sync::{Arc, Mutex, OnceLock};
 

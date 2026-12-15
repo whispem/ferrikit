@@ -9,6 +9,22 @@
 //! named and operations ordered as in the C code, so that both take the same
 //! steps; values agree within rounding, because the BLAS and LAPACK kernels
 //! that SciPy calls sum in a CPU-dependent order.
+//!
+//! L-BFGS-B 3.0 is by Ciyou Zhu, Richard Byrd, Jorge Nocedal and Jose Luis
+//! Morales. Its authors ask that work using it quote at least one of:
+//!
+//! - R. H. Byrd, P. Lu and J. Nocedal. A Limited Memory Algorithm for Bound
+//!   Constrained Optimization, (1995), SIAM Journal on Scientific and
+//!   Statistical Computing, 16, 5, pp. 1190-1208.
+//! - C. Zhu, R. H. Byrd and J. Nocedal. L-BFGS-B: Algorithm 778: L-BFGS-B,
+//!   FORTRAN routines for large scale bound constrained optimization (1997),
+//!   ACM Transactions on Mathematical Software, 23, 4, pp. 550 - 560.
+//! - J.L. Morales and J. Nocedal. L-BFGS-B: Remark on Algorithm 778:
+//!   L-BFGS-B, FORTRAN routines for large scale bound constrained
+//!   optimization (2011), ACM Transactions on Mathematical Software, 38, 1.
+//!
+//! The licenses of L-BFGS-B, SciPy, its Python wrapper and LAPACK are
+//! reproduced in `THIRD_PARTY_LICENSES` at the root of the repository.
 
 // Index loops follow the C code, which indexes several arrays at once.
 #![allow(clippy::needless_range_loop)]

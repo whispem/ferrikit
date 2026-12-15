@@ -5,6 +5,9 @@
 //! `LogisticRegression` is built. They are not part of the scikit-learn
 //! API, so only the parts the estimators use are ported: the binomial and
 //! multinomial logistic losses with their gradients.
+//!
+//! The license of scikit-learn is reproduced in `THIRD_PARTY_LICENSES` at
+//! the root of the repository.
 
 mod linear_loss;
 mod losses;

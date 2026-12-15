@@ -6,6 +6,9 @@
 //! The active set follows the same path as SciPy; values agree within
 //! rounding, not bit for bit, because BLAS kernels sum in a CPU-dependent
 //! order.
+//!
+//! The licenses of SciPy and LAPACK are reproduced in
+//! `THIRD_PARTY_LICENSES` at the root of the repository.
 
 use ferrikit_core::{Error, Result};
 use ndarray::{Array1, ArrayView1, ArrayView2};

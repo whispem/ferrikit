@@ -2,7 +2,9 @@
 //!
 //! [`ndtri`] ports the Cephes implementation that SciPy 1.18.1 uses through
 //! the xsf library (`include/xsf/cephes/ndtri.h` at commit
-//! f7b85f505a94fd398024478d2e747b01dd2d7a6d).
+//! f7b85f505a94fd398024478d2e747b01dd2d7a6d). Cephes is by Stephen L.
+//! Moshier; the licenses of xsf and Cephes are reproduced in
+//! `THIRD_PARTY_LICENSES` at the root of the repository.
 //!
 //! The constants are written exactly as in the C source, with more digits
 //! than an `f64` holds, so that they can be compared with it.
