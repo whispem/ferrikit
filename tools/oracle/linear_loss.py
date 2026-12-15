@@ -115,19 +115,23 @@ def linear_cases():
                     coef = np.zeros(rows * n_dof) if coef_kind == "zero" else rng.standard_normal(rows * n_dof)
                     for l2 in (0.0, 0.7):
                         for weighted in (False, True):
-                            for dtype in (np.float64, np.float32):
+                            # LogisticRegression starts the solver in the dtype
+                            # of X, so float32 data also gets float32 coef.
+                            for dtype, coef_dtype in ((np.float64, np.float64), (np.float32, np.float64),
+                                                      (np.float32, np.float32)):
                                 xd = np.ascontiguousarray(x.astype(dtype))
                                 yd = y.astype(dtype)
                                 wd = weights.astype(dtype) if weighted else None
                                 model = LinearModelLoss(base_loss=base, fit_intercept=fit_intercept)
-                                value = model.loss(coef, xd, yd, sample_weight=wd, l2_reg_strength=l2)
-                                loss, grad = model.loss_gradient(coef, xd, yd, sample_weight=wd, l2_reg_strength=l2)
+                                cd = coef.astype(coef_dtype)
+                                value = model.loss(cd, xd, yd, sample_weight=wd, l2_reg_strength=l2)
+                                loss, grad = model.loss_gradient(cd, xd, yd, sample_weight=wd, l2_reg_strength=l2)
                                 entry = {
                                     "dtype": np.dtype(dtype).name,
                                     "fit_intercept": fit_intercept,
                                     "l2_reg_strength": l2,
                                     "weighted": weighted,
-                                    "coef": encode(np.asarray(coef, dtype=np.float64)),
+                                    "coef": encode(cd),
                                     "loss": float(value),
                                     "loss_gradient": {"loss": float(loss), "gradient": encode(np.asarray(grad))},
                                     "init_zero_coef": int(model.init_zero_coef(xd).size),

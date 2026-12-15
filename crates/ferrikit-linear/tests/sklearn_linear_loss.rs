@@ -147,7 +147,7 @@ fn pointwise_losses_match_sklearn() {
     }
 }
 
-fn evaluate<F: Float>(
+fn evaluate<F: Float, C: Float>(
     model: &LinearModelLoss,
     evaluation: &Value,
     x: ArrayView2<'_, f64>,
@@ -160,7 +160,10 @@ fn evaluate<F: Float>(
     let y = y.mapv(F::from_f64);
     let weights = weights.map(|w| w.mapv(F::from_f64));
     let weights = weights.as_ref().map(|w| w.view());
-    let coef = float_array(&evaluation["coef"]).into_raw_vec_and_offset().0;
+    let coef: Vec<C> = float_array(&evaluation["coef"])
+        .iter()
+        .map(|&c| C::from_f64(c))
+        .collect();
     let l2 = float(&evaluation["l2_reg_strength"]);
     let loss = model.loss(&coef, x.view(), y.view(), weights, l2).unwrap();
     let expected = ArrayD::from_elem(IxDyn(&[]), float(&evaluation["loss"]));
@@ -181,10 +184,11 @@ fn evaluate<F: Float>(
         &format!("{context}: loss_gradient loss"),
     );
     let expected = float_array(&evaluation["loss_gradient"]["gradient"]);
+    let grad: Vec<f64> = grad.iter().map(|g| g.as_f64()).collect();
     let grad = ArrayD::from_shape_vec(IxDyn(&[grad.len()]), grad).unwrap();
     assert_close(grad, &expected, rtol, &format!("{context}: gradient"));
     assert_eq!(
-        model.init_zero_coef(x.ncols()).len() as u64,
+        model.init_zero_coef::<C>(x.ncols()).len() as u64,
         evaluation["init_zero_coef"].as_u64().unwrap(),
         "{context}: init_zero_coef"
     );
@@ -219,8 +223,9 @@ fn linear_model_loss_matches_sklearn() {
                 .unwrap()
                 .then(|| weights.view());
             let context = format!("dataset {index} evaluation {number}");
-            if evaluation["dtype"] == "float32" {
-                evaluate::<f32>(
+            let float32_coef = evaluation["coef"]["dtype"] == "float32";
+            match (evaluation["dtype"] == "float32", float32_coef) {
+                (true, true) => evaluate::<f32, f32>(
                     &model,
                     evaluation,
                     x.view(),
@@ -228,9 +233,17 @@ fn linear_model_loss_matches_sklearn() {
                     weights,
                     F32_RTOL,
                     &context,
-                );
-            } else {
-                evaluate::<f64>(
+                ),
+                (true, false) => evaluate::<f32, f64>(
+                    &model,
+                    evaluation,
+                    x.view(),
+                    y.view(),
+                    weights,
+                    F32_RTOL,
+                    &context,
+                ),
+                (false, _) => evaluate::<f64, f64>(
                     &model,
                     evaluation,
                     x.view(),
@@ -238,10 +251,10 @@ fn linear_model_loss_matches_sklearn() {
                     weights,
                     F64_RTOL,
                     &context,
-                );
+                ),
             }
             evaluated += 1;
         }
     }
-    assert!(evaluated >= 300);
+    assert!(evaluated >= 500);
 }
