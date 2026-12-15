@@ -173,10 +173,22 @@ cargo test --workspace --all-targets --locked
 
 ## Versions
 
+### 0.5.1
+
+The first version published on crates.io, with the code of 0.5.0.
+
+- `ferrikit`, `ferrikit-core`, `ferrikit-numeric`, `ferrikit-metrics`,
+  `ferrikit-preprocessing` and `ferrikit-linear` on crates.io, with their
+  readmes, licenses and notices.
+- Installation with `cargo add ferrikit`; the API documentation is on
+  docs.rs.
+
+No code changes and no breaking changes.
+
 ### 0.5.0
 
 The first classifier fitted by optimization: `LogisticRegression` with the
-`lbfgs` solver. It is the first version published on crates.io.
+`lbfgs` solver. It is not published on crates.io.
 
 - `LogisticRegression` with the `lbfgs` solver: binary and multinomial
   fits, `C` including `np.inf`, `fit_intercept`, `tol`, `max_iter`,

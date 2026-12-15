@@ -8,11 +8,9 @@ and this project adheres to
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-15
+## [0.5.1] - 2026-12-15
 
-The first classifier fitted by optimization: `LogisticRegression` with the
-`lbfgs` solver, on a port of the L-BFGS-B solver of SciPy and the logistic
-losses of scikit-learn. It is the first version published on crates.io.
+The first version published on crates.io. The code is that of 0.5.0.
 
 ### Added
 
@@ -20,6 +18,22 @@ losses of scikit-learn. It is the first version published on crates.io.
   `ferrikit-metrics`, `ferrikit-preprocessing` and `ferrikit-linear`, with
   their readmes, licenses and notices. The tests and fixtures stay in the
   repository.
+- A `Package` step in the CI, which builds and verifies the packages
+  without uploading them.
+
+### Changed
+
+- The readme has an installation section, and the description of the
+  `ferrikit` crate states the early stage of the port.
+
+## [0.5.0] - 2026-12-15
+
+The first classifier fitted by optimization: `LogisticRegression` with the
+`lbfgs` solver, on a port of the L-BFGS-B solver of SciPy and the logistic
+losses of scikit-learn. Nothing is published on crates.io.
+
+### Added
+
 - `THIRD_PARTY_LICENSES`, with the copyright notices and licenses of the
   code that ferrikit ports: scikit-learn, SciPy, L-BFGS-B 3.0 and its
   Python wrapper, xsf, Cephes, LAPACK and NumPy. `NOTICE`, the readme and
@@ -269,7 +283,8 @@ Nothing is published on crates.io.
 - Estimator representations are always on one line.
 - See the compatibility matrix for the status of every symbol.
 
-[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/whispem/ferrikit/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/whispem/ferrikit/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/whispem/ferrikit/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/whispem/ferrikit/compare/v0.2.0...v0.3.0
