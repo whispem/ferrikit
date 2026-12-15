@@ -26,3 +26,4 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/linear_regression.py crates/ferrikit-linear/tests/fixtures/linear_regression.json
 "$python" tools/oracle/ridge.py crates/ferrikit-linear/tests/fixtures/ridge.json
 "$python" tools/oracle/linear_loss.py crates/ferrikit-linear/tests/fixtures/linear_loss.json
+"$python" tools/oracle/logistic_regression.py crates/ferrikit-linear/tests/fixtures/logistic_regression.json
