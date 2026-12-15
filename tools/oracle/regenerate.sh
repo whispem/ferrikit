@@ -25,3 +25,4 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/dummy_classifier.py crates/ferrikit-linear/tests/fixtures/dummy_classifier.json
 "$python" tools/oracle/linear_regression.py crates/ferrikit-linear/tests/fixtures/linear_regression.json
 "$python" tools/oracle/ridge.py crates/ferrikit-linear/tests/fixtures/ridge.json
+"$python" tools/oracle/linear_loss.py crates/ferrikit-linear/tests/fixtures/linear_loss.json
