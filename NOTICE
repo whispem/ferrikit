@@ -2,3 +2,7 @@ ferrikit
 Copyright 2026 Emilie PERETTI
 
 This product is licensed under the Apache License, Version 2.0.
+
+This product includes software ported from or derived from scikit-learn,
+SciPy, L-BFGS-B 3.0, xsf, the Cephes Math Library, LAPACK and NumPy. Their
+copyright notices and licenses are reproduced in THIRD_PARTY_LICENSES.

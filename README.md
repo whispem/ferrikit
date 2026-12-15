@@ -194,3 +194,8 @@ frames, `set_output` or metadata routing.
 
 Apache License 2.0. Copyright 2026 Emilie PERETTI. See [LICENSE](LICENSE) and
 [NOTICE](NOTICE).
+
+Parts of ferrikit are ports of scikit-learn, SciPy (including L-BFGS-B 3.0
+and its Python wrapper), xsf, the Cephes Math Library, LAPACK and NumPy.
+Their copyright notices and licenses are in
+[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).

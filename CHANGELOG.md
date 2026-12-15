@@ -10,6 +10,11 @@ and this project adheres to
 
 ### Added
 
+- `THIRD_PARTY_LICENSES`, with the copyright notices and licenses of the
+  code that ferrikit ports: scikit-learn, SciPy, L-BFGS-B 3.0 and its
+  Python wrapper, xsf, Cephes, LAPACK and NumPy. `NOTICE`, the readme and
+  the ported modules refer to it.
+
 - `ferrikit_numeric::optimize::minimize_lbfgsb`, a port of the L-BFGS-B
   code and driver of `scipy.optimize.minimize(method="L-BFGS-B")`, with
   bounds and the options `maxcor`, `ftol`, `gtol`, `maxfun`, `maxiter` and
