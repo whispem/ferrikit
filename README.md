@@ -92,7 +92,6 @@ regression metrics `r2_score`,
 `mean_absolute_error`, `mean_squared_error`, `root_mean_squared_error`,
 `mean_absolute_percentage_error`, `median_absolute_error`, `max_error` and
 `explained_variance_score`.
-Nothing is published on crates.io.
 
 ## Reference version
 
@@ -113,6 +112,17 @@ of reference version is a documented migration.
 - Python 3.12 or later, NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.9.1,
   only to regenerate the inventory (`tools/inventory`) and the differential
   test fixtures (`tools/oracle/regenerate.sh`).
+
+## Installation
+
+```sh
+cargo add ferrikit
+```
+
+The [`ferrikit`](https://crates.io/crates/ferrikit) crate re-exports the
+others under the module paths of scikit-learn: `ferrikit::linear_model`,
+`ferrikit::preprocessing`, `ferrikit::metrics` and so on. The API
+documentation is on [docs.rs](https://docs.rs/ferrikit).
 
 ## Example
 
@@ -166,7 +176,7 @@ cargo test --workspace --all-targets --locked
 ### 0.5.0
 
 The first classifier fitted by optimization: `LogisticRegression` with the
-`lbfgs` solver. It is not published on crates.io.
+`lbfgs` solver. It is the first version published on crates.io.
 
 - `LogisticRegression` with the `lbfgs` solver: binary and multinomial
   fits, `C` including `np.inf`, `fit_intercept`, `tol`, `max_iter`,

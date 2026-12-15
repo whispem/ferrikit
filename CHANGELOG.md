@@ -12,10 +12,14 @@ and this project adheres to
 
 The first classifier fitted by optimization: `LogisticRegression` with the
 `lbfgs` solver, on a port of the L-BFGS-B solver of SciPy and the logistic
-losses of scikit-learn. Nothing is published on crates.io.
+losses of scikit-learn. It is the first version published on crates.io.
 
 ### Added
 
+- Publication on crates.io: `ferrikit`, `ferrikit-core`, `ferrikit-numeric`,
+  `ferrikit-metrics`, `ferrikit-preprocessing` and `ferrikit-linear`, with
+  their readmes, licenses and notices. The tests and fixtures stay in the
+  repository.
 - `THIRD_PARTY_LICENSES`, with the copyright notices and licenses of the
   code that ferrikit ports: scikit-learn, SciPy, L-BFGS-B 3.0 and its
   Python wrapper, xsf, Cephes, LAPACK and NumPy. `NOTICE`, the readme and
