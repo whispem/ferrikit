@@ -22,7 +22,8 @@ const F32_RTOL: f64 = 1e-5;
 /// Ill-conditioned problems stop once the projected gradient is below
 /// `tol`, which fixes the solution only to about `tol` over the smallest
 /// curvature; the paths of the two implementations part along the many
-/// iterations, so the iteration counts are not compared.
+/// iterations, and the fixture holds no iteration count, which varies with
+/// the CPU even in scikit-learn.
 const ILL_CONDITIONED_RTOL: f64 = 1e-2;
 
 fn fixture() -> Value {
@@ -299,14 +300,14 @@ fn run_case<T: FixtureLabel, F: Float>(case: &Value, datasets: &Value) {
             rtol,
             &format!("{context}: intercept_"),
         );
-        let n_iter: Vec<u64> = expected["n_iter"]["data"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|n| n.as_u64().unwrap())
-            .collect();
-        let actual: Vec<u64> = model.n_iter().unwrap().iter().map(|&n| n as u64).collect();
         if !ill_conditioned {
+            let n_iter: Vec<u64> = expected["n_iter"]["data"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|n| n.as_u64().unwrap())
+                .collect();
+            let actual: Vec<u64> = model.n_iter().unwrap().iter().map(|&n| n as u64).collect();
             assert_eq!(actual, n_iter, "{context}: n_iter_");
         }
     }

@@ -285,7 +285,9 @@ def run(case):
                 "classes": encode(model.classes_),
                 "coef": encode(model.coef_),
                 "intercept": encode(model.intercept_),
-                "n_iter": encode(model.n_iter_),
+                # Ill-conditioned fits take a CPU-dependent number of
+                # iterations: two GitHub runners gave 123 and 129.
+                "n_iter": None if case["ill_conditioned"] else encode(model.n_iter_),
             }
         fits.append(outcome)
     entry = {

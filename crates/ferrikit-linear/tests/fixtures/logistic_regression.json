@@ -19084,15 +19084,7 @@
         -0.953015423444333
        ]
       },
-      "n_iter": {
-       "shape": [
-        1
-       ],
-       "dtype": "int32",
-       "data": [
-        123
-       ]
-      }
+      "n_iter": null
      },
      "update": {},
      "data": null
@@ -20120,15 +20112,7 @@
         -1.7218631665354056
        ]
       },
-      "n_iter": {
-       "shape": [
-        1
-       ],
-       "dtype": "int32",
-       "data": [
-        301
-       ]
-      }
+      "n_iter": null
      },
      "update": {},
      "data": null
