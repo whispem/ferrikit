@@ -1,11 +1,77 @@
 # ferrikit
 
-ferrikit is a reimplementation of scikit-learn in Rust.
+ferrikit aims to reimplement scikit-learn in Rust, with every result checked
+against scikit-learn itself.
+
+> **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
+> 25 are verified, 36 functionally implemented and 8 in progress; 8 are
+> marked unsupported and 508 are not started. The
+> [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
+> status of each one.
 
 The target is functional parity with the public API of scikit-learn 1.9.1:
 the same estimators, preprocessing, metrics, model selection, pipelines and
 reproducibility rules. The library is pure Rust and does not need Python at
 runtime.
+
+## Why ferrikit
+
+ferrikit is for code that has to give the results scikit-learn gives,
+without Python: a model prototyped in scikit-learn and served from a Rust
+program, a pipeline ported from Python, or a Rust tool whose numbers must
+match a Python reference.
+
+- The parameters, defaults, attributes, errors and warnings are those of
+  scikit-learn, down to the messages.
+- The numerical paths follow scikit-learn, SciPy and NumPy: the same
+  solvers, the same branches and the same random streams, so that fits and
+  predictions agree to rounding rather than approximately.
+- Every agreement is tested, and anything not reproduced fails with an
+  explicit error instead of returning a different result.
+
+[linfa](https://github.com/rust-ml/linfa) is the established machine
+learning toolkit of Rust, with its own API and algorithms. ferrikit has a
+narrower contract: behaving as scikit-learn does, and proving it. There are
+no performance benchmarks yet.
+
+## How results are verified
+
+```mermaid
+flowchart TB
+    REF["scikit-learn 1.9.1<br/>NumPy 2.5.5 · SciPy 1.18.1"]
+    ORA["Python oracles<br/>tools/oracle"]
+    FIX[("JSON fixtures<br/>committed")]
+    FK["ferrikit<br/>Rust crates"]
+    TEST["Differential tests<br/>cargo test"]
+    MUT["Mutation testing"]
+    CI["CI regenerates<br/>and compares fixtures"]
+    ST["verified status<br/>compatibility matrix"]
+    REF --> ORA --> FIX --> TEST
+    FK --> TEST
+    MUT -.-> TEST
+    CI -.-> FIX
+    TEST --> ST
+    classDef ref fill:#0E5E6F,stroke:#0A4A57,color:#FFFFFF
+    classDef step fill:#13959B,stroke:#0E5E6F,color:#FFFFFF
+    classDef data fill:#D3EEEE,stroke:#13959B,color:#0A4A57
+    classDef check fill:#FFFFFF,stroke:#13959B,color:#0A4A57,stroke-dasharray:4 3
+    class REF,FK ref
+    class ORA,TEST,ST step
+    class FIX data
+    class MUT,CI check
+    linkStyle default stroke:#13959B,stroke-width:1.5px
+```
+
+- Python oracles run the pinned reference versions on hand-picked and
+  random cases, including edge cases, errors and warnings, and write the
+  results as JSON fixtures.
+- Rust tests compare ferrikit with the fixtures, at the tolerances set in
+  the [parity criteria](docs/parity-criteria.md).
+- The CI regenerates every fixture from the reference libraries and checks
+  that they match the committed ones.
+- Mutation testing changes the code on purpose to check that the tests
+  catch it.
+- A symbol is marked verified only when its tests cover it.
 
 ## Status
 
@@ -27,9 +93,6 @@ regression metrics `r2_score`,
 `mean_absolute_percentage_error`, `median_absolute_error`, `max_error` and
 `explained_variance_score`.
 Nothing is published on crates.io.
-
-The status of every scikit-learn symbol is in the
-[compatibility matrix](docs/inventory/compatibility-matrix.md).
 
 ## Reference version
 
@@ -99,6 +162,30 @@ cargo test --workspace --all-targets --locked
   upstream.
 
 ## Versions
+
+### 0.5.0
+
+The first classifier fitted by optimization: `LogisticRegression` with the
+`lbfgs` solver. It is not published on crates.io.
+
+- `LogisticRegression` with the `lbfgs` solver: binary and multinomial
+  fits, `C` including `np.inf`, `fit_intercept`, `tol`, `max_iter`,
+  `class_weight`, sample weights, `warm_start`, float32 and float64
+  features, `decision_function`, `predict`, `predict_proba`,
+  `predict_log_proba` and `score`.
+- `minimize_lbfgsb`, a port of the L-BFGS-B solver of SciPy, and
+  `pairwise_sum`, the summation order of `numpy.sum`.
+- The logistic losses of scikit-learn and their gradients:
+  `HalfBinomialLoss`, `HalfMultinomialLoss` and `LinearModelLoss`.
+- `THIRD_PARTY_LICENSES`, with the notices of the code that ferrikit ports.
+- Compatibility inventory: 25 verified, 36 functionally implemented, 8 in
+  progress, 8 unsupported and 508 not started, out of 585 symbols.
+
+No breaking changes.
+
+Known limitations: `LogisticRegression` supports only the `lbfgs` solver,
+with the L2 penalty or none; no sparse input, data frames, `set_output` or
+metadata routing.
 
 ### 0.4.0
 
