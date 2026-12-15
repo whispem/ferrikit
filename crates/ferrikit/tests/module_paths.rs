@@ -178,6 +178,28 @@ fn ridge_is_reachable_through_the_facade() {
 }
 
 #[test]
+fn logistic_regression_is_reachable_through_the_facade() {
+    use ferrikit::base::{FitSupervised, Predict, PredictProba, Probabilities};
+    use ferrikit::linear_model::{LogisticRegression, LogisticSolver};
+
+    let x = ndarray::array![[0.0], [1.0], [3.0], [4.0]];
+    let y = ndarray::array![0_i64, 0, 1, 1].into_dyn();
+    let mut classifier = LogisticRegression::<i64>::new().solver(LogisticSolver::Lbfgs);
+    classifier.fit(x.view(), y.view()).unwrap();
+    let predicted = Predict::<f64, i64>::predict(&classifier, x.view()).unwrap();
+    assert_eq!(predicted, y);
+    let Probabilities::Single(proba) = classifier.predict_proba(x.view()).unwrap() else {
+        panic!("one output");
+    };
+    assert!(
+        proba
+            .rows()
+            .into_iter()
+            .all(|row| (row.sum() - 1.0).abs() < 1e-12)
+    );
+}
+
+#[test]
 fn regression_metrics_are_reachable_through_the_facade() {
     use ferrikit::metrics::{Multioutput, max_error, mean_squared_error};
 
