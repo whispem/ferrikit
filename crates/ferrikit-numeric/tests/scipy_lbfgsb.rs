@@ -204,7 +204,13 @@ fn check_case(case: &Value) {
             .map(|pair| (float(&pair[0]), float(&pair[1])))
             .collect()
     });
-    let result = minimize_lbfgsb(fun, &x0, bounds.as_deref(), &options(&case["options"]));
+    let options = options(&case["options"]);
+    let result = if case["x0_dtype"] == "float32" {
+        let x0: Vec<f32> = x0.iter().map(|&v| v as f32).collect();
+        minimize_lbfgsb(fun, &x0, bounds.as_deref(), &options)
+    } else {
+        minimize_lbfgsb(fun, &x0, bounds.as_deref(), &options)
+    };
     if let Some(expected) = case["error"].as_object() {
         let error = result.expect_err(name);
         assert_eq!(

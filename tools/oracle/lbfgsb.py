@@ -201,9 +201,10 @@ def cases():
     inf = math.inf
     result = []
 
-    def add(name, family, data, x0, bounds=None, **options):
+    def add(name, family, data, x0, bounds=None, x0_dtype="float64", **options):
+        x0 = np.asarray(x0, dtype=x0_dtype)
         result.append({"name": name, "family": family, "data": data, "x0": list(map(float, x0)),
-                       "bounds": bounds, "options": options})
+                       "x0_dtype": x0_dtype, "bounds": bounds, "options": options})
 
     add("rosenbrock_2d", "rosenbrock", {}, [-1.2, 1.0])
     add("rosenbrock_5d", "rosenbrock", {}, [1.3, 0.7, 0.8, 1.9, 1.2])
@@ -293,6 +294,13 @@ def cases():
     add("linear_box_ties", "linear", {"c": [1.0, 1.0, -1.0, 2.0]}, [0.0, 0.0, 0.0, 0.0], [[-1.0, 1.0]] * 4)
     add("linear_box_ties_shifted", "linear", {"c": [1.0, 1.0, -1.0, -1.0, 0.5]}, [0.2, 0.0, 0.0, 0.3, 0.0],
         [[-1.0, 1.0]] * 5)
+    # A float32 start: SciPy evaluates at points cast to float32, unless
+    # bounds make numpy.clip promote the start to float64.
+    add("rosenbrock_2d_float32", "rosenbrock", {}, [-1.2, 1.0], x0_dtype="float32")
+    add("rosenbrock_5d_float32", "rosenbrock", {}, [1.3, 0.7, 0.8, 1.9, 1.2], x0_dtype="float32", maxcor=3)
+    add("rosenbrock_box_float32", "rosenbrock", {}, [-1.2, 1.0], [[-1.5, 0.5], [0.0, 2.0]], x0_dtype="float32")
+    add("rosenbrock_wide_box_float32", "rosenbrock", {}, [-1.2, 1.0, 0.3, -0.7, 2.0, 0.1], [[-3.0, 3.0]] * 6,
+        x0_dtype="float32")
     add("absolute_bounded", "absolute", {}, [1.0, -2.0, 0.5], [[0.25, 3.0], [-inf, -1.0], [-1.0, 1.0]])
     add("linear_unbounded", "linear", {"c": [1.0, -2.0]}, [0.0, 0.0], maxiter=10)
     add("linear_box", "linear", {"c": [1.0, -2.0, 0.5]}, [0.0, 0.0, 0.0], [[-1.0, 1.0]] * 3)
@@ -319,7 +327,7 @@ def run(case):
     # so its differences between machines scale with the gradient at x0.
     _, initial_gradient = fun([float(value) for value in case["x0"]])
     gradient_scale = max([1.0] + [abs(v) for v in initial_gradient if math.isfinite(v)])
-    res = minimize(wrapped, np.array(case["x0"]), jac=True, method="L-BFGS-B", bounds=bounds, options=options)
+    res = minimize(wrapped, np.array(case["x0"], dtype=case["x0_dtype"]), jac=True, method="L-BFGS-B", bounds=bounds, options=options)
     return {
         "x": encode(res.x),
         "fun": float(res.fun),

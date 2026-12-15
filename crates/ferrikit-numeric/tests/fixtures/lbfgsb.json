@@ -10,6 +10,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -57,6 +58,7 @@
     1.9,
     1.2
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -117,6 +119,7 @@
     1.1669001523306584,
     0.11557967901161792
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -181,6 +184,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxcor": 1
@@ -233,6 +237,7 @@
     1.112627003799402,
     1.4800485929872766
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxcor": 3
@@ -297,6 +302,7 @@
     -1.4265868503638144,
     1.7786756681983356
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxcor": 30
@@ -355,6 +361,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -1.5,
@@ -416,6 +423,7 @@
     0.44838289088968564,
     0.46773598749902767
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -2.0,
@@ -519,6 +527,7 @@
     3.0,
     3.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      1.5,
@@ -586,6 +595,7 @@
     -1.0,
     -1.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      "-inf",
@@ -655,6 +665,7 @@
     0.7905247837090594,
     -1.7590981134829207
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      "-inf",
@@ -733,6 +744,7 @@
     1.0,
     0.5
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.5,
@@ -784,6 +796,7 @@
     5.0,
     -5.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -2.0,
@@ -837,6 +850,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxiter": 5
@@ -883,6 +897,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxiter": 1
@@ -929,6 +944,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxfun": 10
@@ -975,6 +991,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxfun": 1
@@ -1021,6 +1038,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxls": 1
@@ -1071,6 +1089,7 @@
     -0.7382865963032645,
     -0.5451569162295096
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxls": 2
@@ -1125,6 +1144,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "gtol": 0.1
@@ -1171,6 +1191,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "ftol": 0.001
@@ -1217,6 +1238,7 @@
     -1.2,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "ftol": 0.0,
@@ -1265,6 +1287,7 @@
     1.0,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -1308,6 +1331,7 @@
    "x0": [
     3.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -1351,6 +1375,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      0.5,
@@ -1434,6 +1459,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -1504,6 +1530,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.1,
@@ -1587,6 +1614,7 @@
     1.0,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      0.0,
@@ -1791,6 +1819,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -1994,6 +2023,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.1,
@@ -2238,6 +2268,7 @@
     1.0,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      0.0,
@@ -3069,6 +3100,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -3887,6 +3919,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.1,
@@ -4806,6 +4839,7 @@
     1.0,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      0.0,
@@ -6762,6 +6796,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -8645,6 +8680,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.1,
@@ -10689,6 +10725,7 @@
     1.0,
     1.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      0.0,
@@ -11219,6 +11256,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxls": 50,
@@ -11517,6 +11555,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -11810,6 +11849,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.3,
@@ -12981,6 +13021,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxls": 50,
@@ -14154,6 +14195,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -15322,6 +15364,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.3,
@@ -16815,6 +16858,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxls": 50,
@@ -18304,6 +18348,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -19788,6 +19833,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.3,
@@ -20198,6 +20244,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxls": 50,
@@ -20502,6 +20549,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -20801,6 +20849,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.3,
@@ -20872,6 +20921,7 @@
     1.9207285836531032,
     1.6050252382731731
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.11783021526045201,
@@ -20931,6 +20981,7 @@
     0.6625149843319633,
     1.8286839416884062
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -0.16121121130437044,
@@ -21011,6 +21062,7 @@
     2.779251137344766,
     1.8938247048020465
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -1.3728410244820664,
@@ -21107,6 +21159,7 @@
     0.9749440925811683,
     -0.4135192355138493
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      1.3285821094289945,
@@ -21177,6 +21230,7 @@
     2.524777025486964,
     -5.134352208066126
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxcor": 2
@@ -21231,6 +21285,7 @@
     -2.0050056014093074,
     -4.342702115868443
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxcor": 1
@@ -21285,6 +21340,7 @@
     -1.0666281025598563,
     1.8773350390358559
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxcor": 5
@@ -21335,6 +21391,7 @@
    "x0": [
     0.5475888524541901
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -4.0,
@@ -21386,6 +21443,7 @@
     -2.741393065741296,
     0.3647792836014716
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -4.0,
@@ -21448,6 +21506,7 @@
     5.045028755321978,
     -1.5372514240696997
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -4.0,
@@ -21510,6 +21569,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -1.0,
@@ -21586,6 +21646,7 @@
     0.3,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -1.0,
@@ -21650,6 +21711,243 @@
    "error": null
   },
   {
+   "name": "rosenbrock_2d_float32",
+   "family": "rosenbrock",
+   "data": {},
+   "x0": [
+    -1.2000000476837158,
+    1.0
+   ],
+   "x0_dtype": "float32",
+   "bounds": null,
+   "options": {},
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
+   "result": {
+    "x": {
+     "shape": [
+      2
+     ],
+     "dtype": "float64",
+     "data": [
+      0.9999994751206057,
+      0.9999989844570183
+     ]
+    },
+    "fun": 6.430377453877354e-13,
+    "jac": {
+     "shape": [
+      2
+     ],
+     "dtype": "float64",
+     "data": [
+      -2.4914613618482593e-05,
+      1.1920871401116528e-05
+     ],
+     "fixture_atol": 0.0021560006341934533
+    },
+    "nfev": 47,
+    "njev": 47,
+    "nit": 38,
+    "status": 0,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "success": true
+   },
+   "error": null
+  },
+  {
+   "name": "rosenbrock_5d_float32",
+   "family": "rosenbrock",
+   "data": {},
+   "x0": [
+    1.2999999523162842,
+    0.699999988079071,
+    0.800000011920929,
+    1.899999976158142,
+    1.2000000476837158
+   ],
+   "x0_dtype": "float32",
+   "bounds": null,
+   "options": {
+    "maxcor": 3
+   },
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
+   "result": {
+    "x": {
+     "shape": [
+      5
+     ],
+     "dtype": "float64",
+     "data": [
+      1.0000010553202971,
+      0.9999999119079354,
+      1.0000020053528327,
+      1.0000050502146458,
+      1.0000092095027997
+     ]
+    },
+    "fun": 1.137714276938648e-09,
+    "jac": {
+     "shape": [
+      5
+     ],
+     "dtype": "float64",
+     "data": [
+      0.0008842959167628061,
+      -0.0012995006430287503,
+      5.173770066213405e-05,
+      0.0005345453313841061,
+      -0.00016689801896063727
+     ],
+     "fixture_atol": 0.020853998632907884
+    },
+    "nfev": 25,
+    "njev": 25,
+    "nit": 21,
+    "status": 0,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "success": true
+   },
+   "error": null
+  },
+  {
+   "name": "rosenbrock_box_float32",
+   "family": "rosenbrock",
+   "data": {},
+   "x0": [
+    -1.2000000476837158,
+    1.0
+   ],
+   "x0_dtype": "float32",
+   "bounds": [
+    [
+     -1.5,
+     0.5
+    ],
+    [
+     0.0,
+     2.0
+    ]
+   ],
+   "options": {},
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
+   "result": {
+    "x": {
+     "shape": [
+      2
+     ],
+     "dtype": "float64",
+     "data": [
+      0.5,
+      0.25
+     ]
+    },
+    "fun": 0.25,
+    "jac": {
+     "shape": [
+      2
+     ],
+     "dtype": "float64",
+     "data": [
+      -1.0,
+      0.0
+     ],
+     "fixture_atol": 0.0021560006341934533
+    },
+    "nfev": 23,
+    "njev": 23,
+    "nit": 14,
+    "status": 0,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "success": true
+   },
+   "error": null
+  },
+  {
+   "name": "rosenbrock_wide_box_float32",
+   "family": "rosenbrock",
+   "data": {},
+   "x0": [
+    -1.2000000476837158,
+    1.0,
+    0.30000001192092896,
+    -0.699999988079071,
+    2.0,
+    0.10000000149011612
+   ],
+   "x0_dtype": "float32",
+   "bounds": [
+    [
+     -3.0,
+     3.0
+    ],
+    [
+     -3.0,
+     3.0
+    ],
+    [
+     -3.0,
+     3.0
+    ],
+    [
+     -3.0,
+     3.0
+    ],
+    [
+     -3.0,
+     3.0
+    ],
+    [
+     -3.0,
+     3.0
+    ]
+   ],
+   "options": {},
+   "fixture_rtol": 1e-05,
+   "fixture_atol": 1e-05,
+   "result": {
+    "x": {
+     "shape": [
+      6
+     ],
+     "dtype": "float64",
+     "data": [
+      0.9999999641567417,
+      0.9999999515341839,
+      0.9999998256517497,
+      0.9999996716807954,
+      0.9999993440396363,
+      0.9999986591323596
+     ]
+    },
+    "fun": 1.3507260059602458e-12,
+    "jac": {
+     "shape": [
+      6
+     ],
+     "dtype": "float64",
+     "data": [
+      -9.359965795685916e-06,
+      3.5513854807576214e-05,
+      -2.398292536341973e-05,
+      3.147639705761579e-06,
+      1.040259653855057e-05,
+      -5.789468660033492e-06
+     ],
+     "fixture_atol": 0.034240000021457676
+    },
+    "nfev": 66,
+    "njev": 66,
+    "nit": 54,
+    "status": 0,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "success": true
+   },
+   "error": null
+  },
+  {
    "name": "absolute_bounded",
    "family": "absolute",
    "data": {},
@@ -21658,6 +21956,7 @@
     -2.0,
     0.5
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      0.25,
@@ -21722,6 +22021,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxiter": 10
@@ -21775,6 +22075,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -1.0,
@@ -21839,6 +22140,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      -1.0,
@@ -21895,6 +22197,7 @@
     -0.3,
     0.2
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -21943,6 +22246,7 @@
     0.6,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {},
    "fixture_rtol": 1e-05,
@@ -21987,6 +22291,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      1.0,
@@ -22015,6 +22320,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": [
     [
      0.0,
@@ -22042,6 +22348,7 @@
     0.0,
     0.0
    ],
+   "x0_dtype": "float64",
    "bounds": null,
    "options": {
     "maxls": 0
