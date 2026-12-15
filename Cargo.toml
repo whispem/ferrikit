@@ -17,7 +17,12 @@ rust-version = "1.97"
 license = "Apache-2.0"
 authors = ["Emilie PERETTI"]
 repository = "https://github.com/whispem/ferrikit"
-publish = false
+homepage = "https://github.com/whispem/ferrikit"
+keywords = ["scikit-learn", "sklearn", "machine-learning", "statistics", "data-science"]
+categories = ["science", "mathematics", "algorithms"]
+# The packages hold their sources and notices; the tests and their fixtures
+# stay in the repository.
+include = ["src/**/*.rs", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_LICENSES"]
 
 [workspace.dependencies]
 ferrikit-core = { path = "crates/ferrikit-core", version = "0.5.0" }

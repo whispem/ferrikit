@@ -1,13 +1,18 @@
 [package]
 name = "ferrikit"
-description = "A Rust reimplementation of scikit-learn."
+description = "scikit-learn reimplemented in Rust, with results checked against scikit-learn 1.9.1. Early stage: see the compatibility matrix."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-publish.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/ferrikit"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+include.workspace = true
 
 [dependencies]
 ferrikit-core.workspace = true
