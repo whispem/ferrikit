@@ -25,6 +25,9 @@ jobs:
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Test
         run: cargo test --workspace --all-targets --locked
+      # --all-targets leaves out the examples of the documentation.
+      - name: Documentation examples
+        run: cargo test --workspace --doc --locked
       - name: Documentation
         env:
           RUSTDOCFLAGS: -D warnings

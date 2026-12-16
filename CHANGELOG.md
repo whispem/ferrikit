@@ -18,6 +18,8 @@ and this project adheres to
   dependencies. Loading checks that the attributes are consistent with the
   parameters, and warns when the model was fitted with another version of
   scikit-learn than 1.9.1.
+- A `Documentation examples` step in the CI, which runs the examples of
+  the API documentation; `--all-targets` leaves them out.
 - `tools/oracle/model_files.py` and a test that load exported models and
   compare their outputs with those of scikit-learn, for 9 scalers and 18
   logistic regressions with integer, float, boolean and string labels,

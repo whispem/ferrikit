@@ -176,6 +176,7 @@ scikit-learn.
 
 ```sh
 cargo test --workspace --all-targets --locked
+cargo test --workspace --doc --locked
 ```
 
 ## Known limitations
