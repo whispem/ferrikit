@@ -15,8 +15,10 @@ Status: accepted.
   needed to build or run it.
 - BLAS and LAPACK bindings are excluded for this reason. Linear algebra comes
   from a pure Rust crate.
-- Python is used only by development tools: the inventory generator and the
-  scripts that produce reference fixtures for differential tests.
+- Python is used only outside the library: by development tools, the
+  inventory generator and the scripts that produce reference fixtures for
+  differential tests, and by `python/ferrikit_export.py`, which exports
+  models fitted with scikit-learn to model files that ferrikit loads.
 
 ## Workspace
 
@@ -27,7 +29,7 @@ created in advance.
 | Crate | scikit-learn modules |
 |---|---|
 | `ferrikit` | Facade. Re-exports every module under its scikit-learn name. |
-| `ferrikit-core` | `base`, `exceptions`, configuration, `utils` (validation, tags, multiclass utilities), random state, data types |
+| `ferrikit-core` | `base`, `exceptions`, configuration, `utils` (validation, tags, multiclass utilities), random state, data types, model files (a ferrikit extension) |
 | `ferrikit-numeric` | Linear algebra adapters, optimisers (L-BFGS, coordinate descent, line search), special functions, statistics |
 | `ferrikit-metrics` | `metrics` |
 | `ferrikit-model-selection` | `model_selection` |

@@ -178,7 +178,9 @@ dependencies = [
  "ferrikit-linear",
  "ferrikit-metrics",
  "ferrikit-preprocessing",
+ "ferrikit-testing",
  "ndarray",
+ "serde_json",
 ]
 
 [[package]]

@@ -1,5 +1,6 @@
 //! `sklearn.preprocessing.StandardScaler`.
 
+use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
     check_n_features, check_sample_weight,
@@ -123,6 +124,69 @@ impl StandardScaler {
             Some(first) if counts.iter().all(|c| c == first) => SamplesSeen::Uniform(*first),
             _ => SamplesSeen::PerFeature(counts.clone()),
         })
+    }
+
+    /// Builds a fitted scaler from a model file exported from scikit-learn,
+    /// as described in [`ferrikit_core::model_file`].
+    ///
+    /// The parameters are set with [`Estimator::set_param`] and the
+    /// attributes `mean_`, `var_`, `scale_`, `n_samples_seen_` and
+    /// `n_features_in_` are checked for consistency with them.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(
+            NAME,
+            &[
+                "mean_",
+                "var_",
+                "scale_",
+                "n_samples_seen_",
+                "n_features_in_",
+            ],
+        )?;
+        let mut scaler = Self::new();
+        file.apply_params(&mut scaler)?;
+        let n_features_in = file.usize("n_features_in_")?;
+        let invalid =
+            |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
+        let vector = |name: &str, present: bool| -> Result<Option<Array1<f64>>> {
+            if file.is_none(name)? {
+                if present {
+                    return Err(invalid(format!("`{name}` must not be None.")));
+                }
+                return Ok(None);
+            }
+            if !present {
+                return Err(invalid(format!("`{name}` must be None.")));
+            }
+            let (values, _) = file.float_array(name)?;
+            if values.shape() != [n_features_in] {
+                return Err(invalid(format!(
+                    "`{name}` must have the shape ({n_features_in},)."
+                )));
+            }
+            Ok(Some(values.into_dimensionality().expect("one dimension")))
+        };
+        let mean = vector("mean_", scaler.with_mean || scaler.with_std)?;
+        let var = vector("var_", scaler.with_std)?;
+        let scale = vector("scale_", scaler.with_std)?;
+        let counts = file.numeric("n_samples_seen_")?;
+        let n_samples_seen = match counts.shape() {
+            [] => Array1::from_elem(n_features_in, counts[[]]),
+            [n] if *n == n_features_in => counts.into_dimensionality().expect("one dimension"),
+            _ => {
+                return Err(invalid(format!(
+                    "`n_samples_seen_` must be a number or have the shape ({n_features_in},)."
+                )));
+            }
+        };
+        scaler.fitted = Some(Fitted {
+            n_features_in,
+            mean,
+            var,
+            scale,
+            n_samples_seen,
+        });
+        Ok(scaler)
     }
 
     /// Fits with sample weights, as `fit(X, sample_weight=...)`.

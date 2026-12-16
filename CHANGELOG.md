@@ -8,6 +8,22 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Model files: `python/ferrikit_export.py` exports a fitted scikit-learn
+  `StandardScaler` or `LogisticRegression` to a JSON file, and
+  `StandardScaler::from_model_file` and `LogisticRegression::from_model_file`
+  load it, so that a model trained in Python predicts in Rust. The format is
+  read by `ferrikit::model_file` with a JSON reader of its own, without new
+  dependencies. Loading checks that the attributes are consistent with the
+  parameters, and warns when the model was fitted with another version of
+  scikit-learn than 1.9.1.
+- `tools/oracle/model_files.py` and a test that load exported models and
+  compare their outputs with those of scikit-learn, for 9 scalers and 18
+  logistic regressions with integer, float, boolean and string labels,
+  float32 fits and the `lbfgs`, `newton-cholesky`, `liblinear` and `saga`
+  solvers.
+
 ### Fixed
 
 - `StandardScaler.partial_fit` after a fit whose sample count is shared by

@@ -59,6 +59,14 @@ pub mod linear_model {
     pub use ferrikit_linear::linear_model::*;
 }
 
+/// Model files: estimators fitted with scikit-learn and exported with
+/// `python/ferrikit_export.py`, loaded with the `from_model_file`
+/// constructors of the estimators. This module is a ferrikit extension;
+/// scikit-learn has no counterpart.
+pub mod model_file {
+    pub use ferrikit_core::model_file::*;
+}
+
 /// Baseline estimators, as `sklearn.dummy`.
 pub mod dummy {
     pub use ferrikit_linear::dummy::*;

@@ -1,5 +1,6 @@
 //! `sklearn.linear_model.LogisticRegression`.
 
+use ferrikit_core::model_file::{FloatDtype, ModelFile};
 use ferrikit_core::multiclass::{TargetType, type_of_target};
 use ferrikit_core::validation::{
     CheckOptions, check_array, check_is_fitted, check_n_features, check_sample_weight, check_x_y,
@@ -382,6 +383,81 @@ impl<T: Label> LogisticRegression<T> {
     pub fn warm_start(mut self, warm_start: bool) -> Self {
         self.warm_start = warm_start;
         self
+    }
+
+    /// Builds a fitted classifier from a model file exported from
+    /// scikit-learn, as described in [`ferrikit_core::model_file`].
+    ///
+    /// The parameters are set with [`Estimator::set_param`] and the
+    /// attributes `classes_`, `coef_`, `intercept_`, `n_iter_` and
+    /// `n_features_in_` are checked for consistency. Prediction does not
+    /// depend on the solver, so models fitted with any solver can be loaded.
+    /// The labels of the file must have the kind of `T`: integers, floats,
+    /// booleans or strings.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(
+            CLASSIFIER,
+            &[
+                "classes_",
+                "coef_",
+                "intercept_",
+                "n_iter_",
+                "n_features_in_",
+            ],
+        )?;
+        let mut model = Self::new();
+        file.apply_params(&mut model)?;
+        let invalid =
+            |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
+        let n_features_in = file.usize("n_features_in_")?;
+        let classes: Vec<T> = file.labels("classes_")?;
+        if classes.len() < 2 {
+            return Err(invalid(
+                "`classes_` must hold at least two classes.".to_owned(),
+            ));
+        }
+        if classes
+            .windows(2)
+            .any(|pair| pair[0].label_cmp(&pair[1]) != std::cmp::Ordering::Less)
+        {
+            return Err(invalid("`classes_` must be sorted and unique.".to_owned()));
+        }
+        let n_rows = if classes.len() == 2 { 1 } else { classes.len() };
+        let (coef, coef_dtype) = file.float_array("coef_")?;
+        if coef.shape() != [n_rows, n_features_in] {
+            return Err(invalid(format!(
+                "`coef_` must have the shape ({n_rows}, {n_features_in})."
+            )));
+        }
+        let (intercept, intercept_dtype) = file.float_array("intercept_")?;
+        if intercept.shape() != [n_rows] {
+            return Err(invalid(format!(
+                "`intercept_` must have the shape ({n_rows},)."
+            )));
+        }
+        if intercept_dtype != coef_dtype {
+            return Err(invalid(
+                "`coef_` and `intercept_` must have the same dtype.".to_owned(),
+            ));
+        }
+        let n_iter = file.numeric("n_iter_")?;
+        let n_iter = match n_iter.as_slice() {
+            Some([n]) if n.fract() == 0.0 && *n >= 0.0 && n_iter.ndim() == 1 => *n as usize,
+            _ => {
+                return Err(invalid(
+                    "`n_iter_` must hold one non-negative integer.".to_owned(),
+                ));
+            }
+        };
+        model.fitted = Some(LogisticFitted {
+            classes,
+            coef: coef.into_dimensionality().expect("two dimensions"),
+            intercept: intercept.into_dimensionality().expect("one dimension"),
+            n_iter,
+            n_features_in,
+            float32: coef_dtype == FloatDtype::Float32,
+        });
+        Ok(model)
     }
 
     fn fitted(&self) -> Result<&LogisticFitted<T>> {

@@ -3,7 +3,7 @@
 This crate is the core of ferrikit, a reimplementation of scikit-learn in Rust whose
 results are checked against scikit-learn 1.9.1.
 
-It contains the estimator contract of `sklearn.base`, the errors and warnings of `sklearn.exceptions`, parameters, tags, dense input validation and target types of `sklearn.utils`, and a `RandomState` that reproduces the random streams of NumPy.
+It contains the estimator contract of `sklearn.base`, the errors and warnings of `sklearn.exceptions`, parameters, tags, dense input validation and target types of `sklearn.utils`, a `RandomState` that reproduces the random streams of NumPy, and the model files that load estimators fitted with scikit-learn.
 
 Most users should depend on the [`ferrikit`](https://crates.io/crates/ferrikit)
 crate, which re-exports this one under the module paths of scikit-learn.

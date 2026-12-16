@@ -21,7 +21,9 @@ ferrikit-metrics.workspace = true
 ferrikit-preprocessing.workspace = true
 
 [dev-dependencies]
+ferrikit-testing.workspace = true
 ndarray.workspace = true
+serde_json.workspace = true
 
 [lints]
 workspace = true

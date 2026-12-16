@@ -140,6 +140,38 @@ assert_eq!(scaler.inverse_transform(scaled.view()).unwrap(), x);
 
 The same code runs as a test in `crates/ferrikit/tests/module_paths.rs`.
 
+## Loading models fitted with scikit-learn
+
+A model trained in Python can predict in Rust. Export it with
+[`python/ferrikit_export.py`](python/ferrikit_export.py), a single file that
+needs only NumPy and scikit-learn:
+
+```python
+from ferrikit_export import export
+
+export(fitted_model, "model.json")
+```
+
+Then load it with the `from_model_file` constructor of the estimator:
+
+```rust,ignore
+use ferrikit::base::Predict;
+use ferrikit::linear_model::LogisticRegression;
+use ferrikit::model_file::ModelFile;
+
+let file = ModelFile::read("model.json")?;
+let model = LogisticRegression::<i64>::from_model_file(&file)?;
+let labels = model.predict(x.view())?;
+```
+
+The file is JSON with the parameters and fitted attributes of the model. It
+holds no code, so unlike a pickle it is safe to load. `StandardScaler` and
+`LogisticRegression` can be loaded, whatever the solver used for fitting.
+The tests export models fitted with scikit-learn 1.9.1, load them and check
+that ferrikit gives the same outputs; loading a model fitted with another
+version warns. This is a ferrikit extension, with no counterpart in
+scikit-learn.
+
 ## Building and testing
 
 ```sh
@@ -158,6 +190,10 @@ cargo test --workspace --all-targets --locked
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
+- Model files can be loaded for `StandardScaler` and `LogisticRegression`
+  only, and ferrikit cannot write them yet. They do not keep
+  `feature_names_in_`: the columns of the data must be in the order used
+  for fitting.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.
