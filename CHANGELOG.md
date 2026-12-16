@@ -8,6 +8,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
+Models fitted with scikit-learn can be loaded: a `StandardScaler` or a
+`LogisticRegression` trained in Python predicts in Rust with the outputs of
+scikit-learn. The library is built for WebAssembly in the CI.
+
 ### Added
 
 - Model files: `python/ferrikit_export.py` exports a fitted scikit-learn

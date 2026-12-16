@@ -235,6 +235,24 @@ cargo test --workspace --doc --locked
 
 ## Versions
 
+### 0.6.0
+
+Train in Python, predict in Rust.
+
+- Model files: `python/ferrikit_export.py` exports a fitted
+  `StandardScaler` or `LogisticRegression`, and `from_model_file` loads it
+  in ferrikit. The file is JSON and holds no code. Models fitted with the
+  `lbfgs`, `newton-cholesky`, `liblinear` and `saga` solvers are tested to
+  give the outputs of scikit-learn.
+- The library is built for `wasm32-wasip1` and `wasm32-unknown-unknown` in
+  the CI; the tests do not run there yet.
+- The readme says what ferrikit is for, and the API documentation has
+  examples that run as tests.
+- Fix: `StandardScaler.partial_fit` after a weighted fit continues from the
+  sample count as scikit-learn casts it.
+
+No breaking changes.
+
 ### 0.5.1
 
 The first version published on crates.io, with the code of 0.5.0.
