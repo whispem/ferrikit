@@ -161,7 +161,7 @@ impl StandardScaler {
             Some(previous) => (
                 previous.mean.clone().unwrap_or_else(|| zeros.clone()),
                 previous.var.clone(),
-                previous.n_samples_seen.clone(),
+                continued_count(&previous.n_samples_seen, sample_weight.is_some(), F::DTYPE),
             ),
             None => (
                 zeros.clone(),
@@ -234,6 +234,24 @@ fn is_constant_feature(var: f64, mean: f64, n_samples: f64) -> bool {
     let eps = f64::EPSILON;
     let mean_term = n_samples * mean * eps;
     var <= n_samples * eps * var + mean_term * mean_term
+}
+
+/// The count that a further `partial_fit` starts from. scikit-learn stores
+/// a count shared by every feature as a scalar and, before updating it,
+/// repeats it per feature with the dtype of the new counts: `int64` without
+/// sample weights, which truncates a sum of weights, and the dtype of `X`
+/// with them.
+fn continued_count(counts: &Array1<f64>, weighted: bool, dtype: &str) -> Array1<f64> {
+    let uniform = counts.iter().all(|c| Some(c) == counts.first());
+    if !uniform {
+        counts.clone()
+    } else if !weighted {
+        counts.mapv(f64::trunc)
+    } else if dtype == "float32" {
+        counts.mapv(|c| f64::from(c as f32))
+    } else {
+        counts.clone()
+    }
 }
 
 fn require<'a>(value: &'a Option<Array1<f64>>, attribute: &str) -> Result<&'a Array1<f64>> {

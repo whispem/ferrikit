@@ -130,6 +130,11 @@ def scenarios():
         scenario("partial_no_std", {"with_std": False}, [("partial_fit", batch_a, None), ("partial_fit", batch_b, None)]),
         scenario("partial_identity", {"with_mean": False, "with_std": False}, [("partial_fit", batch_a, None), ("partial_fit", batch_b, array([0.5, 1.5]))]),
         scenario("refit_resets", {}, [("partial_fit", batch_a, None), ("fit", batch_b, None)]),
+        # A shared count is repeated per feature with the dtype of the new
+        # counts: int64 truncates a sum of weights, float32 rounds it.
+        scenario("partial_weighted_then_unweighted", {}, [("fit", x, array([0.3, 1.0, 2.5, 0.45])), ("partial_fit", x, None), ("transform", x, None)]),
+        scenario("partial_weighted_float32", {}, [("fit", x, array([0.3, 1.0, 2.5, 0.4])), ("partial_fit", x.astype("float32"), array([0.1, 0.2, 0.3, 0.4], "float32")), ("transform", x, None)]),
+        scenario("partial_per_feature_counts", {}, [("fit", x_nan, array([0.3, 1.0, 2.5, 0.45])), ("partial_fit", x, None), ("transform", x, None)]),
         scenario("all_nan_column", {}, [("fit", all_nan_column, None), ("transform", all_nan_column, None)]),
         scenario("float32", {}, [("fit", x.astype("float32"), None), ("transform", x.astype("float32"), None), ("inverse_transform", x.astype("float32"), None)]),
         scenario("float32_weighted", {}, [("fit", x.astype("float32"), array([0.1, 0.2, 0.3, 0.4], "float32")), ("transform", x.astype("float32"), None)]),

@@ -8,6 +8,13 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- `StandardScaler.partial_fit` after a fit whose sample count is shared by
+  every feature starts, as scikit-learn, from that count cast to the dtype
+  of the new counts: `int64` without sample weights, which truncates a sum
+  of weights, and the dtype of `X` with them.
+
 ## [0.5.1] - 2026-12-15
 
 The first version published on crates.io. The code is that of 0.5.0.
