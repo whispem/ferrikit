@@ -18,6 +18,8 @@ and this project adheres to
   dependencies. Loading checks that the attributes are consistent with the
   parameters, and warns when the model was fitted with another version of
   scikit-learn than 1.9.1.
+- A `wasm` job in the CI, which builds the library for `wasm32-wasip1` and
+  `wasm32-unknown-unknown`. The tests do not run on these targets.
 - A `Documentation examples` step in the CI, which runs the examples of
   the API documentation; `--all-targets` leaves them out.
 - `tools/oracle/model_files.py` and a test that load exported models and

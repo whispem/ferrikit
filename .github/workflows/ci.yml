@@ -37,6 +37,25 @@ jobs:
       - name: Package
         run: cargo package --workspace --exclude ferrikit-testing --locked
 
+  # The library compiles to WebAssembly. Its tests do not run there: some
+  # catch panics, which abort on these targets.
+  wasm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the pinned toolchain and the WebAssembly targets
+        run: |
+          rustup toolchain install
+          rustup target add wasm32-unknown-unknown wasm32-wasip1
+      - name: Build for WASI
+        run: cargo build --workspace --exclude ferrikit-testing --locked --target wasm32-wasip1
+      # getrandom needs a backend on wasm32-unknown-unknown, which the
+      # application chooses; "unsupported" only lets the library compile.
+      - name: Build for wasm32-unknown-unknown
+        env:
+          RUSTFLAGS: --cfg getrandom_backend="unsupported"
+        run: cargo build --workspace --exclude ferrikit-testing --locked --target wasm32-unknown-unknown
+
   reference:
     runs-on: ubuntu-24.04
     steps:

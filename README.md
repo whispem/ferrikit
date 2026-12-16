@@ -148,6 +148,21 @@ assert_eq!(scaler.inverse_transform(scaled.view()).unwrap(), x);
 
 The same code runs as a test in `crates/ferrikit/tests/module_paths.rs`.
 
+## WebAssembly
+
+ferrikit is pure Rust, so it compiles to WebAssembly: the CI builds it for
+`wasm32-wasip1` and `wasm32-unknown-unknown`. Its tests do not run on these
+targets yet, because some of them catch panics, which abort there.
+
+On `wasm32-unknown-unknown`, the `getrandom` crate, used to seed an unseeded
+`RandomState`, needs a source of randomness chosen by the application. For a
+web page or Node.js, enable its `wasm_js` feature in the application:
+
+```toml
+[dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
+```
+
 ## Loading models fitted with scikit-learn
 
 A model trained in Python can predict in Rust. Export it with
@@ -203,6 +218,8 @@ cargo test --workspace --doc --locked
   only, and ferrikit cannot write them yet. They do not keep
   `feature_names_in_`: the columns of the data must be in the order used
   for fitting.
+- The tests do not run on WebAssembly targets; the CI only builds the
+  library for them.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.
