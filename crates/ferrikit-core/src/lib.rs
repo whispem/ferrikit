@@ -1,14 +1,16 @@
 //! Core abstractions of ferrikit.
 //!
 //! This crate holds the errors, warnings, estimator contract, parameters,
-//! tags, input validation, target types and NumPy-compatible random numbers
-//! shared by every ferrikit crate. It will also hold configuration. See
-//! `docs/architecture.md` in the repository.
+//! tags, input validation, target types, NumPy-compatible random numbers and
+//! model files shared by every ferrikit crate. It will also hold
+//! configuration. See `docs/architecture.md` in the repository.
 
 pub mod capability;
 pub mod data;
 pub mod error;
 pub mod estimator;
+mod json;
+pub mod model_file;
 pub mod multiclass;
 pub mod params;
 pub mod pyfmt;
