@@ -1,8 +1,69 @@
-//! ferrikit reimplements the public API of scikit-learn in Rust.
+//! ferrikit reimplements the public API of scikit-learn in Rust, with every
+//! result checked against scikit-learn 1.9.1.
 //!
-//! Modules follow the scikit-learn module names. The status of every
-//! scikit-learn symbol is listed in `docs/inventory/compatibility-matrix.md`
-//! in the repository.
+//! Modules follow the scikit-learn module names: [`linear_model`],
+//! [`preprocessing`], [`metrics`] and so on. The project is at an early
+//! stage; the status of every scikit-learn symbol is listed in the
+//! [compatibility matrix](https://github.com/whispem/ferrikit/blob/main/docs/inventory/compatibility-matrix.md).
+//!
+//! # Fitting and predicting
+//!
+//! Estimators have the parameters, defaults, errors and warnings of
+//! scikit-learn. Fitting and prediction are traits of [`base`].
+//!
+//! ```
+//! use ferrikit::base::{FitSupervised, Predict, PredictProba, Probabilities};
+//! use ferrikit::linear_model::LogisticRegression;
+//! use ndarray::array;
+//!
+//! # fn main() -> ferrikit::exceptions::Result<()> {
+//! let x = array![[0.0, 1.0], [1.0, 0.5], [2.0, 1.5], [3.0, 0.0], [4.0, 1.0]];
+//! let y = array![0_i64, 0, 1, 1, 1];
+//!
+//! let mut model = LogisticRegression::new().c(10.0);
+//! model.fit(x.view(), y.view().into_dyn())?;
+//!
+//! let labels = model.predict(x.view())?;
+//! assert_eq!(labels.iter().copied().collect::<Vec<i64>>(), vec![0, 0, 1, 1, 1]);
+//! let Probabilities::Single(proba) = model.predict_proba(x.view())? else {
+//!     unreachable!("one output");
+//! };
+//! assert_eq!(proba.shape(), &[5, 2]);
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! # Models fitted with scikit-learn
+//!
+//! A model fitted in Python and exported with `python/ferrikit_export.py`
+//! from the repository is loaded with the `from_model_file` constructor of
+//! its estimator; see [`model_file`]. The file is JSON and holds no code.
+//!
+//! ```
+//! use ferrikit::base::Transform;
+//! use ferrikit::model_file::ModelFile;
+//! use ferrikit::preprocessing::StandardScaler;
+//! use ndarray::array;
+//!
+//! # fn main() -> ferrikit::exceptions::Result<()> {
+//! // In Python: export(StandardScaler().fit([[1.0], [3.0]]), "scaler.json")
+//! let file = ModelFile::from_json(
+//!     r#"{"format": "ferrikit-sklearn-model", "format_version": 1,
+//!         "estimator": "StandardScaler", "sklearn_version": "1.9.1",
+//!         "params": {"copy": true, "with_mean": true, "with_std": true},
+//!         "attributes": {
+//!             "mean_": {"shape": [1], "dtype": "float64", "data": [2.0]},
+//!             "var_": {"shape": [1], "dtype": "float64", "data": [1.0]},
+//!             "scale_": {"shape": [1], "dtype": "float64", "data": [1.0]},
+//!             "n_samples_seen_": 2, "n_features_in_": 1}}"#,
+//! )?;
+//! let scaler = StandardScaler::from_model_file(&file)?;
+//! assert_eq!(scaler.transform(array![[1.0], [3.0]].view())?, array![[-1.0], [1.0]]);
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! With a file on disk, use [`model_file::ModelFile::read`].
 
 pub use ferrikit_core::SKLEARN_REFERENCE_VERSION;
 

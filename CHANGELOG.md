@@ -26,6 +26,14 @@ and this project adheres to
   float32 fits and the `lbfgs`, `newton-cholesky`, `liblinear` and `saga`
   solvers.
 
+### Changed
+
+- The readme explains what ferrikit is for: training in Python and
+  predicting in Rust with the same results, or matching a Python reference
+  from Rust. Speed is not the goal.
+- The documentation of the `ferrikit` crate shows how to fit, predict and
+  load a model fitted with scikit-learn, with examples that run as tests.
+
 ### Fixed
 
 - `StandardScaler.partial_fit` after a fit whose sample count is shared by

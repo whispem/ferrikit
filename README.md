@@ -16,10 +16,17 @@ runtime.
 
 ## Why ferrikit
 
-ferrikit is for code that has to give the results scikit-learn gives,
-without Python: a model prototyped in scikit-learn and served from a Rust
-program, a pipeline ported from Python, or a Rust tool whose numbers must
-match a Python reference.
+Train in Python, predict in Rust, and get the same results. Tuning and
+model selection stay in scikit-learn; the fitted model is
+[exported to a file](#loading-models-fitted-with-scikit-learn) and loaded
+by a Rust program, which can be a single binary on a small machine, with no
+Python runtime. Because ferrikit follows the numerical paths of
+scikit-learn and tests them, its predictions are those of scikit-learn, not
+an approximation of them.
+
+The same contract serves code that fits its models in Rust and must match a
+Python reference: a pipeline ported from Python, or a Rust tool whose
+numbers must agree with scikit-learn.
 
 - The parameters, defaults, attributes, errors and warnings are those of
   scikit-learn, down to the messages.
@@ -30,9 +37,10 @@ match a Python reference.
   explicit error instead of returning a different result.
 
 [linfa](https://github.com/rust-ml/linfa) is the established machine
-learning toolkit of Rust, with its own API and algorithms. ferrikit has a
-narrower contract: behaving as scikit-learn does, and proving it. There are
-no performance benchmarks yet.
+learning toolkit of Rust, with its own API and algorithms, and other crates
+follow the API of scikit-learn. ferrikit has a narrower contract: giving the
+results of scikit-learn, and proving it with tests. Speed is not the goal;
+there are no performance benchmarks yet.
 
 ## How results are verified
 
