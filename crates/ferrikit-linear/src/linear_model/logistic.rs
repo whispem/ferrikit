@@ -404,6 +404,7 @@ impl<T: Label> LogisticRegression<T> {
                 "n_iter_",
                 "n_features_in_",
             ],
+            &[],
         )?;
         let mut model = Self::new();
         file.apply_params(&mut model)?;

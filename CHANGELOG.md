@@ -8,6 +8,17 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `ModelFile::has` and `ModelFile::string`, for optional attributes such
+  as `rank_`, which `LinearRegression` leaves unset with `positive=True`,
+  and string attributes such as `solver_`.
+
+### Changed
+
+- Breaking: `ModelFile::expect` takes the optional attributes as a third
+  argument.
+
 ## [0.6.0] - 2026-12-16
 
 Models fitted with scikit-learn can be loaded: a `StandardScaler` or a

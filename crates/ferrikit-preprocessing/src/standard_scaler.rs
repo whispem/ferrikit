@@ -11,7 +11,7 @@ use ferrikit_core::{
 };
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, Axis};
 
-use crate::common::apply_per_feature;
+use crate::common::{apply_per_feature, model_vector};
 use crate::moments::{incremental_mean_and_var, sqrt_warning_on_invalid};
 
 const NAME: &str = "StandardScaler";
@@ -142,30 +142,14 @@ impl StandardScaler {
                 "n_samples_seen_",
                 "n_features_in_",
             ],
+            &[],
         )?;
         let mut scaler = Self::new();
         file.apply_params(&mut scaler)?;
         let n_features_in = file.usize("n_features_in_")?;
         let invalid =
             |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
-        let vector = |name: &str, present: bool| -> Result<Option<Array1<f64>>> {
-            if file.is_none(name)? {
-                if present {
-                    return Err(invalid(format!("`{name}` must not be None.")));
-                }
-                return Ok(None);
-            }
-            if !present {
-                return Err(invalid(format!("`{name}` must be None.")));
-            }
-            let (values, _) = file.float_array(name)?;
-            if values.shape() != [n_features_in] {
-                return Err(invalid(format!(
-                    "`{name}` must have the shape ({n_features_in},)."
-                )));
-            }
-            Ok(Some(values.into_dimensionality().expect("one dimension")))
-        };
+        let vector = |name: &str, present: bool| model_vector(file, name, n_features_in, present);
         let mean = vector("mean_", scaler.with_mean || scaler.with_std)?;
         let var = vector("var_", scaler.with_std)?;
         let scale = vector("scale_", scaler.with_std)?;

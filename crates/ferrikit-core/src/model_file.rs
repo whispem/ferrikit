@@ -214,12 +214,13 @@ impl ModelFile {
         &self.params
     }
 
-    /// Checks that the file holds an estimator named `name` whose attributes
-    /// are exactly `attributes`, for the `from_model_file` constructors.
+    /// Checks that the file holds an estimator named `name` with all the
+    /// `required` attributes, and no others than those and the `optional`
+    /// ones, for the `from_model_file` constructors.
     ///
     /// Warns with a [`Warning::User`] when the model was fitted with another
     /// version of scikit-learn than the one ferrikit is verified against.
-    pub fn expect(&self, name: &str, attributes: &[&str]) -> Result<()> {
+    pub fn expect(&self, name: &str, required: &[&str], optional: &[&str]) -> Result<()> {
         if self.estimator != name {
             return Err(invalid(format!(
                 "it holds a {}, not a {name}.",
@@ -227,14 +228,14 @@ impl ModelFile {
             )));
         }
         for (key, _) in &self.attributes {
-            if !attributes.contains(&key.as_str()) {
+            if !required.contains(&key.as_str()) && !optional.contains(&key.as_str()) {
                 return Err(invalid(format!(
                     "{name} has no supported attribute `{key}`."
                 )));
             }
         }
-        for key in attributes {
-            if !self.attributes.iter().any(|(k, _)| k == key) {
+        for key in required {
+            if !self.has(key) {
                 return Err(invalid(format!("the attribute `{key}` is missing.")));
             }
         }
@@ -278,6 +279,19 @@ impl ModelFile {
             .find(|(k, _)| k == name)
             .map(|(_, v)| v)
             .ok_or_else(|| invalid(format!("the attribute `{name}` is missing.")))
+    }
+
+    /// Whether the file has the attribute `name`, for optional attributes.
+    pub fn has(&self, name: &str) -> bool {
+        self.attributes.iter().any(|(k, _)| k == name)
+    }
+
+    /// The attribute `name` as a string, such as `solver_`.
+    pub fn string(&self, name: &str) -> Result<String> {
+        self.attribute(name)?
+            .as_str()
+            .map(str::to_owned)
+            .ok_or_else(|| invalid(format!("`{name}` must be a string.")))
     }
 
     /// Whether the attribute `name` is `null`, as `None` in Python.
@@ -493,7 +507,7 @@ mod tests {
                 "c": {"shape": [2], "dtype": "int64", "data": [-1, 4]},
                 "s": {"shape": [1], "dtype": "str", "data": ["a"]},
                 "bad": {"shape": [3], "dtype": "float64", "data": [1.0]},
-                "n": null, "k": 7}"#,
+                "n": null, "k": 7, "t": "svd"}"#,
         ))
         .unwrap();
         let (w, dtype) = file.float_array("w").unwrap();
@@ -513,30 +527,44 @@ mod tests {
         assert_eq!(file.numeric("k").unwrap().shape(), &[] as &[usize]);
         assert_eq!(file.numeric("c").unwrap().as_slice().unwrap(), &[-1.0, 4.0]);
         assert!(file.numeric("s").is_err());
+        assert_eq!(file.string("t").unwrap(), "svd");
+        assert!(file.string("k").is_err());
+        assert!(file.has("t"));
+        assert!(!file.has("missing"));
     }
 
     #[test]
     fn expect_checks_the_estimator_and_its_attributes() {
         let file = ModelFile::from_json(&document("{}", r#"{"a_": 1}"#)).unwrap();
-        assert!(file.expect("Thing", &["a_"]).is_ok());
-        let error = file.expect("Other", &["a_"]).unwrap_err().to_string();
+        assert!(file.expect("Thing", &["a_"], &[]).is_ok());
+        assert!(file.expect("Thing", &[], &["a_", "b_"]).is_ok());
+        let error = file.expect("Other", &["a_"], &[]).unwrap_err().to_string();
         assert!(error.contains("it holds a Thing, not a Other"), "{error}");
-        let error = file.expect("Thing", &[]).unwrap_err().to_string();
+        let error = file.expect("Thing", &[], &[]).unwrap_err().to_string();
         assert!(error.contains("no supported attribute `a_`"), "{error}");
-        let error = file.expect("Thing", &["a_", "b_"]).unwrap_err().to_string();
+        let error = file
+            .expect("Thing", &["a_", "b_"], &[])
+            .unwrap_err()
+            .to_string();
         assert!(error.contains("`b_` is missing"), "{error}");
     }
 
     #[test]
     fn warns_about_another_sklearn_version() {
         let text = document("{}", "{}");
-        let (result, warnings) =
-            crate::capture_warnings(|| ModelFile::from_json(&text).unwrap().expect("Thing", &[]));
+        let (result, warnings) = crate::capture_warnings(|| {
+            ModelFile::from_json(&text)
+                .unwrap()
+                .expect("Thing", &[], &[])
+        });
         assert!(result.is_ok());
         assert!(warnings.is_empty());
         let text = text.replace("1.9.1", "1.8.0");
-        let (result, warnings) =
-            crate::capture_warnings(|| ModelFile::from_json(&text).unwrap().expect("Thing", &[]));
+        let (result, warnings) = crate::capture_warnings(|| {
+            ModelFile::from_json(&text)
+                .unwrap()
+                .expect("Thing", &[], &[])
+        });
         assert!(result.is_ok());
         assert_eq!(
             warnings.iter().map(ToString::to_string).collect::<Vec<_>>(),

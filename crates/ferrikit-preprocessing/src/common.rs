@@ -167,6 +167,36 @@ pub(crate) fn format_range(range: (f64, f64)) -> String {
     range_param(range).to_string()
 }
 
+/// The per-feature attribute `name` of a model file: `None` when `present`
+/// is false, which the file must then hold as `null`, and an array of
+/// shape `(n_features,)` otherwise.
+pub(crate) fn model_vector(
+    file: &ferrikit_core::model_file::ModelFile,
+    name: &str,
+    n_features: usize,
+    present: bool,
+) -> ferrikit_core::Result<Option<Array1<f64>>> {
+    let invalid = |message: String| {
+        ferrikit_core::Error::invalid_input(format!("Invalid model file: {message}"))
+    };
+    if file.is_none(name)? {
+        if present {
+            return Err(invalid(format!("`{name}` must not be None.")));
+        }
+        return Ok(None);
+    }
+    if !present {
+        return Err(invalid(format!("`{name}` must be None.")));
+    }
+    let (values, _) = file.float_array(name)?;
+    if values.shape() != [n_features] {
+        return Err(invalid(format!(
+            "`{name}` must have the shape ({n_features},)."
+        )));
+    }
+    Ok(Some(values.into_dimensionality().expect("one dimension")))
+}
+
 #[cfg(test)]
 mod tests {
     use ndarray::array;
