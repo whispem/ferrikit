@@ -8,6 +8,9 @@
 use std::cmp::Ordering;
 use std::fmt;
 
+use ndarray::{Array2, ArrayView2};
+
+use crate::dynamic::{FeatureArray, Features};
 use crate::params::ParamValue;
 
 mod sealed {
@@ -34,6 +37,14 @@ pub trait Float:
 
     /// Converts to `f64` without loss.
     fn as_f64(self) -> f64;
+
+    /// The features `x` with their float type erased, for
+    /// [`crate::dynamic::DynEstimator`].
+    fn features(x: ArrayView2<'_, Self>) -> Features<'_>;
+
+    /// Features of either float type as `Self`, converted when their type
+    /// differs.
+    fn from_feature_array(x: FeatureArray) -> Array2<Self>;
 }
 
 impl Float for f32 {
@@ -44,6 +55,17 @@ impl Float for f32 {
     fn as_f64(self) -> f64 {
         f64::from(self)
     }
+
+    fn features(x: ArrayView2<'_, Self>) -> Features<'_> {
+        Features::F32(x)
+    }
+
+    fn from_feature_array(x: FeatureArray) -> Array2<Self> {
+        match x {
+            FeatureArray::F32(x) => x,
+            FeatureArray::F64(x) => x.mapv(|v| v as f32),
+        }
+    }
 }
 
 impl Float for f64 {
@@ -53,6 +75,17 @@ impl Float for f64 {
 
     fn as_f64(self) -> f64 {
         self
+    }
+
+    fn features(x: ArrayView2<'_, Self>) -> Features<'_> {
+        Features::F64(x)
+    }
+
+    fn from_feature_array(x: FeatureArray) -> Array2<Self> {
+        match x {
+            FeatureArray::F64(x) => x,
+            FeatureArray::F32(x) => x.mapv(f64::from),
+        }
     }
 }
 

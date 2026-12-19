@@ -1,11 +1,13 @@
 //! `sklearn.linear_model.LogisticRegression`.
 
+use ferrikit_core::dynamic::{DynEstimator, Features, FitParams, Output, Target, requires_y};
 use ferrikit_core::model_file::{FloatDtype, ModelFile};
 use ferrikit_core::multiclass::{TargetType, type_of_target};
 use ferrikit_core::validation::{
     CheckOptions, check_array, check_is_fitted, check_n_features, check_sample_weight, check_x_y,
     column_or_1d,
 };
+use ferrikit_core::with_features;
 use ferrikit_core::{
     Error, Estimator, FitSupervised, Float, Label, Param, ParamValue, Predict, PredictProba,
     Probabilities, Result, Score, Seed, Tags, Warning, pyfmt, warn,
@@ -1019,6 +1021,14 @@ impl<T: Label> LogisticRegression<T> {
 }
 
 impl<T: Label> Estimator for LogisticRegression<T> {
+    fn as_dyn(&self) -> Option<&dyn DynEstimator> {
+        Some(self)
+    }
+
+    fn as_dyn_mut(&mut self) -> Option<&mut dyn DynEstimator> {
+        Some(self)
+    }
+
     fn estimator_name(&self) -> &'static str {
         CLASSIFIER
     }
@@ -1251,6 +1261,68 @@ impl<F: Float, T: Label> Score<F, T> for LogisticRegression<T> {
         sample_weight: Option<ArrayView1<'_, f64>>,
     ) -> Result<f64> {
         classifier_score(self, x, y, sample_weight)
+    }
+}
+
+impl<T: Label> DynEstimator for LogisticRegression<T> {
+    fn dyn_fit(
+        &mut self,
+        x: Features<'_>,
+        y: Option<Target<'_>>,
+        params: &FitParams<'_>,
+    ) -> Result<()> {
+        let y = y.ok_or_else(|| requires_y(CLASSIFIER))?;
+        let y = y.labels::<T>(CLASSIFIER)?;
+        with_features!(x, |x| self.fit_with_sample_weight(
+            x,
+            y,
+            params.sample_weight
+        ))
+    }
+
+    fn dyn_predict(&self, x: Features<'_>, mut output: Output<'_>) -> Option<Result<()>> {
+        Some(with_features!(x, |x| {
+            Predict::<_, T>::predict(self, x).and_then(|labels| output.put(labels, CLASSIFIER))
+        }))
+    }
+
+    fn dyn_predict_proba(&self, x: Features<'_>) -> Option<Result<Probabilities>> {
+        Some(with_features!(x, |x| PredictProba::predict_proba(self, x)))
+    }
+
+    fn dyn_predict_log_proba(&self, x: Features<'_>) -> Option<Result<Probabilities>> {
+        Some(with_features!(x, |x| self
+            .predict_log_proba(x)
+            .map(Probabilities::Single)))
+    }
+
+    fn dyn_decision_function(&self, x: Features<'_>) -> Option<Result<ArrayD<f64>>> {
+        Some(with_features!(x, |x| self.decision_function(x)))
+    }
+
+    fn dyn_score(
+        &self,
+        x: Features<'_>,
+        y: Target<'_>,
+        sample_weight: Option<ArrayView1<'_, f64>>,
+    ) -> Option<Result<f64>> {
+        let score = || {
+            let y = y.labels::<T>(CLASSIFIER)?;
+            with_features!(x, |x| Score::score(self, x, y, sample_weight))
+        };
+        Some(score())
+    }
+
+    fn dyn_classes(&self, mut output: Output<'_>) -> Option<Result<()>> {
+        let mut classes = || {
+            let classes = ndarray::Array1::from(self.classes()?.to_vec()).into_dyn();
+            output.put(classes, CLASSIFIER)
+        };
+        Some(classes())
+    }
+
+    fn dyn_n_features_in(&self) -> Option<Result<usize>> {
+        Some(self.n_features_in())
     }
 }
 

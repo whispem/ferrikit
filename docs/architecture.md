@@ -29,7 +29,7 @@ created in advance.
 | Crate | scikit-learn modules |
 |---|---|
 | `ferrikit` | Facade. Re-exports every module under its scikit-learn name. |
-| `ferrikit-core` | `base`, `exceptions`, configuration, `utils` (validation, tags, multiclass utilities), random state, data types, model files (a ferrikit extension) |
+| `ferrikit-core` | `base`, `exceptions`, configuration, `utils` (validation, tags, multiclass utilities), random state, data types, model files and estimators called through trait objects (ferrikit extensions) |
 | `ferrikit-numeric` | Linear algebra adapters, optimisers (L-BFGS, coordinate descent, line search), special functions, statistics |
 | `ferrikit-metrics` | `metrics` |
 | `ferrikit-model-selection` | `model_selection` |

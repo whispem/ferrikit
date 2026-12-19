@@ -1,5 +1,9 @@
 //! `sklearn.linear_model.LinearRegression`.
 
+use ferrikit_core::dynamic::{
+    DynEstimator, Features, FitParams, FloatTarget, Output, Target, put_float_predictions,
+    requires_y,
+};
 use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{
     CheckOptions, SampleWeightOptions, check_is_fitted, check_sample_weight_with, check_x_y,
@@ -7,6 +11,7 @@ use ferrikit_core::validation::{
 use ferrikit_core::{
     Error, Estimator, FitSupervised, Float, Param, ParamValue, Predict, Result, Score, Tags, pyfmt,
 };
+use ferrikit_core::{with_features, with_float_target};
 use ferrikit_metrics::regressor_score;
 use ferrikit_numeric::linalg::lstsq;
 use ferrikit_numeric::optimize::nnls;
@@ -261,6 +266,14 @@ impl LinearRegression {
 }
 
 impl Estimator for LinearRegression {
+    fn as_dyn(&self) -> Option<&dyn DynEstimator> {
+        Some(self)
+    }
+
+    fn as_dyn_mut(&mut self) -> Option<&mut dyn DynEstimator> {
+        Some(self)
+    }
+
     fn estimator_name(&self) -> &'static str {
         REGRESSOR
     }
@@ -358,6 +371,49 @@ impl<F: Float, T: Float> Score<F, T> for LinearRegression {
         sample_weight: Option<ArrayView1<'_, f64>>,
     ) -> Result<f64> {
         regressor_score(self, x, y, sample_weight)
+    }
+}
+
+impl DynEstimator for LinearRegression {
+    fn dyn_fit(
+        &mut self,
+        x: Features<'_>,
+        y: Option<Target<'_>>,
+        params: &FitParams<'_>,
+    ) -> Result<()> {
+        let y = y.ok_or_else(|| requires_y(REGRESSOR))?;
+        let y = FloatTarget::of(y, REGRESSOR)?;
+        with_features!(x, |x| with_float_target!(y, |y| {
+            self.fit_with_sample_weight(x, y, params.sample_weight)
+        }))
+    }
+
+    fn dyn_predict(&self, x: Features<'_>, mut output: Output<'_>) -> Option<Result<()>> {
+        Some(with_features!(x, |x| put_float_predictions(
+            &mut output,
+            REGRESSOR,
+            || Predict::<_, f64>::predict(self, x),
+            || Predict::<_, f32>::predict(self, x),
+        )))
+    }
+
+    fn dyn_score(
+        &self,
+        x: Features<'_>,
+        y: Target<'_>,
+        sample_weight: Option<ArrayView1<'_, f64>>,
+    ) -> Option<Result<f64>> {
+        let score = || {
+            let y = FloatTarget::of(y, REGRESSOR)?;
+            with_features!(x, |x| with_float_target!(y, |y| {
+                Score::score(self, x, y, sample_weight)
+            }))
+        };
+        Some(score())
+    }
+
+    fn dyn_n_features_in(&self) -> Option<Result<usize>> {
+        Some(self.n_features_in())
     }
 }
 

@@ -74,6 +74,11 @@ pub mod base {
         ParamValue, PartialFit, Predict, PredictProba, Probabilities, Score, Transform, clone,
         is_classifier, is_clusterer, is_outlier_detector, is_regressor,
     };
+
+    /// Estimators called through trait objects, for meta-estimators. This
+    /// module is a ferrikit extension; scikit-learn needs no counterpart, as
+    /// Python is dynamically typed.
+    pub use ferrikit_core::dynamic;
 }
 
 /// Errors and warnings, as `sklearn.exceptions`.

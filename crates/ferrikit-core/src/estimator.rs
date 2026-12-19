@@ -2,6 +2,7 @@
 
 use std::fmt;
 
+use crate::dynamic::DynEstimator;
 use crate::error::{Error, Result};
 use crate::params::{Param, ParamValue};
 use crate::pyfmt;
@@ -44,6 +45,17 @@ pub trait Estimator: fmt::Debug + Send + Sync + 'static {
     /// Returns a new estimator with the same parameters and no fitted state,
     /// as `sklearn.base.clone`. Nested estimators are cloned too.
     fn clone_unfitted(&self) -> Box<dyn Estimator>;
+
+    /// The methods of the estimator with erased types, for meta-estimators
+    /// such as `Pipeline`. `None` for estimators that do not provide them.
+    fn as_dyn(&self) -> Option<&dyn DynEstimator> {
+        None
+    }
+
+    /// Mutable access to the methods of [`Estimator::as_dyn`].
+    fn as_dyn_mut(&mut self) -> Option<&mut dyn DynEstimator> {
+        None
+    }
 
     /// Tags of the estimator, as `__sklearn_tags__`.
     fn tags(&self) -> Tags {

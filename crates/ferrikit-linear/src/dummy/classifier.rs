@@ -2,7 +2,9 @@
 
 use std::cmp::Ordering;
 
+use ferrikit_core::dynamic::{DynEstimator, Features, FitParams, Output, Target};
 use ferrikit_core::validation::{check_consistent_length, check_is_fitted, check_sample_weight};
+use ferrikit_core::with_features;
 use ferrikit_core::{
     Error, Estimator, FitSupervised, Float, Label, Param, ParamValue, Predict, PredictProba,
     Probabilities, Result, Score, Seed, Tags, Warning, check_random_state, pyfmt, warn,
@@ -355,6 +357,14 @@ impl<T: Label> DummyClassifier<T> {
 }
 
 impl<T: Label> Estimator for DummyClassifier<T> {
+    fn as_dyn(&self) -> Option<&dyn DynEstimator> {
+        Some(self)
+    }
+
+    fn as_dyn_mut(&mut self) -> Option<&mut dyn DynEstimator> {
+        Some(self)
+    }
+
     fn estimator_name(&self) -> &'static str {
         CLASSIFIER
     }
@@ -557,6 +567,75 @@ impl<F: Float, T: Label> Score<F, T> for DummyClassifier<T> {
         sample_weight: Option<ArrayView1<'_, f64>>,
     ) -> Result<f64> {
         classifier_score(self, x, y, sample_weight)
+    }
+}
+
+impl<T: Label> DynEstimator for DummyClassifier<T> {
+    fn dyn_fit(
+        &mut self,
+        x: Features<'_>,
+        y: Option<Target<'_>>,
+        params: &FitParams<'_>,
+    ) -> Result<()> {
+        let y = y.ok_or_else(|| {
+            Error::invalid_input(format!(
+                "Found input variables with inconsistent numbers of samples: [{}, 1]",
+                x.nrows()
+            ))
+        })?;
+        let y = y.labels::<T>(CLASSIFIER)?;
+        with_features!(x, |x| self.fit_with_sample_weight(
+            x,
+            y,
+            params.sample_weight
+        ))
+    }
+
+    fn dyn_predict(&self, x: Features<'_>, mut output: Output<'_>) -> Option<Result<()>> {
+        Some(with_features!(x, |x| {
+            Predict::<_, T>::predict(self, x).and_then(|labels| output.put(labels, CLASSIFIER))
+        }))
+    }
+
+    fn dyn_predict_proba(&self, x: Features<'_>) -> Option<Result<Probabilities>> {
+        Some(with_features!(x, |x| PredictProba::predict_proba(self, x)))
+    }
+
+    fn dyn_predict_log_proba(&self, x: Features<'_>) -> Option<Result<Probabilities>> {
+        Some(with_features!(x, |x| self.predict_log_proba(x)))
+    }
+
+    fn dyn_score(
+        &self,
+        x: Features<'_>,
+        y: Target<'_>,
+        sample_weight: Option<ArrayView1<'_, f64>>,
+    ) -> Option<Result<f64>> {
+        let score = || {
+            let y = y.labels::<T>(CLASSIFIER)?;
+            with_features!(x, |x| Score::score(self, x, y, sample_weight))
+        };
+        Some(score())
+    }
+
+    fn dyn_classes(&self, mut output: Output<'_>) -> Option<Result<()>> {
+        let mut classes = || {
+            let classes = self.classes()?;
+            match classes {
+                [classes] => output.put(
+                    ndarray::Array1::from(classes.clone()).into_dyn(),
+                    CLASSIFIER,
+                ),
+                _ => Err(Error::unsupported(
+                    "classes_ of a multi-output DummyClassifier through a meta-estimator",
+                )),
+            }
+        };
+        Some(classes())
+    }
+
+    fn dyn_n_features_in(&self) -> Option<Result<usize>> {
+        Some(self.n_features_in())
     }
 }
 

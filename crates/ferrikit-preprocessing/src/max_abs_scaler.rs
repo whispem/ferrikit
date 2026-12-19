@@ -1,5 +1,6 @@
 //! `sklearn.preprocessing.MaxAbsScaler`.
 
+use ferrikit_core::dynamic::{DynEstimator, FeatureArray, Features, FitParams, Target};
 use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
@@ -9,6 +10,7 @@ use ferrikit_core::{
     Error, Estimator, FeatureNamesOut, Fit, Float, InverseTransform, Param, ParamValue, PartialFit,
     Result, Tags, Transform,
 };
+use ferrikit_core::{transform_features, with_features};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2};
 
 use crate::common::{
@@ -158,6 +160,14 @@ impl MaxAbsScaler {
 }
 
 impl Estimator for MaxAbsScaler {
+    fn as_dyn(&self) -> Option<&dyn DynEstimator> {
+        Some(self)
+    }
+
+    fn as_dyn_mut(&mut self) -> Option<&mut dyn DynEstimator> {
+        Some(self)
+    }
+
     fn estimator_name(&self) -> &'static str {
         NAME
     }
@@ -245,6 +255,33 @@ impl FeatureNamesOut for MaxAbsScaler {
     fn get_feature_names_out(&self, input_features: Option<&[String]>) -> Result<Vec<String>> {
         check_is_fitted(self, None)?;
         check_feature_names_in(self.fitted()?.n_features_in, input_features)
+    }
+}
+
+impl DynEstimator for MaxAbsScaler {
+    fn dyn_fit(
+        &mut self,
+        x: Features<'_>,
+        y: Option<Target<'_>>,
+        params: &FitParams<'_>,
+    ) -> Result<()> {
+        let _ = y;
+        params.reject_sample_weight(NAME)?;
+        with_features!(x, |x| Fit::fit(self, x))
+    }
+
+    fn dyn_transform(&self, x: Features<'_>) -> Option<Result<FeatureArray>> {
+        Some(transform_features!(x, |x| Transform::transform(self, x)))
+    }
+
+    fn dyn_inverse_transform(&self, x: Features<'_>) -> Option<Result<FeatureArray>> {
+        Some(transform_features!(x, |x| {
+            InverseTransform::inverse_transform(self, x)
+        }))
+    }
+
+    fn dyn_n_features_in(&self) -> Option<Result<usize>> {
+        Some(self.n_features_in())
     }
 }
 

@@ -18,6 +18,13 @@ and this project adheres to
 - `ModelFile::has` and `ModelFile::string`, for optional attributes such
   as `rank_`, which `LinearRegression` leaves unset with `positive=True`,
   and string attributes such as `solver_`.
+- `ferrikit::base::dynamic`: the methods of an estimator with erased types,
+  through `Estimator::as_dyn` and `Estimator::as_dyn_mut`, so that
+  meta-estimators such as `Pipeline` can call the estimators they hold as
+  `Box<dyn Estimator>`. Every estimator of ferrikit provides it, with the
+  methods that `hasattr` finds on the same fitted scikit-learn estimator,
+  the errors of scikit-learn for a missing target or an unexpected
+  `sample_weight`, and an `InvalidType` error for labels of another type.
 - The model file test covers 59 models: 22 scalers, 18 logistic
   regressions, 8 linear regressions and 11 ridge regressions, including
   float32 fits, rank-deficient features, one or two targets, and

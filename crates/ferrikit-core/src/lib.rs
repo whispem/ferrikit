@@ -7,6 +7,7 @@
 
 pub mod capability;
 pub mod data;
+pub mod dynamic;
 pub mod error;
 pub mod estimator;
 mod json;
