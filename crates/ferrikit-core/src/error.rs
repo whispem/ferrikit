@@ -80,6 +80,15 @@ pub enum Error {
         message: String,
     },
 
+    /// A key is missing, such as the name of a step of a pipeline.
+    ///
+    /// Corresponds to `KeyError`, whose message is the quoted key.
+    #[error("{message}")]
+    Key {
+        /// Full error message.
+        message: String,
+    },
+
     /// A division by zero in a normalisation, such as weights that sum to
     /// zero.
     ///
@@ -186,6 +195,13 @@ impl Error {
         }
     }
 
+    /// Builds a [`Error::Key`] error.
+    pub fn key(message: impl Into<String>) -> Self {
+        Self::Key {
+            message: message.into(),
+        }
+    }
+
     /// Builds a [`Error::ZeroDivision`] error.
     pub fn zero_division(message: impl Into<String>) -> Self {
         Self::ZeroDivision {
@@ -235,6 +251,7 @@ impl Error {
             Self::Attribute { .. } => Some("AttributeError"),
             Self::Overflow { .. } => Some("OverflowError"),
             Self::Index { .. } => Some("IndexError"),
+            Self::Key { .. } => Some("KeyError"),
             Self::ZeroDivision { .. } => Some("ZeroDivisionError"),
             Self::NotImplemented { .. } => Some("NotImplementedError"),
             Self::LinAlg { .. } => Some("LinAlgError"),
@@ -304,6 +321,7 @@ mod tests {
             (Error::attribute("m"), "AttributeError"),
             (Error::overflow("m"), "OverflowError"),
             (Error::index("m"), "IndexError"),
+            (Error::key("m"), "KeyError"),
             (Error::zero_division("m"), "ZeroDivisionError"),
             (Error::not_implemented("m"), "NotImplementedError"),
             (Error::lin_alg("m"), "LinAlgError"),

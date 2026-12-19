@@ -57,6 +57,31 @@ pub trait Estimator: fmt::Debug + Send + Sync + 'static {
         None
     }
 
+    /// Module of the scikit-learn class, such as
+    /// `"sklearn.preprocessing._data"`, for the messages that print
+    /// `type(estimator)`. `None` for estimators without a scikit-learn
+    /// counterpart.
+    fn python_module(&self) -> Option<&'static str> {
+        None
+    }
+
+    /// `type(estimator)` as Python prints it, such as
+    /// `<class 'sklearn.preprocessing._data.StandardScaler'>`.
+    fn python_type(&self) -> String {
+        match self.python_module() {
+            Some(module) => format!("<class '{module}.{}'>", self.estimator_name()),
+            None => format!("<class '{}'>", self.estimator_name()),
+        }
+    }
+
+    /// A copy of the estimator with its fitted state, or `None` when the
+    /// estimator does not provide one. [`Estimator::clone_unfitted`] is the
+    /// counterpart of `sklearn.base.clone`; this one is for meta-estimators
+    /// that copy fitted steps, such as a slice of a `Pipeline`.
+    fn clone_fitted(&self) -> Option<Box<dyn Estimator>> {
+        None
+    }
+
     /// Tags of the estimator, as `__sklearn_tags__`.
     fn tags(&self) -> Tags {
         Tags::base()

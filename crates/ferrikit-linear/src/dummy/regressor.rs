@@ -325,6 +325,14 @@ impl DummyRegressor {
 }
 
 impl Estimator for DummyRegressor {
+    fn python_module(&self) -> Option<&'static str> {
+        Some("sklearn.dummy")
+    }
+
+    fn clone_fitted(&self) -> Option<Box<dyn Estimator>> {
+        Some(Box::new(self.clone()))
+    }
+
     fn as_dyn(&self) -> Option<&dyn DynEstimator> {
         Some(self)
     }

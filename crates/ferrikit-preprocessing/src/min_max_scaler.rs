@@ -233,6 +233,14 @@ impl MinMaxScaler {
 }
 
 impl Estimator for MinMaxScaler {
+    fn python_module(&self) -> Option<&'static str> {
+        Some("sklearn.preprocessing._data")
+    }
+
+    fn clone_fitted(&self) -> Option<Box<dyn Estimator>> {
+        Some(Box::new(self.clone()))
+    }
+
     fn as_dyn(&self) -> Option<&dyn DynEstimator> {
         Some(self)
     }

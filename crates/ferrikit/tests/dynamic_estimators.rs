@@ -416,3 +416,60 @@ fn supervised_estimators_require_a_target() {
         assert_eq!(error.to_string(), message);
     }
 }
+
+#[test]
+fn has_method_agrees_with_the_methods() {
+    use ferrikit::base::dynamic::Method;
+    let all = [
+        Method::Transform,
+        Method::InverseTransform,
+        Method::Predict,
+        Method::PredictProba,
+        Method::PredictLogProba,
+        Method::DecisionFunction,
+        Method::Score,
+        Method::Classes,
+        Method::NFeaturesIn,
+    ];
+    let y = labels();
+    let estimators: [Box<dyn Estimator>; 4] = [
+        Box::new(StandardScaler::new()),
+        Box::new(Ridge::new()),
+        Box::new(LogisticRegression::<i64>::new()),
+        Box::new(DummyClassifier::<i64>::new()),
+    ];
+    for estimator in estimators {
+        let dynamic = estimator.as_dyn().unwrap();
+        let named: Vec<&str> = all
+            .iter()
+            .filter(|m| dynamic.has_method(**m))
+            .map(|m| m.name())
+            .collect();
+        assert_eq!(named, methods(estimator.as_ref(), Target::new(&y)));
+    }
+}
+
+#[test]
+fn fitted_copies_keep_the_fitted_state() {
+    let mut scaler = StandardScaler::new();
+    scaler.fit(x().view()).unwrap();
+    let copy = scaler.clone_fitted().unwrap();
+    assert!(copy.is_fitted());
+    assert!(!scaler.clone_unfitted().is_fitted());
+    assert_eq!(
+        copy.python_type(),
+        "<class 'sklearn.preprocessing._data.StandardScaler'>"
+    );
+    assert_eq!(
+        LogisticRegression::<i64>::new().python_type(),
+        "<class 'sklearn.linear_model._logistic.LogisticRegression'>"
+    );
+}
+
+#[test]
+fn features_reborrow_with_a_shorter_lifetime() {
+    let x = x();
+    let features = Features::F64(x.view());
+    assert_eq!(features.reborrow().ncols(), 2);
+    assert_eq!(features.reborrow().nrows(), 6);
+}

@@ -266,6 +266,14 @@ impl LinearRegression {
 }
 
 impl Estimator for LinearRegression {
+    fn python_module(&self) -> Option<&'static str> {
+        Some("sklearn.linear_model._base")
+    }
+
+    fn clone_fitted(&self) -> Option<Box<dyn Estimator>> {
+        Some(Box::new(self.clone()))
+    }
+
     fn as_dyn(&self) -> Option<&dyn DynEstimator> {
         Some(self)
     }

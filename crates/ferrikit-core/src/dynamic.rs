@@ -30,6 +30,15 @@ pub enum Features<'a> {
 }
 
 impl Features<'_> {
+    /// The same features with a shorter lifetime, as `ArrayView` is not
+    /// covariant.
+    pub fn reborrow(&self) -> Features<'_> {
+        match self {
+            Self::F64(x) => Features::F64(x.view()),
+            Self::F32(x) => Features::F32(x.view()),
+        }
+    }
+
     /// Number of samples.
     pub fn nrows(&self) -> usize {
         match self {
@@ -228,6 +237,46 @@ pub fn sample_weight_as<F: Float>(params: &FitParams<'_>) -> Option<ndarray::Arr
     params.sample_weight.map(|w| w.mapv(F::from_f64))
 }
 
+/// A method that a [`DynEstimator`] may have, for [`DynEstimator::has_method`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Method {
+    /// `transform`.
+    Transform,
+    /// `inverse_transform`.
+    InverseTransform,
+    /// `predict`.
+    Predict,
+    /// `predict_proba`.
+    PredictProba,
+    /// `predict_log_proba`.
+    PredictLogProba,
+    /// `decision_function`.
+    DecisionFunction,
+    /// `score`.
+    Score,
+    /// `classes_`.
+    Classes,
+    /// `n_features_in_`.
+    NFeaturesIn,
+}
+
+impl Method {
+    /// The name of the method in scikit-learn.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Transform => "transform",
+            Self::InverseTransform => "inverse_transform",
+            Self::Predict => "predict",
+            Self::PredictProba => "predict_proba",
+            Self::PredictLogProba => "predict_log_proba",
+            Self::DecisionFunction => "decision_function",
+            Self::Score => "score",
+            Self::Classes => "classes_",
+            Self::NFeaturesIn => "n_features_in_",
+        }
+    }
+}
+
 /// The methods of an estimator with erased types. Every method but
 /// [`DynEstimator::dyn_fit`] returns `None` when the estimator does not
 /// have it.
@@ -289,6 +338,29 @@ pub trait DynEstimator: Estimator {
     /// `n_features_in_`.
     fn dyn_n_features_in(&self) -> Option<Result<usize>> {
         None
+    }
+
+    /// Whether the estimator has `method`, as `hasattr` in Python.
+    ///
+    /// The default calls the method on empty data and checks whether it
+    /// returns `Some`; the methods take `&self`, so the call changes
+    /// nothing.
+    fn has_method(&self, method: Method) -> bool {
+        let x = Array2::<f64>::zeros((0, 0));
+        let x = Features::F64(x.view());
+        let y = ArrayD::<f64>::zeros(ndarray::IxDyn(&[0]));
+        let mut slot: Option<ArrayD<f64>> = None;
+        match method {
+            Method::Transform => self.dyn_transform(x).is_some(),
+            Method::InverseTransform => self.dyn_inverse_transform(x).is_some(),
+            Method::Predict => self.dyn_predict(x, Output::new(&mut slot)).is_some(),
+            Method::PredictProba => self.dyn_predict_proba(x).is_some(),
+            Method::PredictLogProba => self.dyn_predict_log_proba(x).is_some(),
+            Method::DecisionFunction => self.dyn_decision_function(x).is_some(),
+            Method::Score => self.dyn_score(x, Target::new(&y), None).is_some(),
+            Method::Classes => self.dyn_classes(Output::new(&mut slot)).is_some(),
+            Method::NFeaturesIn => self.dyn_n_features_in().is_some(),
+        }
     }
 }
 

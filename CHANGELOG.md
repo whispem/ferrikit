@@ -18,6 +18,9 @@ and this project adheres to
 - `ModelFile::has` and `ModelFile::string`, for optional attributes such
   as `rank_`, which `LinearRegression` leaves unset with `positive=True`,
   and string attributes such as `solver_`.
+- `Error::Key`, for `KeyError`; `Estimator::python_module`,
+  `Estimator::python_type` and `Estimator::clone_fitted`;
+  `DynEstimator::has_method` and `Features::reborrow`.
 - `ferrikit::base::dynamic`: the methods of an estimator with erased types,
   through `Estimator::as_dyn` and `Estimator::as_dyn_mut`, so that
   meta-estimators such as `Pipeline` can call the estimators they hold as

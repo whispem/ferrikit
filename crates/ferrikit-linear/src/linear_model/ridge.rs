@@ -542,6 +542,14 @@ fn solve_svd(x: &Array2<f64>, y: &Array2<f64>, alphas: &[f64]) -> Result<Array2<
 }
 
 impl Estimator for Ridge {
+    fn python_module(&self) -> Option<&'static str> {
+        Some("sklearn.linear_model._ridge")
+    }
+
+    fn clone_fitted(&self) -> Option<Box<dyn Estimator>> {
+        Some(Box::new(self.clone()))
+    }
+
     fn as_dyn(&self) -> Option<&dyn DynEstimator> {
         Some(self)
     }

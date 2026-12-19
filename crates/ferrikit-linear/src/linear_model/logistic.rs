@@ -1025,6 +1025,14 @@ impl<T: Label> LogisticRegression<T> {
 }
 
 impl<T: Label> Estimator for LogisticRegression<T> {
+    fn python_module(&self) -> Option<&'static str> {
+        Some("sklearn.linear_model._logistic")
+    }
+
+    fn clone_fitted(&self) -> Option<Box<dyn Estimator>> {
+        Some(Box::new(self.clone()))
+    }
+
     fn as_dyn(&self) -> Option<&dyn DynEstimator> {
         Some(self)
     }
