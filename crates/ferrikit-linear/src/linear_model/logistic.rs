@@ -258,6 +258,9 @@ pub struct LogisticRegression<T: Label> {
     pub warm_start: bool,
     /// Deprecated, without effect.
     pub n_jobs: Option<i64>,
+    /// Whether `intercept_scaling` was given as an integer, as its default
+    /// `1` is, so that the parameters print as in scikit-learn.
+    intercept_scaling_is_int: bool,
     fitted: Option<LogisticFitted<T>>,
 }
 
@@ -278,6 +281,7 @@ impl<T: Label> Default for LogisticRegression<T> {
             verbose: 0,
             warm_start: false,
             n_jobs: None,
+            intercept_scaling_is_int: true,
             fitted: None,
         }
     }
@@ -1045,7 +1049,15 @@ impl<T: Label> Estimator for LogisticRegression<T> {
             Param::new("dual", self.dual, false),
             Param::new("tol", self.tol, 1e-4),
             Param::new("fit_intercept", self.fit_intercept, true),
-            Param::new("intercept_scaling", self.intercept_scaling, 1.0),
+            Param::new(
+                "intercept_scaling",
+                if self.intercept_scaling_is_int && self.intercept_scaling.fract() == 0.0 {
+                    ParamValue::Int(self.intercept_scaling as i64)
+                } else {
+                    ParamValue::Float(self.intercept_scaling)
+                },
+                ParamValue::Int(1),
+            ),
             Param::new(
                 "class_weight",
                 self.class_weight
@@ -1093,7 +1105,8 @@ impl<T: Label> Estimator for LogisticRegression<T> {
             "tol" => self.tol = real(&value, "a float in the range [0.0, inf)")?,
             "fit_intercept" => self.fit_intercept = boolean(&value)?,
             "intercept_scaling" => {
-                self.intercept_scaling = real(&value, "a float in the range (0.0, inf)")?
+                self.intercept_scaling = real(&value, "a float in the range (0.0, inf)")?;
+                self.intercept_scaling_is_int = matches!(value, ParamValue::Int(_));
             }
             "class_weight" => self.class_weight = ClassWeight::from_param(&value)?,
             "random_state" => self.random_state = Seed::from_param(&value, CLASSIFIER)?,
@@ -1331,6 +1344,32 @@ mod tests {
     use ndarray::array;
 
     use super::*;
+
+    #[test]
+    fn intercept_scaling_prints_as_given() {
+        let repr = |model: &LogisticRegression<i64>| {
+            model
+                .params()
+                .into_iter()
+                .find(|p| p.name == "intercept_scaling")
+                .unwrap()
+                .value
+                .to_string()
+        };
+        let mut model = LogisticRegression::<i64>::new();
+        assert_eq!(repr(&model), "1");
+        model
+            .set_param("intercept_scaling", ParamValue::Float(2.0))
+            .unwrap();
+        assert_eq!(repr(&model), "2.0");
+        assert_eq!(model.repr(), "LogisticRegression(intercept_scaling=2.0)");
+        model
+            .set_param("intercept_scaling", ParamValue::Int(3))
+            .unwrap();
+        assert_eq!(repr(&model), "3");
+        model.intercept_scaling = 0.5;
+        assert_eq!(repr(&model), "0.5");
+    }
 
     #[test]
     fn separates_two_classes() {

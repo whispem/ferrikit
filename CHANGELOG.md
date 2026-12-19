@@ -30,6 +30,12 @@ and this project adheres to
   float32 fits, rank-deficient features, one or two targets, and
   `partial_fit` after loading.
 
+### Fixed
+
+- `LogisticRegression` reports its default `intercept_scaling` as the
+  integer `1` and `MinMaxScaler` its default `feature_range` as `(0, 1)`,
+  as scikit-learn does, and both keep integers given by `set_params`.
+
 ### Changed
 
 - Breaking: `ModelFile::expect` takes the optional attributes as a third

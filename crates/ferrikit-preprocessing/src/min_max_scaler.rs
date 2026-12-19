@@ -14,8 +14,8 @@ use ferrikit_core::{transform_features, with_features};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2};
 
 use crate::common::{
-    AllNanWarning, apply_per_feature, clip, combine_nan_propagating, format_range,
-    handle_zeros_in_scale, model_required_vector, nan_reduce_columns, parse_range, range_param,
+    AllNanWarning, apply_per_feature, clip, combine_nan_propagating, handle_zeros_in_scale,
+    model_required_vector, nan_reduce_columns, parse_range, range_param,
 };
 
 const NAME: &str = "MinMaxScaler";
@@ -44,6 +44,9 @@ pub struct MinMaxScaler {
     pub copy: bool,
     /// Clip transformed values to `feature_range`.
     pub clip: bool,
+    /// `feature_range` as it was given, with integer or float items, so that
+    /// it prints as in scikit-learn, whose default is `(0, 1)`.
+    feature_range_given: ParamValue,
     fitted: Option<Fitted>,
 }
 
@@ -53,6 +56,7 @@ impl Default for MinMaxScaler {
             feature_range: (0.0, 1.0),
             copy: true,
             clip: false,
+            feature_range_given: default_range(),
             fitted: None,
         }
     }
@@ -175,7 +179,7 @@ impl MinMaxScaler {
         if low >= high {
             return Err(Error::invalid_input(format!(
                 "Minimum of desired feature range must be smaller than maximum. Got {}.",
-                format_range(self.feature_range)
+                self.feature_range_param()
             )));
         }
         Self::check_input(x, true)?;
@@ -212,6 +216,22 @@ impl MinMaxScaler {
     }
 }
 
+/// `(0, 1)`, the default `feature_range` of scikit-learn.
+fn default_range() -> ParamValue {
+    ParamValue::Tuple(vec![ParamValue::Int(0), ParamValue::Int(1)])
+}
+
+impl MinMaxScaler {
+    /// `feature_range` as a parameter: as it was given when it still holds
+    /// the current values, with float items otherwise.
+    fn feature_range_param(&self) -> ParamValue {
+        match parse_range(&self.feature_range_given, NAME, "feature_range") {
+            Ok(given) if given == self.feature_range => self.feature_range_given.clone(),
+            _ => range_param(self.feature_range),
+        }
+    }
+}
+
 impl Estimator for MinMaxScaler {
     fn as_dyn(&self) -> Option<&dyn DynEstimator> {
         Some(self)
@@ -227,11 +247,7 @@ impl Estimator for MinMaxScaler {
 
     fn params(&self) -> Vec<Param> {
         vec![
-            Param::new(
-                "feature_range",
-                range_param(self.feature_range),
-                range_param((0.0, 1.0)),
-            ),
+            Param::new("feature_range", self.feature_range_param(), default_range()),
             Param::new("copy", self.copy, true),
             Param::new("clip", self.clip, false),
         ]
@@ -239,7 +255,10 @@ impl Estimator for MinMaxScaler {
 
     fn set_param(&mut self, name: &str, value: ParamValue) -> Result<()> {
         match name {
-            "feature_range" => self.feature_range = parse_range(&value, NAME, name)?,
+            "feature_range" => {
+                self.feature_range = parse_range(&value, NAME, name)?;
+                self.feature_range_given = value;
+            }
             "copy" => self.copy = value.expect_bool(NAME, name)?,
             "clip" => self.clip = value.expect_bool(NAME, name)?,
             _ => unreachable!("set_params only passes known names"),
@@ -351,6 +370,35 @@ mod tests {
     use ndarray::array;
 
     use super::*;
+
+    #[test]
+    fn feature_range_prints_as_given() {
+        let repr = |scaler: &MinMaxScaler| {
+            scaler
+                .params()
+                .into_iter()
+                .find(|p| p.name == "feature_range")
+                .unwrap()
+                .value
+                .to_string()
+        };
+        let mut scaler = MinMaxScaler::new();
+        assert_eq!(repr(&scaler), "(0, 1)");
+        assert_eq!(scaler.repr(), "MinMaxScaler()");
+        let range = ParamValue::Tuple(vec![ParamValue::Int(-1), ParamValue::Float(2.5)]);
+        scaler.set_param("feature_range", range).unwrap();
+        assert_eq!(repr(&scaler), "(-1, 2.5)");
+        scaler.feature_range = (0.0, 3.0);
+        assert_eq!(repr(&scaler), "(0.0, 3.0)");
+        let mut scaler = MinMaxScaler::new();
+        let reversed = ParamValue::Tuple(vec![ParamValue::Int(1), ParamValue::Int(0)]);
+        scaler.set_param("feature_range", reversed).unwrap();
+        let error = Fit::<f64>::fit(&mut scaler, array![[1.0]].view()).unwrap_err();
+        assert_eq!(
+            error.to_string(),
+            "Minimum of desired feature range must be smaller than maximum. Got (1, 0)."
+        );
+    }
 
     #[test]
     fn scales_to_the_range() {
