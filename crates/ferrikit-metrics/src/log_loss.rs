@@ -7,7 +7,9 @@ use ferrikit_core::validation::{
     CheckOptions, check_array_1d_or_2d, check_consistent_length, check_sample_weight,
 };
 use ferrikit_core::{Error, Float, Label, ParamValue, Result, Warning, pyfmt, warn};
+use ferrikit_numeric::stats::average;
 use ndarray::{Array2, ArrayView, ArrayView1, Dimension, Ix1, Ix2};
+
 
 use crate::prf::numpy_str;
 
@@ -263,7 +265,7 @@ pub fn log_loss<T: Label, F: Float, D1: Dimension, D2: Dimension>(
     Ok(match (&sample_weight, normalize) {
         (None, true) => losses.iter().sum::<f64>() / losses.len() as f64,
         (None, false) => losses.iter().sum(),
-        (Some(w), true) => losses.iter().zip(w).map(|(l, w)| l * w).sum::<f64>() / w.sum(),
+        (Some(w), true) => average(&losses, Some(&w.to_vec()))?,
         (Some(w), false) => losses.iter().zip(w).map(|(l, w)| l * w).sum(),
     })
 }
@@ -273,6 +275,24 @@ mod tests {
     use ndarray::array;
 
     use super::*;
+
+    #[test]
+    fn zero_sum_weights_only_fail_when_normalized() {
+        let y_true = array![0, 1];
+        let proba = array![0.5, 0.5];
+        let weights = array![1.0, -1.0];
+        let loss = |normalize| {
+            log_loss(
+                y_true.view(),
+                proba.view(),
+                normalize,
+                Some(weights.view()),
+                None,
+            )
+        };
+        assert!(matches!(loss(true), Err(Error::ZeroDivision { .. })));
+        assert_eq!(loss(false), Ok(0.0));
+    }
 
     #[test]
     fn loss_of_binary_probabilities() {
