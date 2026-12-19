@@ -1,5 +1,6 @@
 //! `sklearn.preprocessing.MinMaxScaler`.
 
+use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
     check_n_features,
@@ -12,7 +13,7 @@ use ndarray::{Array1, Array2, ArrayView1, ArrayView2};
 
 use crate::common::{
     AllNanWarning, apply_per_feature, clip, combine_nan_propagating, format_range,
-    handle_zeros_in_scale, nan_reduce_columns, parse_range, range_param,
+    handle_zeros_in_scale, model_required_vector, nan_reduce_columns, parse_range, range_param,
 };
 
 const NAME: &str = "MinMaxScaler";
@@ -77,6 +78,42 @@ impl MinMaxScaler {
     pub fn clip(mut self, clip: bool) -> Self {
         self.clip = clip;
         self
+    }
+
+    /// Builds a fitted scaler from a model file exported from scikit-learn,
+    /// as described in [`ferrikit_core::model_file`].
+    ///
+    /// The parameters are set with [`Estimator::set_param`] and the
+    /// attributes `min_`, `scale_`, `data_min_`, `data_max_`,
+    /// `data_range_`, `n_samples_seen_` and `n_features_in_` are checked.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(
+            NAME,
+            &[
+                "min_",
+                "scale_",
+                "data_min_",
+                "data_max_",
+                "data_range_",
+                "n_samples_seen_",
+                "n_features_in_",
+            ],
+            &[],
+        )?;
+        let mut scaler = Self::new();
+        file.apply_params(&mut scaler)?;
+        let n = file.usize("n_features_in_")?;
+        let vector = |name: &str| model_required_vector(file, name, n);
+        scaler.fitted = Some(Fitted {
+            n_features_in: n,
+            n_samples_seen: file.usize("n_samples_seen_")?,
+            data_min: vector("data_min_")?,
+            data_max: vector("data_max_")?,
+            data_range: vector("data_range_")?,
+            scale: vector("scale_")?,
+            min: vector("min_")?,
+        });
+        Ok(scaler)
     }
 
     fn fitted(&self) -> Result<&Fitted> {

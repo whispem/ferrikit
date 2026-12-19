@@ -8,13 +8,14 @@ use ferrikit::base::{
     InverseTransform, PartialFit, Predict, PredictProba, Probabilities, Transform,
 };
 use ferrikit::exceptions::{Error, Warning, capture_warnings};
-use ferrikit::linear_model::LogisticRegression;
+use ferrikit::linear_model::{LinearRegression, LogisticRegression, Ridge};
 use ferrikit::model_file::ModelFile;
-use ferrikit::preprocessing::SamplesSeen;
-use ferrikit::preprocessing::StandardScaler;
+use ferrikit::preprocessing::{
+    MaxAbsScaler, MinMaxScaler, RobustScaler, SamplesSeen, StandardScaler,
+};
 use ferrikit::utils::{Float, Label};
 use ferrikit_testing::{assert_allclose, float, float_array};
-use ndarray::{ArrayD, Ix2};
+use ndarray::{ArrayD, ArrayView1, Ix2};
 use serde_json::Value;
 
 /// Outputs are computed from the same coefficients as scikit-learn; they
@@ -473,4 +474,377 @@ fn model_files_are_read_from_disk() {
     let error = ModelFile::read(&path).unwrap_err();
     assert!(matches!(error, Error::Runtime { .. }), "{error:?}");
     assert!(error.to_string().starts_with("Cannot read "), "{error}");
+}
+
+/// Loads the scaler of a case, which must give no warning.
+fn load_quiet<S>(
+    case: &Value,
+    from: impl FnOnce(&ModelFile) -> ferrikit::exceptions::Result<S>,
+) -> S {
+    let name = case["name"].as_str().unwrap();
+    let (loaded, warnings) = capture_warnings(|| from(&load(&case["model"])));
+    assert!(warnings.is_empty(), "{name}: {warnings:?}");
+    loaded.unwrap_or_else(|e| panic!("{name}: {e}"))
+}
+
+fn check_transforms<F: Float, S: Transform<F> + InverseTransform<F>>(
+    scaler: &S,
+    case: &Value,
+    name: &str,
+) {
+    let x = float_array(&case["X_test"])
+        .into_dimensionality::<Ix2>()
+        .unwrap();
+    let x = x.mapv(F::from_f64);
+    let float32 = F::DTYPE == "float32";
+    let (rtol, atol) = tolerances(float32);
+    for (output, values) in [
+        ("transform", scaler.transform(x.view()).unwrap()),
+        (
+            "inverse_transform",
+            scaler.inverse_transform(x.view()).unwrap(),
+        ),
+    ] {
+        let values = values.mapv(Float::as_f64).into_dyn();
+        if float32 {
+            assert_float32_values(&values, &format!("{name}: {output}"));
+        }
+        assert_allclose(
+            values.view(),
+            float_array(&case[output]).view(),
+            rtol,
+            atol,
+            &format!("{name}: {output}"),
+        );
+    }
+}
+
+/// Compares fitted attributes at the tolerance of their dtype in
+/// scikit-learn, which keeps some of them in the dtype of `X`.
+fn check_vectors(vectors: &[(&str, ArrayView1<'_, f64>)], attributes: &Value, name: &str) {
+    for (attribute, value) in vectors {
+        let (rtol, atol) = tolerances(is_float32(&attributes[*attribute]));
+        assert_allclose(
+            value.to_owned().into_dyn().view(),
+            float_array(&attributes[*attribute]).view(),
+            rtol,
+            atol,
+            &format!("{name}: {attribute}"),
+        );
+    }
+}
+
+fn check_min_max(scaler: &MinMaxScaler, attributes: &Value, name: &str) {
+    check_vectors(
+        &[
+            ("data_min_", scaler.data_min().unwrap()),
+            ("data_max_", scaler.data_max().unwrap()),
+            ("data_range_", scaler.data_range().unwrap()),
+            ("scale_", scaler.scale().unwrap()),
+            ("min_", scaler.min().unwrap()),
+        ],
+        attributes,
+        name,
+    );
+    assert_eq!(
+        scaler.n_samples_seen().unwrap() as u64,
+        attributes["n_samples_seen_"].as_u64().unwrap(),
+        "{name}: n_samples_seen_"
+    );
+}
+
+fn check_max_abs(scaler: &MaxAbsScaler, attributes: &Value, name: &str) {
+    check_vectors(
+        &[
+            ("max_abs_", scaler.max_abs().unwrap()),
+            ("scale_", scaler.scale().unwrap()),
+        ],
+        attributes,
+        name,
+    );
+    assert_eq!(
+        scaler.n_samples_seen().unwrap() as u64,
+        attributes["n_samples_seen_"].as_u64().unwrap(),
+        "{name}: n_samples_seen_"
+    );
+}
+
+fn check_partial_fit<F: Float, S: PartialFit<F> + Clone>(
+    scaler: &S,
+    case: &Value,
+    name: &str,
+    check: impl Fn(&S, &Value, &str),
+) {
+    let x = float_array(&case["X_test"])
+        .into_dimensionality::<Ix2>()
+        .unwrap();
+    let mut updated = scaler.clone();
+    updated.partial_fit(x.mapv(F::from_f64).view()).unwrap();
+    check(
+        &updated,
+        &case["partial_fit"],
+        &format!("{name}: partial_fit"),
+    );
+}
+
+#[test]
+fn min_max_scaler_matches_scikit_learn() {
+    for case in cases("MinMaxScaler") {
+        let name = case["name"].as_str().unwrap();
+        let scaler = load_quiet(&case, MinMaxScaler::from_model_file);
+        check_min_max(&scaler, &case["model"]["attributes"], name);
+        if is_float32(&case["X_test"]) {
+            check_transforms::<f32, _>(&scaler, &case, name);
+            check_partial_fit::<f32, _>(&scaler, &case, name, check_min_max);
+        } else {
+            check_transforms::<f64, _>(&scaler, &case, name);
+            check_partial_fit::<f64, _>(&scaler, &case, name, check_min_max);
+        }
+    }
+}
+
+#[test]
+fn max_abs_scaler_matches_scikit_learn() {
+    for case in cases("MaxAbsScaler") {
+        let name = case["name"].as_str().unwrap();
+        let scaler = load_quiet(&case, MaxAbsScaler::from_model_file);
+        check_max_abs(&scaler, &case["model"]["attributes"], name);
+        check_transforms::<f64, _>(&scaler, &case, name);
+        check_partial_fit::<f64, _>(&scaler, &case, name, check_max_abs);
+    }
+}
+
+#[test]
+fn robust_scaler_matches_scikit_learn() {
+    for case in cases("RobustScaler") {
+        let name = case["name"].as_str().unwrap();
+        let attributes = &case["model"]["attributes"];
+        let scaler = load_quiet(&case, RobustScaler::from_model_file);
+        for (attribute, value) in [
+            ("center_", scaler.center().unwrap()),
+            ("scale_", scaler.scale().unwrap()),
+        ] {
+            match value {
+                Some(value) => check_vectors(&[(attribute, value)], attributes, name),
+                None => assert!(attributes[attribute].is_null(), "{name}: {attribute}"),
+            }
+        }
+        check_transforms::<f64, _>(&scaler, &case, name);
+    }
+}
+
+fn check_prediction<F: Float, R: Predict<F, F>>(model: &R, case: &Value, name: &str) {
+    let x = float_array(&case["X_test"])
+        .into_dimensionality::<Ix2>()
+        .unwrap();
+    let float32 = F::DTYPE == "float32";
+    let (rtol, atol) = tolerances(float32);
+    let predicted = model
+        .predict(x.mapv(F::from_f64).view())
+        .unwrap()
+        .mapv(Float::as_f64);
+    if float32 {
+        assert_float32_values(&predicted, &format!("{name}: predict"));
+    }
+    assert_allclose(
+        predicted.view(),
+        float_array(&case["predict"]).view(),
+        rtol,
+        atol,
+        &format!("{name}: predict"),
+    );
+}
+
+fn expected_intercept(value: &Value) -> ArrayD<f64> {
+    if value.is_number() {
+        ArrayD::from_elem(vec![], value.as_f64().unwrap())
+    } else {
+        float_array(value)
+    }
+}
+
+#[test]
+fn linear_regression_matches_scikit_learn() {
+    for case in cases("LinearRegression") {
+        let name = case["name"].as_str().unwrap();
+        let attributes = &case["model"]["attributes"];
+        let model = load_quiet(&case, LinearRegression::from_model_file);
+        assert_eq!(
+            model.coef().unwrap(),
+            float_array(&attributes["coef_"]),
+            "{name}: coef_"
+        );
+        assert_eq!(
+            model.intercept().unwrap(),
+            expected_intercept(&attributes["intercept_"]),
+            "{name}: intercept_"
+        );
+        if attributes.get("rank_").is_some() {
+            assert_eq!(
+                model.rank().unwrap() as u64,
+                attributes["rank_"].as_u64().unwrap()
+            );
+            assert_eq!(
+                model.singular().unwrap().into_dyn(),
+                float_array(&attributes["singular_"]),
+                "{name}: singular_"
+            );
+        } else {
+            assert!(
+                matches!(model.rank(), Err(Error::Attribute { .. })),
+                "{name}"
+            );
+        }
+        if is_float32(&case["X_test"]) {
+            check_prediction::<f32, _>(&model, &case, name);
+        } else {
+            check_prediction::<f64, _>(&model, &case, name);
+        }
+    }
+}
+
+#[test]
+fn ridge_matches_scikit_learn() {
+    for case in cases("Ridge") {
+        let name = case["name"].as_str().unwrap();
+        let attributes = &case["model"]["attributes"];
+        let model = load_quiet(&case, Ridge::from_model_file);
+        assert_eq!(
+            model.coef().unwrap(),
+            float_array(&attributes["coef_"]),
+            "{name}: coef_"
+        );
+        assert_eq!(
+            model.intercept().unwrap(),
+            expected_intercept(&attributes["intercept_"]),
+            "{name}: intercept_"
+        );
+        assert_eq!(
+            model.solver_used().unwrap().as_str(),
+            attributes["solver_"].as_str().unwrap()
+        );
+        let n_iter = model.n_iter().unwrap();
+        match attributes["n_iter_"].get("data") {
+            Some(data) => assert_eq!(
+                n_iter.unwrap(),
+                data.as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|n| n.as_u64().unwrap() as usize)
+                    .collect::<Vec<_>>(),
+                "{name}: n_iter_"
+            ),
+            None => assert_eq!(n_iter, None, "{name}: n_iter_"),
+        }
+        if is_float32(&case["X_test"]) {
+            check_prediction::<f32, _>(&model, &case, name);
+        } else {
+            check_prediction::<f64, _>(&model, &case, name);
+        }
+    }
+}
+
+fn first_error(model: &Value, load: fn(&ModelFile) -> Option<Error>) -> String {
+    load(&ModelFile::from_json(&serde_json::to_string(model).unwrap()).unwrap())
+        .expect("an error")
+        .to_string()
+}
+
+#[test]
+fn inconsistent_files_of_other_estimators_are_rejected() {
+    fn linear(file: &ModelFile) -> Option<Error> {
+        LinearRegression::from_model_file(file).err()
+    }
+    fn ridge(file: &ModelFile) -> Option<Error> {
+        Ridge::from_model_file(file).err()
+    }
+    fn robust(file: &ModelFile) -> Option<Error> {
+        RobustScaler::from_model_file(file).err()
+    }
+    fn min_max(file: &ModelFile) -> Option<Error> {
+        MinMaxScaler::from_model_file(file).err()
+    }
+    type Edit = fn(&mut Value);
+    type Loader = fn(&ModelFile) -> Option<Error>;
+    let cases: [(&str, Loader, Edit, &str); 11] = [
+        (
+            "linear",
+            linear,
+            |m| m["attributes"]["coef_"]["shape"] = serde_json::json!([1, 3]),
+            "Invalid model file: `intercept_` has the shape [], which does not match `coef_`.",
+        ),
+        (
+            "linear",
+            linear,
+            |m| {
+                m["attributes"]["coef_"] =
+                    serde_json::json!({"shape": [1, 2], "dtype": "float64", "data": [1.0, 2.0]})
+            },
+            "Invalid model file: `coef_` has the shape [1, 2], which does not match 3 features.",
+        ),
+        (
+            "linear_no_intercept",
+            linear,
+            |m| m["attributes"]["intercept_"] = 1.5.into(),
+            "Invalid model file: `intercept_` must be 0.0 without fit_intercept.",
+        ),
+        (
+            "linear",
+            linear,
+            |m| {
+                m["attributes"].as_object_mut().unwrap().remove("rank_");
+            },
+            "Invalid model file: `rank_` and `singular_` are missing.",
+        ),
+        (
+            "linear_positive",
+            linear,
+            |m| m["attributes"]["rank_"] = 3.into(),
+            "Invalid model file: `rank_` and `singular_` must be absent with positive=True.",
+        ),
+        (
+            "ridge_two_targets",
+            ridge,
+            |m| m["attributes"]["intercept_"] = 0.5.into(),
+            "Invalid model file: `intercept_` has the shape [], which does not match `coef_`.",
+        ),
+        (
+            "ridge",
+            ridge,
+            |m| {
+                m["attributes"]["coef_"] = serde_json::json!({"shape": [1, 3], "dtype": "float64", "data": [1.0, 2.0, 3.0]})
+            },
+            "Invalid model file: `coef_` has the shape [1, 3], which does not match 3 features.",
+        ),
+        (
+            "ridge",
+            ridge,
+            |m| m["attributes"]["solver_"] = "auto".into(),
+            "Invalid model file: `solver_` must name a solver other than \"auto\".",
+        ),
+        (
+            "ridge_lsqr",
+            ridge,
+            |m| m["attributes"]["n_iter_"]["data"] = serde_json::json!([3]),
+            "Invalid model file: `n_iter_` has 1 values for the shape [2].",
+        ),
+        (
+            "robust_without_centering",
+            robust,
+            |m| m["params"]["with_centering"] = true.into(),
+            "Invalid model file: `center_` must not be None.",
+        ),
+        (
+            "min_max",
+            min_max,
+            |m| m["attributes"]["scale_"]["shape"] = serde_json::json!([2]),
+            "Invalid model file: `scale_` has 4 values for the shape [2].",
+        ),
+    ];
+    for (base, load, edit, message) in cases {
+        let mut model = case(base);
+        edit(&mut model);
+        let error = first_error(&model, load);
+        assert_eq!(error, message, "{base}");
+    }
 }

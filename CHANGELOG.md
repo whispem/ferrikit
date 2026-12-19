@@ -10,9 +10,18 @@ and this project adheres to
 
 ### Added
 
+- Model files for `LinearRegression`, `Ridge`, `MinMaxScaler`,
+  `MaxAbsScaler` and `RobustScaler`: `python/ferrikit_export.py` exports
+  them and their `from_model_file` constructors load them. `Ridge` models
+  fitted with any solver can be loaded; their `solver_` and `n_iter_` are
+  those of the file.
 - `ModelFile::has` and `ModelFile::string`, for optional attributes such
   as `rank_`, which `LinearRegression` leaves unset with `positive=True`,
   and string attributes such as `solver_`.
+- The model file test covers 59 models: 22 scalers, 18 logistic
+  regressions, 8 linear regressions and 11 ridge regressions, including
+  float32 fits, rank-deficient features, one or two targets, and
+  `partial_fit` after loading.
 
 ### Changed
 

@@ -1,5 +1,6 @@
 //! `sklearn.preprocessing.RobustScaler`.
 
+use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
     check_n_features,
@@ -13,8 +14,8 @@ use ferrikit_numeric::stats::{median, percentile};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2};
 
 use crate::common::{
-    AllNanWarning, apply_per_feature, format_range, handle_zeros_in_scale, nan_reduce_columns,
-    parse_range, range_param, warn_all_nan,
+    AllNanWarning, apply_per_feature, format_range, handle_zeros_in_scale, model_vector,
+    nan_reduce_columns, parse_range, range_param, warn_all_nan,
 };
 
 const NAME: &str = "RobustScaler";
@@ -96,6 +97,26 @@ impl RobustScaler {
     pub fn unit_variance(mut self, unit_variance: bool) -> Self {
         self.unit_variance = unit_variance;
         self
+    }
+
+    /// Builds a fitted scaler from a model file exported from scikit-learn,
+    /// as described in [`ferrikit_core::model_file`].
+    ///
+    /// The parameters are set with [`Estimator::set_param`] and the
+    /// attributes `center_`, `scale_` and `n_features_in_` are checked:
+    /// `center_` is `None` without `with_centering` and `scale_` without
+    /// `with_scaling`.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(NAME, &["center_", "scale_", "n_features_in_"], &[])?;
+        let mut scaler = Self::new();
+        file.apply_params(&mut scaler)?;
+        let n = file.usize("n_features_in_")?;
+        scaler.fitted = Some(Fitted {
+            n_features_in: n,
+            center: model_vector(file, "center_", n, scaler.with_centering)?,
+            scale: model_vector(file, "scale_", n, scaler.with_scaling)?,
+        });
+        Ok(scaler)
     }
 
     fn fitted(&self) -> Result<&Fitted> {

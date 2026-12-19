@@ -1,5 +1,6 @@
 //! `sklearn.linear_model.Ridge`.
 
+use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{CheckOptions, check_is_fitted, check_sample_weight, check_x_y};
 use ferrikit_core::{
     Error, Estimator, FitSupervised, Float, Param, ParamValue, Predict, Result, Score, Seed, Tags,
@@ -155,6 +156,10 @@ impl RidgeAlpha {
 struct RidgeFitted {
     state: LinearState,
     solver: RidgeSolver,
+    /// Iterations per target of the iterative solvers, `None` for the
+    /// others. Only a loaded model has one: ferrikit fits with the
+    /// `"cholesky"` and `"svd"` solvers.
+    n_iter: Option<Vec<usize>>,
 }
 
 /// Linear least squares with an L2 penalty, as
@@ -257,6 +262,60 @@ impl Ridge {
         self
     }
 
+    /// Builds a fitted regressor from a model file exported from
+    /// scikit-learn, as described in [`ferrikit_core::model_file`].
+    ///
+    /// The parameters are set with [`Estimator::set_param`] and the
+    /// attributes `coef_`, `intercept_`, `n_iter_`, `solver_` and
+    /// `n_features_in_` are checked. Prediction does not depend on the
+    /// solver, so models fitted with any solver can be loaded.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(
+            REGRESSOR,
+            &[
+                "coef_",
+                "intercept_",
+                "n_iter_",
+                "solver_",
+                "n_features_in_",
+            ],
+            &[],
+        )?;
+        let mut model = Self::new();
+        file.apply_params(&mut model)?;
+        let invalid =
+            |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
+        let state = LinearState::from_model_file(file, model.fit_intercept, true)?;
+        let solver = match RidgeSolver::parse(&ParamValue::Str(file.string("solver_")?)) {
+            Ok(RidgeSolver::Auto) | Err(_) => {
+                return Err(invalid(
+                    "`solver_` must name a solver other than \"auto\".".to_owned(),
+                ));
+            }
+            Ok(solver) => solver,
+        };
+        let n_iter = if file.is_none("n_iter_")? {
+            None
+        } else {
+            let counts = file.numeric("n_iter_")?;
+            let n_targets = state.coef.nrows();
+            let valid = counts.shape() == [n_targets]
+                && counts.iter().all(|n| n.fract() == 0.0 && *n >= 0.0);
+            if !valid {
+                return Err(invalid(format!(
+                    "`n_iter_` must be None or hold {n_targets} non-negative integers."
+                )));
+            }
+            Some(counts.iter().map(|n| *n as usize).collect())
+        };
+        model.fitted = Some(RidgeFitted {
+            state,
+            solver,
+            n_iter,
+        });
+        Ok(model)
+    }
+
     fn fitted(&self) -> Result<&RidgeFitted> {
         self.fitted
             .as_ref()
@@ -281,16 +340,16 @@ impl Ridge {
     }
 
     /// Solver used by the last fit, as `solver_`: `"cholesky"`, or `"svd"`
-    /// when the Cholesky factorization failed.
+    /// when the Cholesky factorization failed. A loaded model has the solver
+    /// that fitted it in scikit-learn.
     pub fn solver_used(&self) -> Result<RidgeSolver> {
         Ok(self.fitted()?.solver)
     }
 
-    /// Number of iterations, as `n_iter_`: `None` for the `"cholesky"` and
-    /// `"svd"` solvers.
+    /// Number of iterations per target, as `n_iter_`: `None` for the
+    /// `"cholesky"` and `"svd"` solvers.
     pub fn n_iter(&self) -> Result<Option<Vec<usize>>> {
-        self.fitted()?;
-        Ok(None)
+        Ok(self.fitted()?.n_iter.clone())
     }
 
     /// Checks the parameters as `_validate_params` does before `fit`.
@@ -391,6 +450,7 @@ impl Ridge {
         self.fitted = Some(RidgeFitted {
             state: LinearState::new(n_features, y_ndim, coef, offsets, true),
             solver,
+            n_iter: None,
         });
         Ok(())
     }

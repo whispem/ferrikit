@@ -5,7 +5,8 @@ attributes of an estimator. ferrikit loads it with the `from_model_file`
 constructor of the estimator, to predict in Rust with a model trained in
 Python. The file holds no code, so unlike a pickle it is safe to load.
 
-Supported estimators: StandardScaler and LogisticRegression.
+Supported estimators: LinearRegression, LogisticRegression, MaxAbsScaler,
+MinMaxScaler, Ridge, RobustScaler and StandardScaler.
 
 The file does not keep `feature_names_in_`: ferrikit takes arrays, whose
 columns must be in the order used for fitting.
@@ -25,8 +26,8 @@ import numbers
 
 import numpy as np
 import sklearn
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression, LogisticRegression, Ridge
+from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
 from sklearn.utils.validation import check_is_fitted
 
 __all__ = ["FORMAT", "FORMAT_VERSION", "to_dict", "dumps", "export"]
@@ -34,9 +35,28 @@ __all__ = ["FORMAT", "FORMAT_VERSION", "to_dict", "dumps", "export"]
 FORMAT = "ferrikit-sklearn-model"
 FORMAT_VERSION = 1
 
+# The attributes exported for each estimator: those that every fit sets,
+# then those that only some fits set, such as rank_ of LinearRegression,
+# which positive=True leaves unset.
 SUPPORTED = {
-    StandardScaler: ["mean_", "var_", "scale_", "n_samples_seen_", "n_features_in_"],
-    LogisticRegression: ["classes_", "coef_", "intercept_", "n_iter_", "n_features_in_"],
+    LinearRegression: (["coef_", "intercept_", "n_features_in_"], ["rank_", "singular_"]),
+    LogisticRegression: (["classes_", "coef_", "intercept_", "n_iter_", "n_features_in_"], []),
+    MaxAbsScaler: (["max_abs_", "scale_", "n_samples_seen_", "n_features_in_"], []),
+    MinMaxScaler: (
+        [
+            "min_",
+            "scale_",
+            "data_min_",
+            "data_max_",
+            "data_range_",
+            "n_samples_seen_",
+            "n_features_in_",
+        ],
+        [],
+    ),
+    Ridge: (["coef_", "intercept_", "n_iter_", "solver_", "n_features_in_"], []),
+    RobustScaler: (["center_", "scale_", "n_features_in_"], []),
+    StandardScaler: (["mean_", "var_", "scale_", "n_samples_seen_", "n_features_in_"], []),
 }
 
 
@@ -63,6 +83,8 @@ def _param(name, value):
         return {"tuple": [_param(name, v) for v in value]}
     if isinstance(value, list):
         return {"list": [_param(name, v) for v in value]}
+    if isinstance(value, np.ndarray) and value.ndim == 1:
+        return {"list": [_param(name, v) for v in value.tolist()]}
     if isinstance(value, dict):
         return {"dict": [[_param(name, k), _param(name, v)] for k, v in value.items()]}
     raise TypeError(
@@ -101,6 +123,8 @@ def _attribute(name, value):
         return int(value)
     if isinstance(value, numbers.Real):
         return _float(value)
+    if isinstance(value, str):
+        return value
     return _array(name, value)
 
 
@@ -124,7 +148,8 @@ def to_dict(estimator):
             for name, value in sorted(estimator.get_params(deep=False).items())
         },
         "attributes": {
-            name: _attribute(name, getattr(estimator, name)) for name in attributes
+            name: _attribute(name, getattr(estimator, name))
+            for name in attributes[0] + [n for n in attributes[1] if hasattr(estimator, n)]
         },
     }
 

@@ -197,6 +197,16 @@ pub(crate) fn model_vector(
     Ok(Some(values.into_dimensionality().expect("one dimension")))
 }
 
+/// The attribute `name` of a model file that is always present, such as
+/// `scale_`.
+pub(crate) fn model_required_vector(
+    file: &ferrikit_core::model_file::ModelFile,
+    name: &str,
+    n_features: usize,
+) -> ferrikit_core::Result<Array1<f64>> {
+    Ok(model_vector(file, name, n_features, true)?.expect("present"))
+}
+
 #[cfg(test)]
 mod tests {
     use ndarray::array;

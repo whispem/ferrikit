@@ -188,8 +188,12 @@ let labels = model.predict(x.view())?;
 ```
 
 The file is JSON with the parameters and fitted attributes of the model. It
-holds no code, so unlike a pickle it is safe to load. `StandardScaler` and
-`LogisticRegression` can be loaded, whatever the solver used for fitting.
+holds no code, so unlike a pickle it is safe to load. These estimators can
+be loaded, whatever the solver used for fitting:
+
+- `LinearRegression`, `Ridge` and `LogisticRegression`;
+- `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`.
+
 The tests export models fitted with scikit-learn 1.9.1, load them and check
 that ferrikit gives the same outputs; loading a model fitted with another
 version warns. This is a ferrikit extension, with no counterpart in
@@ -214,8 +218,8 @@ cargo test --workspace --doc --locked
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
-- Model files can be loaded for `StandardScaler` and `LogisticRegression`
-  only, and ferrikit cannot write them yet. They do not keep
+- Model files can be loaded for seven estimators only, and ferrikit cannot
+  write them yet. They do not keep
   `feature_names_in_`: the columns of the data must be in the order used
   for fitting.
 - The tests do not run on WebAssembly targets; the CI only builds the

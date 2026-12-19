@@ -1,5 +1,6 @@
 //! `sklearn.linear_model.LinearRegression`.
 
+use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{
     CheckOptions, SampleWeightOptions, check_is_fitted, check_sample_weight_with, check_x_y,
 };
@@ -96,6 +97,47 @@ impl LinearRegression {
     pub fn positive(mut self, positive: bool) -> Self {
         self.positive = positive;
         self
+    }
+
+    /// Builds a fitted regressor from a model file exported from
+    /// scikit-learn, as described in [`ferrikit_core::model_file`].
+    ///
+    /// The parameters are set with [`Estimator::set_param`]. The attributes
+    /// are `coef_`, `intercept_` and `n_features_in_`, with `rank_` and
+    /// `singular_` unless `positive` is set, as scikit-learn sets them.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(
+            REGRESSOR,
+            &["coef_", "intercept_", "n_features_in_"],
+            &["rank_", "singular_"],
+        )?;
+        let mut model = Self::new();
+        file.apply_params(&mut model)?;
+        let invalid =
+            |message: &str| Error::invalid_input(format!("Invalid model file: {message}"));
+        let state = LinearState::from_model_file(file, model.fit_intercept, false)?;
+        let decomposition = match (file.has("rank_"), file.has("singular_"), model.positive) {
+            (false, false, true) => None,
+            (true, true, false) => {
+                let (singular, _) = file.float_array("singular_")?;
+                if singular.ndim() != 1 {
+                    return Err(invalid("`singular_` must be one-dimensional."));
+                }
+                let singular = singular.into_dimensionality().expect("one dimension");
+                Some((file.usize("rank_")?, singular))
+            }
+            (_, _, true) => {
+                return Err(invalid(
+                    "`rank_` and `singular_` must be absent with positive=True.",
+                ));
+            }
+            _ => return Err(invalid("`rank_` and `singular_` are missing.")),
+        };
+        model.fitted = Some(LinearFitted {
+            state,
+            decomposition,
+        });
+        Ok(model)
     }
 
     fn fitted(&self) -> Result<&LinearFitted> {

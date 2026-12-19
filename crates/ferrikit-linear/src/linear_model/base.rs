@@ -1,5 +1,6 @@
 //! Shared parts of the linear models, as `sklearn.linear_model._base`.
 
+use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{CheckOptions, check_array, check_n_features};
 use ferrikit_core::{Error, Float, Result, Warning, warn};
 use ferrikit_numeric::stats::average;
@@ -104,6 +105,70 @@ impl LinearState {
             intercept,
             ravel_single_target,
         }
+    }
+
+    /// The state described by `coef_`, `intercept_` and `n_features_in_` of
+    /// a model file. The dimension of the training target is read from the
+    /// shapes: `coef_` is two-dimensional for a two-dimensional target,
+    /// except for a single target with `ravel_single_target`, where
+    /// `intercept_` has one value instead of being a scalar. Without
+    /// `fit_intercept`, `intercept_` must be zero and the target is taken as
+    /// one-dimensional when nothing tells, which predicts the same.
+    pub fn from_model_file(
+        file: &ModelFile,
+        fit_intercept: bool,
+        ravel_single_target: bool,
+    ) -> Result<Self> {
+        let invalid =
+            |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
+        let n_features_in = file.usize("n_features_in_")?;
+        let (coef, _) = file.float_array("coef_")?;
+        let intercept = file.numeric("intercept_")?;
+        let shape = coef.shape().to_vec();
+        let (coef, mut y_ndim) = match shape.as_slice() {
+            [n] if *n == n_features_in => {
+                (coef.into_shape_with_order((1, *n)).expect("one row"), 1)
+            }
+            [k, n] if *n == n_features_in && (*k >= 2 || (*k == 1 && !ravel_single_target)) => {
+                (coef.into_dimensionality().expect("two dimensions"), 2)
+            }
+            _ => {
+                return Err(invalid(format!(
+                    "`coef_` has the shape {shape:?}, which does not match {n_features_in} \
+                     features."
+                )));
+            }
+        };
+        let n_targets = coef.nrows();
+        let intercept = if !fit_intercept {
+            if intercept.shape() != [] as [usize; 0] || intercept[[]] != 0.0 {
+                return Err(invalid(
+                    "`intercept_` must be 0.0 without fit_intercept.".to_owned(),
+                ));
+            }
+            None
+        } else {
+            match intercept.shape() {
+                [] if y_ndim == 1 => Some(Array1::from_elem(1, intercept[[]])),
+                [k] if *k == n_targets && (y_ndim == 2 || ravel_single_target) => {
+                    y_ndim = 2;
+                    Some(intercept.into_dimensionality().expect("one dimension"))
+                }
+                _ => {
+                    return Err(invalid(format!(
+                        "`intercept_` has the shape {:?}, which does not match `coef_`.",
+                        intercept.shape()
+                    )));
+                }
+            }
+        };
+        Ok(Self {
+            n_features_in,
+            y_ndim,
+            coef,
+            intercept,
+            ravel_single_target,
+        })
     }
 
     fn coef_is_1d(&self) -> bool {

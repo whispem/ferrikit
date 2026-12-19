@@ -22,8 +22,9 @@ import sys
 
 import numpy as np
 import sklearn
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.dummy import DummyRegressor
+from sklearn.linear_model import LinearRegression, LogisticRegression, Ridge
+from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
 
 # The exporter is imported from the repository without writing bytecode
 # next to it.
@@ -64,22 +65,40 @@ def data(seed, n_samples, n_features, dtype=np.float64):
     return (rng.randn(n_samples, n_features) * scales + offsets).astype(dtype)
 
 
-def scaler_case(name, params, X, X_test, sample_weight=None):
-    model = StandardScaler(**params).fit(X, sample_weight=sample_weight)
+def scaler_case(name, params, X, X_test, sample_weight=None, cls=StandardScaler):
+    fit_params = {} if sample_weight is None else {"sample_weight": sample_weight}
+    model = cls(**params).fit(X, **fit_params)
     exported = ferrikit_export.to_dict(model)
-    # partial_fit continues from n_samples_seen_, mean_ and var_.
-    updated = StandardScaler(**params).fit(X, sample_weight=sample_weight)
-    updated.partial_fit(X_test)
-    return {
+    case = {
         "name": name,
-        "estimator": "StandardScaler",
+        "estimator": cls.__name__,
         "model": exported,
         "X_test": encode(X_test),
         # copy=False transforms in place: each call gets its own copy.
         "transform": encode(model.transform(X_test.copy())),
         "inverse_transform": encode(model.inverse_transform(X_test.copy())),
-        "partial_fit": ferrikit_export.to_dict(updated)["attributes"],
     }
+    if hasattr(model, "partial_fit"):
+        # partial_fit continues from the fitted statistics.
+        updated = cls(**params).fit(X, **fit_params)
+        updated.partial_fit(X_test)
+        case["partial_fit"] = ferrikit_export.to_dict(updated)["attributes"]
+    return case
+
+
+def regressor_case(name, cls, params, X, y, X_test, fixture_rtol=None):
+    model = cls(**params).fit(X, y)
+    case = {
+        "name": name,
+        "estimator": cls.__name__,
+        "model": ferrikit_export.to_dict(model),
+        "X_test": encode(X_test),
+        "predict": encode(model.predict(X_test)),
+    }
+    if fixture_rtol is not None:
+        case["fixture_rtol"] = fixture_rtol
+        case["fixture_atol"] = fixture_rtol
+    return case
 
 
 def logistic_case(name, params, X, y, X_test, label_kind, sample_weight=None):
@@ -120,6 +139,86 @@ def scaler_cases():
         scaler_case("constant_feature", {}, constant, X_test),
         scaler_case("sample_weight", {}, X, X_test, sample_weight=weights),
         scaler_case("float32", {}, X.astype(np.float32), X_test.astype(np.float32)),
+        scaler_case("min_max", {}, X, X_test, cls=MinMaxScaler),
+        scaler_case(
+            "min_max_range_clip",
+            {"feature_range": (-1.0, 2.0), "clip": True},
+            X,
+            X_test * 3.0,
+            cls=MinMaxScaler,
+        ),
+        scaler_case("min_max_missing_values", {}, nan_X, nan_test, cls=MinMaxScaler),
+        scaler_case("min_max_constant_feature", {}, constant, X_test, cls=MinMaxScaler),
+        scaler_case(
+            "min_max_float32", {}, X.astype(np.float32), X_test.astype(np.float32), cls=MinMaxScaler
+        ),
+        scaler_case("max_abs", {}, X, X_test, cls=MaxAbsScaler),
+        scaler_case("max_abs_clip", {"clip": True}, X, X_test * 3.0, cls=MaxAbsScaler),
+        scaler_case("max_abs_missing_values", {}, nan_X, nan_test, cls=MaxAbsScaler),
+        scaler_case("robust", {}, X, X_test, cls=RobustScaler),
+        scaler_case("robust_without_centering", {"with_centering": False}, X, X_test, cls=RobustScaler),
+        scaler_case("robust_without_scaling", {"with_scaling": False}, X, X_test, cls=RobustScaler),
+        scaler_case(
+            "robust_quantile_range",
+            {"quantile_range": (10.0, 90.0), "unit_variance": True},
+            X,
+            X_test,
+            cls=RobustScaler,
+        ),
+        scaler_case("robust_missing_values", {}, nan_X, nan_test, cls=RobustScaler),
+    ]
+
+
+def regressor_cases():
+    X = data(8, 30, 3)
+    X_test = data(9, 6, 3)
+    noise = np.random.RandomState(10).randn(30, 2) * 0.3
+    y = X @ np.array([[1.5, -0.5], [0.2, 2.0], [-1.0, 0.7]]) + np.array([3.0, -1.0]) + noise
+    deficient = np.column_stack([X[:, 0], X[:, 1], X[:, 0] - 2.0 * X[:, 1]])
+    deficient_test = np.column_stack([X_test[:, 0], X_test[:, 1], X_test[:, 0] - 2.0 * X_test[:, 1]])
+    y1 = y[:, 0]
+    column = y[:, :1]
+    X32 = X.astype(np.float32)
+    X32_test = X_test.astype(np.float32)
+    return [
+        regressor_case("linear", LinearRegression, {}, X, y1, X_test),
+        regressor_case("linear_column", LinearRegression, {}, X, column, X_test),
+        regressor_case("linear_two_targets", LinearRegression, {}, X, y, X_test),
+        regressor_case("linear_no_intercept", LinearRegression, {"fit_intercept": False}, X, y1, X_test),
+        regressor_case(
+            "linear_no_intercept_two_targets",
+            LinearRegression,
+            {"fit_intercept": False},
+            X,
+            y,
+            X_test,
+        ),
+        regressor_case("linear_positive", LinearRegression, {"positive": True}, X, y1, X_test),
+        regressor_case("linear_rank_deficient", LinearRegression, {}, deficient, y1, deficient_test),
+        regressor_case(
+            "linear_float32", LinearRegression, {}, X32, y1.astype(np.float32), X32_test, FLOAT32_FIT_RTOL
+        ),
+        regressor_case("ridge", Ridge, {}, X, y1, X_test),
+        regressor_case("ridge_column", Ridge, {}, X, column, X_test),
+        regressor_case("ridge_column_no_intercept", Ridge, {"fit_intercept": False}, X, column, X_test),
+        regressor_case("ridge_two_targets", Ridge, {"alpha": np.array([0.5, 3.0])}, X, y, X_test),
+        regressor_case("ridge_no_intercept", Ridge, {"fit_intercept": False, "alpha": 10.0}, X, y, X_test),
+        regressor_case("ridge_svd", Ridge, {"solver": "svd"}, X, y1, X_test),
+        regressor_case("ridge_lsqr", Ridge, {"solver": "lsqr"}, X, y, X_test, FLOAT64_FIT_RTOL),
+        regressor_case("ridge_sparse_cg", Ridge, {"solver": "sparse_cg"}, X, y1, X_test, FLOAT64_FIT_RTOL),
+        regressor_case(
+            "ridge_sag",
+            Ridge,
+            {"solver": "sag", "random_state": 0, "max_iter": 5000, "tol": 1e-10},
+            X,
+            y1,
+            X_test,
+            FLOAT64_FIT_RTOL,
+        ),
+        regressor_case(
+            "ridge_lbfgs_positive", Ridge, {"solver": "lbfgs", "positive": True}, X, y1, X_test, FLOAT64_FIT_RTOL
+        ),
+        regressor_case("ridge_float32", Ridge, {}, X32, y1.astype(np.float32), X32_test, FLOAT32_FIT_RTOL),
     ]
 
 
@@ -186,10 +285,11 @@ def check_exporter_errors():
     X = data(6, 20, 2)
     y = np.arange(20) % 2
     expect_error(
-        lambda: ferrikit_export.to_dict(MinMaxScaler().fit(X)),
+        lambda: ferrikit_export.to_dict(DummyRegressor().fit(X, y)),
         TypeError,
-        "Cannot export a MinMaxScaler: the supported estimators are "
-        "LogisticRegression, StandardScaler.",
+        "Cannot export a DummyRegressor: the supported estimators are "
+        "LinearRegression, LogisticRegression, MaxAbsScaler, MinMaxScaler, Ridge, "
+        "RobustScaler, StandardScaler.",
     )
 
     class Subclass(StandardScaler):
@@ -223,7 +323,7 @@ def main():
     output = {
         "sklearn_version": sklearn.__version__,
         "numpy_version": np.__version__,
-        "cases": scaler_cases() + logistic_cases(),
+        "cases": scaler_cases() + logistic_cases() + regressor_cases(),
     }
     with open(sys.argv[1], "w") as handle:
         json.dump(output, handle, indent=1, allow_nan=False)
