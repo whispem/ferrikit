@@ -15,6 +15,7 @@ categories.workspace = true
 include.workspace = true
 
 [dependencies]
+ferrikit-compose.workspace = true
 ferrikit-core.workspace = true
 ferrikit-linear.workspace = true
 ferrikit-metrics.workspace = true

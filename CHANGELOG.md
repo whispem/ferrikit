@@ -18,6 +18,19 @@ and this project adheres to
 - `ModelFile::has` and `ModelFile::string`, for optional attributes such
   as `rank_`, which `LinearRegression` leaves unset with `positive=True`,
   and string attributes such as `solver_`.
+- `ferrikit::pipeline::Pipeline` and `make_pipeline`, in the new
+  `ferrikit-compose` crate, as `sklearn.pipeline`: steps with
+  `"passthrough"` and `None`, the checks of `_validate_steps`, `get_params`
+  and `set_params` with `<step>__<parameter>`, indexing, slicing and named
+  steps, `fit`, `fit_transform`, `predict`, `predict_proba`,
+  `predict_log_proba`, `decision_function`, `score`, `transform`,
+  `inverse_transform`, `classes_`, `n_features_in_`, and
+  `<step>__sample_weight` routing, with the errors of scikit-learn.
+  Pipelines nest. `memory` and `verbose=True` return `Unsupported`, and
+  `transform_input` the error of scikit-learn without metadata routing.
+- `tools/oracle/pipeline.py` and a test that compare 15 fitted pipelines,
+  their parameters, `make_pipeline` names, indexing and 40 errors with
+  scikit-learn.
 - `Error::Key`, for `KeyError`; `Estimator::python_module`,
   `Estimator::python_type` and `Estimator::clone_fitted`;
   `DynEstimator::has_method` and `Features::reborrow`.

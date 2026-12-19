@@ -1,0 +1,22 @@
+[package]
+name = "ferrikit-compose"
+description = "Meta-estimators of ferrikit: sklearn.pipeline so far."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/ferrikit-compose"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+include.workspace = true
+
+[dependencies]
+ferrikit-core.workspace = true
+ndarray.workspace = true
+
+[lints]
+workspace = true

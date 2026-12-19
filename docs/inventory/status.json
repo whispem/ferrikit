@@ -228,6 +228,16 @@
   "rust_equivalent": "ferrikit_metrics::root_mean_squared_error",
   "status": "verified"
  },
+ "sklearn.pipeline.Pipeline": {
+  "notes": "Steps with passthrough and None, _validate_steps, get_params and set_params with <step>__<parameter>, indexing, slicing and named steps, fit, fit_transform, predict, predict_proba, predict_log_proba, decision_function, score, transform, inverse_transform, classes_, n_features_in_ and <step>__sample_weight routing, with the errors of scikit-learn, compared with scikit-learn 1.9.1 in crates/ferrikit/tests/sklearn_pipeline.rs. Not implemented: memory and verbose=True (Unsupported), transform_input and metadata routing, other fit parameters than sample_weight, set_output, fit_predict, score_samples, feature_names_in_, get_feature_names_out. Deviations: parameter types are checked by set_params instead of fit; slicing copies the fitted steps instead of sharing them.",
+  "rust_equivalent": "ferrikit_compose::pipeline::Pipeline",
+  "status": "in_progress"
+ },
+ "sklearn.pipeline.make_pipeline": {
+  "notes": "Step names from the lowercase class names, numbered when repeated, compared with scikit-learn 1.9.1 in crates/ferrikit/tests/sklearn_pipeline.rs. The memory, transform_input and verbose arguments are not taken; set them on the returned Pipeline.",
+  "rust_equivalent": "ferrikit_compose::pipeline::make_pipeline",
+  "status": "in_progress"
+ },
  "sklearn.preprocessing.MaxAbsScaler": {
   "notes": "Dense input. clip, fit, partial_fit, transform, inverse_transform, fit_transform, get_feature_names_out, NaN handling, near-constant features and fitted attributes, compared with scikit-learn 1.9.1 in crates/ferrikit-preprocessing/tests/sklearn_scalers.rs, including errors and NumPy warnings, for float64 and float32. Statistics are computed in f64, where scikit-learn computes float32 input in float32. Not implemented: sparse input, set_output, metadata routing and feature_names_in_ (no data frames). The copy parameter has no effect because transformations return new arrays. Parameter types are checked by set_params instead of fit.",
   "rust_equivalent": "ferrikit_preprocessing::MaxAbsScaler",

@@ -33,6 +33,35 @@
 //! # }
 //! ```
 //!
+//! # Pipelines
+//!
+//! [`pipeline::Pipeline`] chains transformers and a final estimator, as
+//! `sklearn.pipeline.Pipeline`.
+//!
+//! ```
+//! use ferrikit::base::{Estimator, FitSupervised, ParamValue, Predict};
+//! use ferrikit::linear_model::LogisticRegression;
+//! use ferrikit::pipeline::{Step, make_pipeline};
+//! use ferrikit::preprocessing::StandardScaler;
+//! use ndarray::{ArrayD, array};
+//!
+//! # fn main() -> ferrikit::exceptions::Result<()> {
+//! let x = array![[0.0, 10.0], [1.0, 20.0], [2.0, 15.0], [3.0, 30.0], [4.0, 25.0]];
+//! let y = array![0_i64, 0, 1, 1, 1];
+//!
+//! let mut model = make_pipeline(vec![
+//!     Step::estimator(StandardScaler::new()),
+//!     Step::estimator(LogisticRegression::<i64>::new()),
+//! ]);
+//! model.set_params(&[("logisticregression__C", ParamValue::Float(10.0))])?;
+//! model.fit(x.view(), y.view().into_dyn())?;
+//! let labels: ArrayD<i64> = model.predict(x.view())?;
+//! assert_eq!(labels.len(), 5);
+//! assert_eq!(model.classes::<i64>()?, vec![0, 1]);
+//! # Ok(())
+//! # }
+//! ```
+//!
 //! # Models fitted with scikit-learn
 //!
 //! A model fitted in Python and exported with `python/ferrikit_export.py`
@@ -108,6 +137,11 @@ pub mod utils {
     pub mod multiclass {
         pub use ferrikit_core::multiclass::*;
     }
+}
+
+/// Pipelines, as `sklearn.pipeline`.
+pub mod pipeline {
+    pub use ferrikit_compose::pipeline::*;
 }
 
 /// Preprocessing estimators, as `sklearn.preprocessing`.

@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/ferrikit",
+    "crates/ferrikit-compose",
     "crates/ferrikit-core",
     "crates/ferrikit-linear",
     "crates/ferrikit-metrics",
@@ -25,6 +26,7 @@ categories = ["science", "mathematics", "algorithms"]
 include = ["src/**/*.rs", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_LICENSES"]
 
 [workspace.dependencies]
+ferrikit-compose = { path = "crates/ferrikit-compose", version = "0.7.0" }
 ferrikit-core = { path = "crates/ferrikit-core", version = "0.7.0" }
 ferrikit-linear = { path = "crates/ferrikit-linear", version = "0.7.0" }
 ferrikit-metrics = { path = "crates/ferrikit-metrics", version = "0.7.0" }

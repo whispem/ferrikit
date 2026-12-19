@@ -64569,7 +64569,7 @@
     }
    ],
    "module": "sklearn.pipeline",
-   "notes": "",
+   "notes": "Steps with passthrough and None, _validate_steps, get_params and set_params with <step>__<parameter>, indexing, slicing and named steps, fit, fit_transform, predict, predict_proba, predict_log_proba, decision_function, score, transform, inverse_transform, classes_, n_features_in_ and <step>__sample_weight routing, with the errors of scikit-learn, compared with scikit-learn 1.9.1 in crates/ferrikit/tests/sklearn_pipeline.rs. Not implemented: memory and verbose=True (Unsupported), transform_input and metadata routing, other fit parameters than sample_weight, set_output, fit_predict, score_samples, feature_names_in_, get_feature_names_out. Deviations: parameter types are checked by set_params instead of fit; slicing copies the fitted steps instead of sharing them.",
    "parameters": [
     {
      "default": null,
@@ -64602,9 +64602,9 @@
     "n_features_in_",
     "named_steps"
    ],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_compose::pipeline::Pipeline",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "A sequence of data transformers with an optional final predictor.",
    "symbol": "Pipeline"
   },
@@ -64657,7 +64657,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.pipeline",
-   "notes": "",
+   "notes": "Step names from the lowercase class names, numbered when repeated, compared with scikit-learn 1.9.1 in crates/ferrikit/tests/sklearn_pipeline.rs. The memory, transform_input and verbose arguments are not taken; set them on the returned Pipeline.",
    "parameters": [
     {
      "default": null,
@@ -64685,9 +64685,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_compose::pipeline::make_pipeline",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Construct a :class:`Pipeline` from the given estimators.",
    "symbol": "make_pipeline"
   },
