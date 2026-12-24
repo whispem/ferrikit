@@ -23,6 +23,9 @@
 //! Parameter values are `null`, booleans, integers, floats, strings, or
 //! objects with one key: `{"float": "nan"}` (also `"inf"` and `"-inf"`),
 //! `{"tuple": [...]}`, `{"list": [...]}` and `{"dict": [[key, value], ...]}`.
+//! The steps of a `Pipeline` hold fitted estimators, which are written as
+//! `{"model": {...}}`, a model file of their own; such parameters are read
+//! with [`ModelFile::steps`].
 //! Attributes are `null`, integers, floats, or arrays written as
 //! `{"shape": [...], "dtype": "...", "data": [...]}` with the values in
 //! row-major order; non-finite floats are the strings `"nan"`, `"inf"` and
@@ -61,7 +64,32 @@ pub struct ModelFile {
     estimator: String,
     sklearn_version: String,
     params: Vec<(String, ParamValue)>,
+    /// Parameters that hold model files, kept as JSON and read by
+    /// [`ModelFile::steps`]; `params` holds `None` for them.
+    nested: Vec<(String, Json)>,
     attributes: Vec<(String, Json)>,
+}
+
+/// A step of a `Pipeline` in a model file.
+#[derive(Debug, Clone)]
+pub enum StepFile {
+    /// A fitted estimator.
+    Model(ModelFile),
+    /// The string `"passthrough"`.
+    Passthrough,
+    /// `None`.
+    None,
+}
+
+/// Whether a parameter value holds a model file, at any depth.
+fn holds_model(value: &Json) -> bool {
+    match value {
+        Json::Object(entries) => entries
+            .iter()
+            .any(|(key, value)| key == "model" || holds_model(value)),
+        Json::Array(items) => items.iter().any(holds_model),
+        _ => false,
+    }
 }
 
 fn invalid(message: impl Into<String>) -> Error {
@@ -142,10 +170,14 @@ impl ModelFile {
     /// estimator.
     pub fn from_json(text: &str) -> Result<Self> {
         let document = Json::parse(text).map_err(|e| invalid(format!("not valid JSON ({e}).")))?;
+        Self::from_document(&document)
+    }
+
+    fn from_document(document: &Json) -> Result<Self> {
         let Some(keys) = document.as_object() else {
             return Err(invalid("the document must be a JSON object."));
         };
-        if string_field(&document, "format")? != FORMAT {
+        if string_field(document, "format")? != FORMAT {
             return Err(invalid(format!("`format` must be {FORMAT:?}.")));
         }
         match document.get("format_version").and_then(Json::as_i64) {
@@ -158,14 +190,21 @@ impl ModelFile {
             }
             None => return Err(invalid("`format_version` must be an integer.")),
         }
-        let estimator = string_field(&document, "estimator")?;
-        let sklearn_version = string_field(&document, "sklearn_version")?;
+        let estimator = string_field(document, "estimator")?;
+        let sklearn_version = string_field(document, "sklearn_version")?;
         let Some(Json::Object(params)) = document.get("params") else {
             return Err(invalid("`params` must be a JSON object."));
         };
+        let mut nested = Vec::new();
         let params = params
             .iter()
-            .map(|(name, value)| Ok((name.clone(), param_value(value)?)))
+            .map(|(name, value)| {
+                if holds_model(value) {
+                    nested.push((name.clone(), value.clone()));
+                    return Ok((name.clone(), ParamValue::None));
+                }
+                Ok((name.clone(), param_value(value)?))
+            })
             .collect::<Result<_>>()?;
         let Some(Json::Object(attributes)) = document.get("attributes") else {
             return Err(invalid("`attributes` must be a JSON object."));
@@ -187,8 +226,62 @@ impl ModelFile {
             estimator,
             sklearn_version,
             params,
+            nested,
             attributes: attributes.clone(),
         })
+    }
+
+    /// The steps of the parameter `name` of a `Pipeline`: a list of
+    /// `(name, step)` pairs whose steps are model files, `"passthrough"` or
+    /// `None`.
+    pub fn steps(&self, name: &str) -> Result<Vec<(String, StepFile)>> {
+        let not_steps = || invalid(format!("`{name}` must be a list of (name, step) pairs."));
+        let value = match self.nested.iter().find(|(n, _)| n == name) {
+            Some((_, value)) => value.clone(),
+            None if self.params.iter().any(|(n, _)| n == name) => {
+                return match self.params.iter().find(|(n, _)| n == name) {
+                    Some((_, ParamValue::List(items))) if items.is_empty() => Ok(Vec::new()),
+                    _ => Err(invalid(format!(
+                        "`{name}` holds no model file; its steps must be fitted estimators, \
+                         \"passthrough\" or None."
+                    ))),
+                };
+            }
+            None => return Err(invalid(format!("the parameter `{name}` is missing."))),
+        };
+        let items = value
+            .get("list")
+            .and_then(Json::as_array)
+            .ok_or_else(not_steps)?;
+        items
+            .iter()
+            .map(|item| {
+                let pair = item
+                    .get("tuple")
+                    .and_then(Json::as_array)
+                    .ok_or_else(not_steps)?;
+                let [step_name, step] = pair else {
+                    return Err(not_steps());
+                };
+                let step_name = step_name.as_str().ok_or_else(not_steps)?.to_owned();
+                let step = match step {
+                    Json::Null => StepFile::None,
+                    Json::String(s) if s == "passthrough" => StepFile::Passthrough,
+                    other => match other.get("model") {
+                        Some(document) if other.as_object().is_some_and(|o| o.len() == 1) => {
+                            StepFile::Model(Self::from_document(document)?)
+                        }
+                        _ => {
+                            return Err(invalid(format!(
+                                "the step `{step_name}` must be a model file, \"passthrough\" \
+                                 or None."
+                            )));
+                        }
+                    },
+                };
+                Ok((step_name, step))
+            })
+            .collect()
     }
 
     /// Reads and parses a model file.
@@ -255,6 +348,28 @@ impl ModelFile {
     /// Sets the parameters of the file on `estimator` with
     /// [`Estimator::set_param`], which checks their types.
     pub fn apply_params(&self, estimator: &mut dyn Estimator) -> Result<()> {
+        self.apply_params_except(estimator, &[])
+    }
+
+    /// [`ModelFile::apply_params`] for the parameters other than `skipped`,
+    /// which the caller sets itself, such as the steps of a `Pipeline`.
+    /// Parameters that hold model files must be among them.
+    pub fn apply_params_except(
+        &self,
+        estimator: &mut dyn Estimator,
+        skipped: &[&str],
+    ) -> Result<()> {
+        if let Some((name, _)) = self
+            .nested
+            .iter()
+            .find(|(n, _)| !skipped.contains(&n.as_str()))
+        {
+            return Err(invalid(format!(
+                "the parameter `{name}` of {} holds a model file, which only the steps of a \
+                 Pipeline can.",
+                self.estimator
+            )));
+        }
         let known: Vec<&str> = estimator.params().iter().map(|p| p.name).collect();
         for name in &known {
             if !self.params.iter().any(|(n, _)| n == name) {
@@ -268,7 +383,9 @@ impl ModelFile {
                     self.estimator
                 )));
             }
-            estimator.set_param(name, value.clone())?;
+            if !skipped.contains(&name.as_str()) {
+                estimator.set_param(name, value.clone())?;
+            }
         }
         Ok(())
     }
@@ -547,6 +664,56 @@ mod tests {
             .unwrap_err()
             .to_string();
         assert!(error.contains("`b_` is missing"), "{error}");
+    }
+
+    #[test]
+    fn reads_the_steps_of_a_pipeline() {
+        let inner = document("{}", r#"{"a_": 1}"#);
+        let text = document(
+            &format!(
+                r#"{{"steps": {{"list": [
+                    {{"tuple": ["scale", {{"model": {inner}}}]}},
+                    {{"tuple": ["skip", "passthrough"]}},
+                    {{"tuple": ["none", null]}}]}},
+                   "verbose": false}}"#
+            ),
+            "{}",
+        );
+        let file = ModelFile::from_json(&text).unwrap();
+        let steps = file.steps("steps").unwrap();
+        let names: Vec<&str> = steps.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["scale", "skip", "none"]);
+        match &steps[0].1 {
+            StepFile::Model(model) => {
+                assert_eq!(model.estimator(), "Thing");
+                assert_eq!(model.usize("a_").unwrap(), 1);
+            }
+            other => panic!("{other:?}"),
+        }
+        assert!(matches!(steps[1].1, StepFile::Passthrough));
+        assert!(matches!(steps[2].1, StepFile::None));
+        let error = file.steps("verbose").unwrap_err().to_string();
+        assert!(error.contains("`verbose` holds no model file"), "{error}");
+        assert!(file.steps("missing").is_err());
+    }
+
+    #[test]
+    fn model_files_in_parameters_belong_to_steps() {
+        let inner = document("{}", "{}");
+        let text = document(&format!(r#"{{"steps": {{"model": {inner}}}}}"#), "{}");
+        let file = ModelFile::from_json(&text).unwrap();
+        let error = file.steps("steps").unwrap_err().to_string();
+        assert!(
+            error.contains("must be a list of (name, step) pairs"),
+            "{error}"
+        );
+        let text = document(
+            r#"{"steps": {"list": [{"tuple": ["a", "other"]}, {"tuple": ["b", {"model": 1}]}]}}"#,
+            "{}",
+        );
+        let file = ModelFile::from_json(&text).unwrap();
+        let error = file.steps("steps").unwrap_err().to_string();
+        assert!(error.contains("`a` must be a model file"), "{error}");
     }
 
     #[test]
