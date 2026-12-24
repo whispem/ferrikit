@@ -24,6 +24,7 @@ import numpy as np
 import sklearn
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LinearRegression, LogisticRegression, Ridge
+from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
 
 # The exporter is imported from the repository without writing bytecode
@@ -272,6 +273,88 @@ def logistic_cases():
     ]
 
 
+def pipeline_case(name, pipeline, X, y, X_test, label_kind, fixture_rtol=FLOAT64_FIT_RTOL):
+    pipeline.fit(X, y)
+    case = {
+        "name": name,
+        "estimator": "Pipeline",
+        "label_kind": label_kind,
+        "fixture_rtol": fixture_rtol,
+        "fixture_atol": fixture_rtol,
+        "model": ferrikit_export.to_dict(pipeline),
+        "X_test": encode(X_test),
+    }
+    for method in ["predict", "predict_proba", "decision_function", "transform"]:
+        if hasattr(pipeline, method):
+            case[method] = encode(getattr(pipeline, method)(X_test))
+    return case
+
+
+def pipeline_cases():
+    X = data(11, 50, 3)
+    X_test = data(12, 8, 3)
+    scores = X @ np.array([1.0, -0.7, 0.4]) + np.random.RandomState(13).randn(50)
+    three = np.digitize(scores, np.quantile(scores, [1 / 3, 2 / 3])).astype(np.int64)
+    names = np.array(["cat", "dog", "emu"])[three]
+    targets = X @ np.array([2.0, -1.0, 0.5]) + 3.0 + np.random.RandomState(14).randn(50) * 0.2
+    return [
+        pipeline_case(
+            "pipeline_scaler_logistic",
+            make_pipeline(StandardScaler(), LogisticRegression()),
+            X,
+            three,
+            X_test,
+            "int",
+        ),
+        pipeline_case(
+            "pipeline_string_labels",
+            Pipeline([("scale", RobustScaler()), ("skip", "passthrough"), ("clf", LogisticRegression(C=0.5))]),
+            X,
+            names,
+            X_test,
+            "str",
+        ),
+        pipeline_case(
+            "pipeline_ridge",
+            Pipeline([("none", None), ("range", MinMaxScaler((-1, 1))), ("reg", Ridge(alpha=0.3))]),
+            X,
+            targets,
+            X_test,
+            "float",
+        ),
+        pipeline_case(
+            "pipeline_nested",
+            Pipeline(
+                [
+                    ("prep", make_pipeline(StandardScaler(), MaxAbsScaler())),
+                    ("reg", LinearRegression()),
+                ]
+            ),
+            X,
+            targets,
+            X_test,
+            "float",
+        ),
+        pipeline_case(
+            "pipeline_transformers",
+            make_pipeline(StandardScaler(), MinMaxScaler()),
+            X,
+            None,
+            X_test,
+            "float",
+        ),
+        pipeline_case(
+            "pipeline_float32",
+            make_pipeline(StandardScaler(), LogisticRegression()),
+            X.astype(np.float32),
+            three,
+            X_test.astype(np.float32),
+            "int",
+            FLOAT32_FIT_RTOL,
+        ),
+    ]
+
+
 def expect_error(function, error_type, message):
     try:
         function()
@@ -288,8 +371,8 @@ def check_exporter_errors():
         lambda: ferrikit_export.to_dict(DummyRegressor().fit(X, y)),
         TypeError,
         "Cannot export a DummyRegressor: the supported estimators are "
-        "LinearRegression, LogisticRegression, MaxAbsScaler, MinMaxScaler, Ridge, "
-        "RobustScaler, StandardScaler.",
+        "LinearRegression, LogisticRegression, MaxAbsScaler, MinMaxScaler, Pipeline, "
+        "Ridge, RobustScaler, StandardScaler.",
     )
 
     class Subclass(StandardScaler):
@@ -312,6 +395,16 @@ def check_exporter_errors():
         "Cannot export the parameter 'random_state': values of type RandomState "
         "are not supported.",
     )
+    expect_error(
+        lambda: ferrikit_export.to_dict(make_pipeline(StandardScaler(), LogisticRegression())),
+        sklearn.exceptions.NotFittedError,
+        "This Pipeline instance is not fitted yet.",
+    )
+    expect_error(
+        lambda: ferrikit_export.to_dict(make_pipeline(StandardScaler(), DummyRegressor()).fit(X, y)),
+        TypeError,
+        "Cannot export the parameter 'steps': values of type DummyRegressor are not supported.",
+    )
     text = ferrikit_export.dumps(StandardScaler().fit(X))
     assert json.loads(text)["sklearn_version"] == REFERENCE_VERSION
 
@@ -323,7 +416,7 @@ def main():
     output = {
         "sklearn_version": sklearn.__version__,
         "numpy_version": np.__version__,
-        "cases": scaler_cases() + logistic_cases() + regressor_cases(),
+        "cases": scaler_cases() + logistic_cases() + regressor_cases() + pipeline_cases(),
     }
     with open(sys.argv[1], "w") as handle:
         json.dump(output, handle, indent=1, allow_nan=False)

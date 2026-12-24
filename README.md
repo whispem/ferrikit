@@ -217,7 +217,17 @@ holds no code, so unlike a pickle it is safe to load. These estimators can
 be loaded, whatever the solver used for fitting:
 
 - `LinearRegression`, `Ridge` and `LogisticRegression`;
-- `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`.
+- `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`;
+- `Pipeline` of them, nested or not, with `"passthrough"` and `None` steps.
+
+`ferrikit::model_file::load` loads any of them as a `Box<dyn Estimator>`,
+and `load_pipeline` gives a `Pipeline`:
+
+```rust,ignore
+use ferrikit::model_file::{ModelFile, load_pipeline};
+
+let model = load_pipeline::<i64>(&ModelFile::read("pipeline.json")?)?;
+```
 
 The tests export models fitted with scikit-learn 1.9.1, load them and check
 that ferrikit gives the same outputs; loading a model fitted with another
@@ -243,8 +253,8 @@ cargo test --workspace --doc --locked
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
-- Model files can be loaded for seven estimators only, and ferrikit cannot
-  write them yet. They do not keep
+- Model files can be loaded for seven estimators and pipelines of them
+  only, and ferrikit cannot write them yet. They do not keep
   `feature_names_in_`: the columns of the data must be in the order used
   for fitting.
 - The tests do not run on WebAssembly targets; the CI only builds the
