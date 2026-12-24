@@ -278,6 +278,26 @@ cargo test --workspace --doc --locked
 
 ## Versions
 
+### 0.7.0
+
+Pipelines, in Rust and from Python.
+
+- `ferrikit::pipeline::Pipeline` and `make_pipeline`, as
+  `sklearn.pipeline`: steps with `"passthrough"` and `None`,
+  `<step>__<parameter>`, indexing and slicing, `fit`, `predict`,
+  `predict_proba`, `transform`, `score` and the other methods, and
+  `<step>__sample_weight` routing. 15 fitted pipelines and 40 error cases
+  are compared with scikit-learn.
+- Model files for `LinearRegression`, `Ridge`, `MinMaxScaler`,
+  `MaxAbsScaler`, `RobustScaler` and `Pipeline`, nested or not.
+  `ferrikit::model_file::load` loads any supported estimator.
+- Estimators can be called through `Box<dyn Estimator>`, with
+  `ferrikit::base::dynamic`.
+- Fix: the defaults `intercept_scaling=1` of `LogisticRegression` and
+  `feature_range=(0, 1)` of `MinMaxScaler` print as integers.
+
+Breaking: `ModelFile::expect` takes a third argument.
+
 ### 0.6.0
 
 Train in Python, predict in Rust.

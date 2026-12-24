@@ -8,6 +8,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-24
+
+`sklearn.pipeline` comes to ferrikit: `Pipeline` and `make_pipeline`, with
+the parameters, methods and errors of scikit-learn. Pipelines fitted with
+scikit-learn, and five more estimators, can be loaded from model files.
+
 ### Added
 
 - Model files for `LinearRegression`, `Ridge`, `MinMaxScaler`,
@@ -65,6 +71,11 @@ and this project adheres to
 
 - Breaking: `ModelFile::expect` takes the optional attributes as a third
   argument.
+- The `Float` trait has two more methods, `features` and
+  `from_feature_array`; it is sealed, so no implementation outside ferrikit
+  breaks. `Estimator` has new methods with default implementations.
+- The new crate `ferrikit-compose` holds the meta-estimators; the
+  `ferrikit` crate re-exports it as `ferrikit::pipeline`.
 
 ## [0.6.0] - 2026-12-16
 
