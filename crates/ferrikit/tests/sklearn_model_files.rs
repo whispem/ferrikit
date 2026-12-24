@@ -848,3 +848,148 @@ fn inconsistent_files_of_other_estimators_are_rejected() {
         assert_eq!(error, message, "{base}");
     }
 }
+
+fn check_pipeline<F: Float, T: FixtureLabel>(case: &Value) {
+    use ferrikit::base::Estimator;
+    use ferrikit::model_file::load_pipeline;
+    let name = case["name"].as_str().unwrap();
+    let (pipeline, warnings) = capture_warnings(|| load_pipeline::<T>(&load(&case["model"])));
+    let pipeline = pipeline.unwrap_or_else(|e| panic!("{name}: {e}"));
+    assert!(warnings.is_empty(), "{name}: {warnings:?}");
+    assert!(pipeline.is_fitted(), "{name}");
+    let x = float_array(&case["X_test"])
+        .into_dimensionality::<Ix2>()
+        .unwrap();
+    let x = x.mapv(F::from_f64);
+    let float32 = F::DTYPE == "float32";
+    let (rtol, atol) = tolerances(float32);
+    if let Some(expected) = case.get("predict") {
+        let predicted: ArrayD<T> = Predict::<F, T>::predict(&pipeline, x.view()).unwrap();
+        if expected["dtype"] == "float64" || expected["dtype"] == "float32" {
+            let predicted = predicted.mapv(|v| v.float_value().unwrap());
+            assert_allclose(
+                predicted.view(),
+                float_array(expected).view(),
+                rtol,
+                atol,
+                &format!("{name}: predict"),
+            );
+        } else {
+            assert_eq!(
+                predicted.iter().cloned().collect::<Vec<T>>(),
+                labels::<T>(expected),
+                "{name}: predict"
+            );
+        }
+    }
+    if let Some(expected) = case.get("predict_proba") {
+        let Probabilities::Single(proba) =
+            PredictProba::<F>::predict_proba(&pipeline, x.view()).unwrap()
+        else {
+            panic!("{name}: one output");
+        };
+        let proba = proba.into_dyn();
+        if float32 {
+            assert_float32_values(&proba, &format!("{name}: predict_proba"));
+        }
+        assert_allclose(
+            proba.view(),
+            float_array(expected).view(),
+            rtol,
+            atol,
+            &format!("{name}: predict_proba"),
+        );
+    }
+    if let Some(expected) = case.get("decision_function") {
+        let scores = pipeline.decision_function(x.view()).unwrap();
+        assert_allclose(
+            scores.view(),
+            float_array(expected).view(),
+            rtol,
+            atol,
+            &format!("{name}: decision_function"),
+        );
+    }
+    if let Some(expected) = case.get("transform") {
+        let transformed = Transform::<F>::transform(&pipeline, x.view()).unwrap();
+        assert_allclose(
+            transformed.mapv(Float::as_f64).into_dyn().view(),
+            float_array(expected).view(),
+            rtol,
+            atol,
+            &format!("{name}: transform"),
+        );
+    }
+}
+
+#[test]
+fn pipelines_match_scikit_learn() {
+    for case in cases("Pipeline") {
+        let float32 = is_float32(&case["X_test"]);
+        match (case["label_kind"].as_str().unwrap(), float32) {
+            ("int", false) => check_pipeline::<f64, i64>(&case),
+            ("int", true) => check_pipeline::<f32, i64>(&case),
+            ("str", false) => check_pipeline::<f64, String>(&case),
+            ("float", false) => check_pipeline::<f64, f64>(&case),
+            other => panic!("unknown case kind {other:?}"),
+        }
+    }
+}
+
+#[test]
+fn any_estimator_loads_with_load() {
+    use ferrikit::model_file::load as load_estimator;
+    for case in fixture()["cases"].as_array().unwrap() {
+        let name = case["name"].as_str().unwrap();
+        let file = load(&case["model"]);
+        let loaded = match case["label_kind"].as_str() {
+            Some("str") => load_estimator::<String>(&file),
+            Some("bool") => load_estimator::<bool>(&file),
+            Some("float") => load_estimator::<f64>(&file),
+            _ => load_estimator::<i64>(&file),
+        };
+        let loaded = loaded.unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert_eq!(
+            loaded.estimator_name(),
+            case["estimator"].as_str().unwrap(),
+            "{name}"
+        );
+        assert!(loaded.is_fitted(), "{name}");
+    }
+}
+
+#[test]
+fn inconsistent_pipeline_files_are_rejected() {
+    use ferrikit::model_file::load_pipeline;
+    let mut model = case("pipeline_scaler_logistic");
+    model["params"]["steps"]["list"][1]["tuple"][1]["model"]["estimator"] =
+        "DummyClassifier".into();
+    let error = load_pipeline::<i64>(&load(&model)).unwrap_err();
+    assert!(matches!(error, Error::Unsupported { .. }), "{error:?}");
+    assert_eq!(
+        error.to_string(),
+        "loading a DummyClassifier from a model file is not supported by ferrikit"
+    );
+
+    let model = case("pipeline_string_labels");
+    let error = load_pipeline::<i64>(&load(&model)).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "The labels of the model file have the dtype str, which cannot be loaded as int64."
+    );
+
+    let mut scaler = case("default");
+    scaler["params"]["copy"] = serde_json::json!({"model": case("default")});
+    let error = StandardScaler::from_model_file(&load(&scaler)).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "Invalid model file: the parameter `copy` of StandardScaler holds a model file, which \
+         only the steps of a Pipeline can."
+    );
+
+    let error = load_pipeline::<i64>(&load(&case("default"))).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "Invalid model file: it holds a StandardScaler, not a Pipeline."
+    );
+}

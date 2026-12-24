@@ -15,6 +15,15 @@ and this project adheres to
   them and their `from_model_file` constructors load them. `Ridge` models
   fitted with any solver can be loaded; their `solver_` and `n_iter_` are
   those of the file.
+- Model files for `Pipeline`: `python/ferrikit_export.py` writes its fitted
+  steps as model files of their own, `ModelFile::steps` reads them, and
+  `ferrikit::model_file::load_pipeline` loads the pipeline, nested
+  pipelines included. `ferrikit::model_file::load` loads any supported
+  estimator as a `Box<dyn Estimator>`. `ModelFile::apply_params_except`
+  sets the parameters other than the steps.
+- The model file test covers 6 pipelines: classifiers with integer and
+  string labels, a regressor with `None` and `"passthrough"` steps, a
+  nested pipeline, transformers only and a float32 fit.
 - `ModelFile::has` and `ModelFile::string`, for optional attributes such
   as `rank_`, which `LinearRegression` leaves unset with `positive=True`,
   and string attributes such as `solver_`.
