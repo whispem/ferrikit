@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-30
+
+`GaussianNB`, `ColumnTransformer`, and model files in both directions:
+models fitted in Rust now predict in scikit-learn.
+
 ### Added
 
 - `ColumnTransformer` and `make_column_transformer`, as `sklearn.compose`,
@@ -507,7 +512,8 @@ Nothing is published on crates.io.
 - Estimator representations are always on one line.
 - See the compatibility matrix for the status of every symbol.
 
-[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/whispem/ferrikit/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/whispem/ferrikit/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/whispem/ferrikit/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/whispem/ferrikit/compare/v0.7.0...v0.8.0
