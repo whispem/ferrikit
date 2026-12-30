@@ -8,6 +8,14 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `NearestNeighbors`, as `sklearn.neighbors`: `kneighbors` and
+  `radius_neighbors` with or without `X`, with `sort_results`, and the
+  `radius` parameter, with the warnings and errors of scikit-learn. Unsorted
+  radius neighbors are in the order of their index.
+- 9 fits of `NearestNeighbors` and 5 errors in `tools/oracle/kneighbors.py`.
+
 ## [0.9.0] - 2026-12-30
 
 The first estimators of `sklearn.neighbors`, in the new crate

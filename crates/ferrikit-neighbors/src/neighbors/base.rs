@@ -267,6 +267,8 @@ pub(crate) struct Settings {
     pub(crate) metric: String,
     pub(crate) metric_params: Option<Vec<(ParamValue, ParamValue)>>,
     pub(crate) n_jobs: Option<i64>,
+    /// `None`, an `int` or a `float`; only `NearestNeighbors` has it.
+    pub(crate) radius: ParamValue,
 }
 
 impl Default for Settings {
@@ -280,13 +282,15 @@ impl Default for Settings {
             metric: "minkowski".to_owned(),
             metric_params: None,
             n_jobs: None,
+            radius: ParamValue::Float(1.0),
         }
     }
 }
 
 impl Settings {
-    pub(crate) fn params(&self) -> Vec<Param> {
-        vec![
+    /// The parameters; `NearestNeighbors` has `radius` and no `weights`.
+    pub(crate) fn params(&self, unsupervised: bool) -> Vec<Param> {
+        let mut params = vec![
             Param::new("n_neighbors", self.n_neighbors, ParamValue::Int(5)),
             Param::new(
                 "weights",
@@ -305,7 +309,11 @@ impl Settings {
                 ParamValue::None,
             ),
             Param::new("n_jobs", self.n_jobs, ParamValue::None),
-        ]
+        ];
+        if unsupervised {
+            params[1] = Param::new("radius", self.radius.clone(), ParamValue::Float(1.0));
+        }
+        params
     }
 
     pub(crate) fn set_param(
@@ -396,6 +404,18 @@ impl Settings {
                     }
                 }
             }
+            "radius" => {
+                self.radius = match value {
+                    ParamValue::None | ParamValue::Int(_) | ParamValue::Float(_) => value,
+                    other => {
+                        return Err(other.type_error(
+                            estimator,
+                            name,
+                            "a float in the range [0.0, inf] or None",
+                        ));
+                    }
+                }
+            }
             "n_jobs" => {
                 self.n_jobs = match value {
                     ParamValue::None => None,
@@ -431,6 +451,15 @@ impl Settings {
                 estimator,
                 "leaf_size",
                 "an int in the range [1, inf)",
+            ));
+        }
+        if let Some(radius) = number(&self.radius)
+            && (radius < 0.0 || radius.is_nan())
+        {
+            return Err(self.radius.type_error(
+                estimator,
+                "radius",
+                "a float in the range [0.0, inf] or None",
             ));
         }
         if let Some(p) = number(&self.p)
@@ -732,6 +761,79 @@ pub(crate) fn kneighbors<F: Float>(
         }
     }
     Ok((kept_distances, kept_indices))
+}
+
+/// `RadiusNeighborsMixin.radius_neighbors`: the distances and indices of
+/// the training samples within `radius` of each row of `x`, or of each
+/// training sample without itself when `x` is `None`. `radius` set to
+/// `None` uses the parameter. Neighbors are in the order of their index, or
+/// closest first with `sort_results`.
+pub(crate) fn radius_neighbors<F: Float>(
+    settings: &Settings,
+    index: &Index,
+    estimator: &str,
+    n_features_in: usize,
+    x: Option<ArrayView2<'_, F>>,
+    radius: Option<f64>,
+    sort_results: bool,
+) -> Result<RadiusNeighbors> {
+    let queries = match x {
+        None => None,
+        Some(x) => Some(check_queries(estimator, n_features_in, x)?),
+    };
+    let query_is_train = queries.is_none();
+    let queries = queries.as_ref().unwrap_or(&index.fit_x);
+    let radius = radius.or_else(|| number(&settings.radius));
+    let radius = match (radius, index.fit_method) {
+        (None, Algorithm::Brute) => {
+            return Err(Error::invalid_type("must be real number, not NoneType"));
+        }
+        (Some(r), Algorithm::Brute) if r < 0.0 => {
+            return Err(Error::invalid_input(format!(
+                "radius == {}, must be >= 0.",
+                pyfmt::format_float(r)
+            )));
+        }
+        // The trees find nothing within a negative or missing radius.
+        (None, _) => f64::NEG_INFINITY,
+        (Some(r), _) => r,
+    };
+    let train: Vec<Vec<f64>> = index.fit_x.rows().into_iter().map(|r| r.to_vec()).collect();
+    let mut distances = Vec::with_capacity(queries.nrows());
+    let mut indices = Vec::with_capacity(queries.nrows());
+    for (q, query) in queries.rows().into_iter().enumerate() {
+        let query = query.to_vec();
+        let mut found: Vec<(f64, usize)> = train
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| !(query_is_train && *i == q))
+            .map(|(i, sample)| {
+                (
+                    index
+                        .distance
+                        .finish(index.distance.reduced(&query, sample)),
+                    i,
+                )
+            })
+            .filter(|(d, _)| *d <= radius)
+            .collect();
+        if sort_results {
+            found.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        }
+        distances.push(found.iter().map(|(d, _)| *d).collect());
+        indices.push(found.iter().map(|(_, i)| *i).collect());
+    }
+    Ok(RadiusNeighbors { distances, indices })
+}
+
+/// Neighbors within a radius: one list per query, of varying lengths, as
+/// the object arrays of scikit-learn.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RadiusNeighbors {
+    /// Distances to the neighbors of each query.
+    pub distances: Vec<Vec<f64>>,
+    /// Indices of the neighbors of each query, in the training samples.
+    pub indices: Vec<Vec<usize>>,
 }
 
 /// `_get_weights` for `weights="distance"`: the inverse of the distances,

@@ -25,10 +25,14 @@ import warnings
 
 import numpy as np
 import sklearn
-from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors
 
 REFERENCE_VERSION = "1.9.1"
-ESTIMATORS = {"KNeighborsClassifier": KNeighborsClassifier, "KNeighborsRegressor": KNeighborsRegressor}
+ESTIMATORS = {
+    "KNeighborsClassifier": KNeighborsClassifier,
+    "KNeighborsRegressor": KNeighborsRegressor,
+    "NearestNeighbors": NearestNeighbors,
+}
 
 
 def scalar(value):
@@ -226,6 +230,63 @@ def class_mode_cases():
     return cases
 
 
+def rows(arrays):
+    return [encode(row) for row in arrays]
+
+
+def nearest_case(name, params, X, X_test, radius):
+    model = NearestNeighbors(**params)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        model.fit(X)
+        dist, ind = model.kneighbors(X_test)
+        train_dist, train_ind = model.kneighbors()
+        unsorted_dist, unsorted_ind = model.radius_neighbors(X_test)
+        sorted_dist, sorted_ind = model.radius_neighbors(X_test, sort_results=True)
+        train_r_dist, train_r_ind = model.radius_neighbors(radius=radius, sort_results=True)
+    return {
+        "fixture_rtol": 1e-9,
+        "name": name,
+        "params": {k: scalar(v) for k, v in params.items()},
+        "X": encode(X),
+        "X_test": encode(X_test),
+        "radius": radius,
+        "kneighbors_distance": encode(dist),
+        "kneighbors_index": encode(ind),
+        "train_distance": encode(train_dist),
+        "train_index": encode(train_ind),
+        "radius_distance": rows(unsorted_dist),
+        "radius_index": rows(unsorted_ind),
+        "sorted_radius_distance": rows(sorted_dist),
+        "sorted_radius_index": rows(sorted_ind),
+        "train_radius_distance": rows(train_r_dist),
+        "train_radius_index": rows(train_r_ind),
+        "effective_metric_": model.effective_metric_,
+        "effective_metric_params_": {k: (None if v is None else scalar(float(v))) for k, v in model.effective_metric_params_.items()},
+        "fit_method": model._fit_method,
+        "n_samples_fit_": model.n_samples_fit_,
+        "warnings": [{"category": w.category.__name__, "message": str(w.message)} for w in caught],
+    }
+
+
+def nearest_cases():
+    X = data(8, 30, 3)
+    X_test = data(9, 7, 3)
+    wide = data(10, 20, 17)
+    wide_test = data(11, 4, 17)
+    return [
+        nearest_case("default", {}, X, X_test, 1.5),
+        nearest_case("brute", {"algorithm": "brute", "radius": 2.0, "n_neighbors": 4}, X, X_test, 1.0),
+        nearest_case("ball_tree", {"algorithm": "ball_tree", "radius": 0.5}, X, X_test, 2.5),
+        nearest_case("manhattan", {"p": 1, "radius": 3.0}, X, X_test, 2.0),
+        nearest_case("minkowski_3", {"p": 3, "n_neighbors": 2}, X, X_test, 1.2),
+        nearest_case("chebyshev", {"metric": "chebyshev", "radius": 1.5}, X, X_test, 1.0),
+        nearest_case("wide", {"radius": 5.0}, wide, wide_test, 6.0),
+        nearest_case("float32", {}, X.astype(np.float32), X_test.astype(np.float32), 1.5),
+        nearest_case("tree_without_radius", {"radius": None, "n_neighbors": 3}, X, X_test, 1.0),
+    ]
+
+
 def error(function):
     try:
         with warnings.catch_warnings():
@@ -263,6 +324,11 @@ def error_cases():
             ("metric_not_kd_tree", lambda: KNeighborsClassifier(metric="cosine", algorithm="kd_tree").fit(X, y)),
             ("metric_not_brute", lambda: KNeighborsRegressor(metric="infinity", algorithm="brute").fit(X, X[:, 0])),
             ("n_jobs_float", lambda: KNeighborsClassifier(n_jobs=1.5).fit(X, y)),
+            ("radius_negative", lambda: NearestNeighbors(radius=-1.0).fit(X)),
+            ("radius_query_negative", lambda: NearestNeighbors(algorithm="brute").fit(X).radius_neighbors(X, radius=-2)),
+            ("radius_none_brute", lambda: NearestNeighbors(algorithm="brute", radius=None).fit(X).radius_neighbors(X)),
+            ("nearest_wrong_features", lambda: NearestNeighbors().fit(X).radius_neighbors(X[:, :2])),
+            ("nearest_not_fitted", lambda: NearestNeighbors().kneighbors(X)),
             ("no_samples", lambda: KNeighborsRegressor().fit(X[:0], X[:0, 0])),
         ]
     ]
@@ -283,6 +349,7 @@ def main():
         "numpy_version": np.__version__,
         "fit": fit_cases(),
         "class_mode": class_mode_cases(),
+        "nearest": nearest_cases(),
         "errors": error_cases(),
         "params": params_cases(),
     }

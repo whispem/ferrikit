@@ -336,7 +336,7 @@ impl<T: Label> Estimator for KNeighborsClassifier<T> {
     }
 
     fn params(&self) -> Vec<Param> {
-        self.settings.params()
+        self.settings.params(false)
     }
 
     fn set_param(&mut self, name: &str, value: ParamValue) -> Result<()> {

@@ -4,10 +4,12 @@
 //! The fixture is written by `tools/oracle/kneighbors.py`.
 
 use ferrikit_core::{
-    Estimator, FitSupervised, Float, Label, ParamValue, Predict, PredictProba, Result, Score,
+    Estimator, Fit, FitSupervised, Float, Label, ParamValue, Predict, PredictProba, Result, Score,
     Warning, capture_warnings,
 };
-use ferrikit_neighbors::neighbors::{KNeighborsClassifier, KNeighborsRegressor};
+use ferrikit_neighbors::neighbors::{
+    Algorithm, KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors, RadiusNeighbors,
+};
 use ferrikit_testing::{assert_allclose, float, float_array};
 use ndarray::{Array2, ArrayD, ArrayView2, Ix2, IxDyn};
 use serde_json::Value;
@@ -453,6 +455,39 @@ fn error_of(name: &str) -> ferrikit_core::Error {
             ])
             .map(drop),
             "n_jobs_float" => classifier(&[("n_jobs", ParamValue::Float(1.5))]).map(drop),
+            "radius_negative" => {
+                let mut model = NearestNeighbors::new();
+                model
+                    .set_params(&[("radius", ParamValue::Float(-1.0))])
+                    .unwrap();
+                Fit::<f64>::fit(&mut model, x.view())
+            }
+            "radius_query_negative" => {
+                let mut model = NearestNeighbors::new().algorithm(Algorithm::Brute);
+                Fit::<f64>::fit(&mut model, x.view()).unwrap();
+                model
+                    .radius_neighbors(Some(x.view()), Some(-2.0), false)
+                    .map(drop)
+            }
+            "radius_none_brute" => {
+                let mut model = NearestNeighbors::new().algorithm(Algorithm::Brute);
+                model.set_params(&[("radius", ParamValue::None)]).unwrap();
+                Fit::<f64>::fit(&mut model, x.view()).unwrap();
+                model
+                    .radius_neighbors(Some(x.view()), None, false)
+                    .map(drop)
+            }
+            "nearest_wrong_features" => {
+                let mut model = NearestNeighbors::new();
+                Fit::<f64>::fit(&mut model, x.view()).unwrap();
+                let narrow = Array2::from_shape_fn((x.nrows(), 2), |(i, j)| x[[i, j]]);
+                model
+                    .radius_neighbors(Some(narrow.view()), None, false)
+                    .map(drop)
+            }
+            "nearest_not_fitted" => NearestNeighbors::new()
+                .kneighbors(Some(x.view()), None)
+                .map(drop),
             "no_samples" => {
                 let empty = Array2::<f64>::zeros((0, 3));
                 let none = ArrayD::<f64>::zeros(IxDyn(&[0]));
@@ -491,7 +526,8 @@ fn parameters_match_scikit_learn() {
     for case in fixture()["params"].as_array().unwrap() {
         let params = match case["estimator"].as_str().unwrap() {
             "KNeighborsClassifier" => KNeighborsClassifier::<i64>::new().get_params(false),
-            _ => KNeighborsRegressor::new().get_params(false),
+            "KNeighborsRegressor" => KNeighborsRegressor::new().get_params(false),
+            _ => NearestNeighbors::new().get_params(false),
         };
         let actual: Vec<(String, String)> = params
             .iter()
@@ -582,5 +618,139 @@ fn class_mode_votes_match_scikit_learn() {
             1e-15,
             name,
         );
+    }
+}
+
+/// Compares neighbors within a radius: in order when sorted, as sets
+/// otherwise, since the order of scikit-learn depends on the tree.
+fn check_radius(
+    name: &str,
+    what: &str,
+    found: &RadiusNeighbors,
+    distances: &Value,
+    indices: &Value,
+    sorted: bool,
+) {
+    let expected_distances = distances.as_array().unwrap();
+    let expected_indices = indices.as_array().unwrap();
+    assert_eq!(
+        found.indices.len(),
+        expected_indices.len(),
+        "{name}: {what}"
+    );
+    for (q, (row, expected)) in found.indices.iter().zip(expected_indices).enumerate() {
+        let expected: Vec<usize> = float_array(expected).iter().map(|i| *i as usize).collect();
+        let expected_distance = float_array(&expected_distances[q]);
+        let mut pairs: Vec<(usize, f64)> = row
+            .iter()
+            .copied()
+            .zip(found.distances[q].iter().copied())
+            .collect();
+        let mut expected_pairs: Vec<(usize, f64)> = expected
+            .iter()
+            .copied()
+            .zip(expected_distance.iter().copied())
+            .collect();
+        if !sorted {
+            pairs.sort_by_key(|p| p.0);
+            expected_pairs.sort_by_key(|p| p.0);
+        }
+        let indices: Vec<usize> = pairs.iter().map(|p| p.0).collect();
+        let expected_indices: Vec<usize> = expected_pairs.iter().map(|p| p.0).collect();
+        assert_eq!(indices, expected_indices, "{name}: {what} of query {q}");
+        for ((_, d), (_, e)) in pairs.iter().zip(&expected_pairs) {
+            assert!(
+                (d - e).abs() <= ATOL + RTOL * e.abs(),
+                "{name}: {what} of query {q}: {d} != {e}"
+            );
+        }
+    }
+}
+
+fn check_nearest<F: Float>(case: &Value) {
+    let name = case["name"].as_str().unwrap();
+    let rtol = if F::DTYPE == "float32" {
+        F32_RTOL
+    } else {
+        RTOL
+    };
+    let mut model = NearestNeighbors::new();
+    set_params(&mut model, case);
+    let x = matrix::<F>(&case["X"]);
+    let x_test = matrix::<F>(&case["X_test"]);
+    let (result, warnings) = capture_warnings(|| Fit::<F>::fit(&mut model, x.view()));
+    result.unwrap_or_else(|e| panic!("{name}: {e}"));
+    check_warnings(name, &warnings, case);
+    check_effective_metric(
+        name,
+        case,
+        model.effective_metric().unwrap(),
+        model.effective_metric_params().unwrap(),
+        model.fit_method().unwrap().as_str(),
+        model.n_samples_fit().unwrap(),
+    );
+    check_neighbors(
+        name,
+        "kneighbors",
+        model.kneighbors(Some(x_test.view()), None).unwrap(),
+        &case["kneighbors_distance"],
+        &case["kneighbors_index"],
+        rtol,
+    );
+    check_neighbors(
+        name,
+        "train kneighbors",
+        model.kneighbors(None::<ArrayView2<'_, F>>, None).unwrap(),
+        &case["train_distance"],
+        &case["train_index"],
+        rtol,
+    );
+    let found = model
+        .radius_neighbors(Some(x_test.view()), None, false)
+        .unwrap();
+    check_radius(
+        name,
+        "radius_neighbors",
+        &found,
+        &case["radius_distance"],
+        &case["radius_index"],
+        false,
+    );
+    let found = model
+        .radius_neighbors(Some(x_test.view()), None, true)
+        .unwrap();
+    check_radius(
+        name,
+        "sorted radius_neighbors",
+        &found,
+        &case["sorted_radius_distance"],
+        &case["sorted_radius_index"],
+        true,
+    );
+    let radius = float(&case["radius"]);
+    let found = model
+        .radius_neighbors(None::<ArrayView2<'_, F>>, Some(radius), true)
+        .unwrap();
+    check_radius(
+        name,
+        "train radius_neighbors",
+        &found,
+        &case["train_radius_distance"],
+        &case["train_radius_index"],
+        true,
+    );
+}
+
+#[test]
+fn nearest_neighbors_match_scikit_learn() {
+    let fixture = fixture();
+    let cases = fixture["nearest"].as_array().unwrap();
+    assert_eq!(cases.len(), 9);
+    for case in cases {
+        if case["X"]["dtype"] == "float32" {
+            check_nearest::<f32>(case);
+        } else {
+            check_nearest::<f64>(case);
+        }
     }
 }

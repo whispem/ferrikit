@@ -4,8 +4,8 @@ ferrikit aims to reimplement scikit-learn in Rust, with every result checked
 against scikit-learn itself.
 
 > **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
-> 25 are verified, 36 functionally implemented and 14 in progress; 8 are
-> marked unsupported and 502 are not started. The
+> 25 are verified, 36 functionally implemented and 15 in progress; 8 are
+> marked unsupported and 501 are not started. The
 > [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
 > status of each one.
 
@@ -83,13 +83,13 @@ flowchart TB
 
 ## Status
 
-Thirteen estimators are implemented for dense input: `StandardScaler`,
+Fourteen estimators are implemented for dense input: `StandardScaler`,
 `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`, `DummyRegressor`,
 `DummyClassifier`, `LinearRegression`, `Ridge` (with the `auto`,
 `cholesky` and `svd` solvers), `Lasso` and `ElasticNet` (by coordinate
 descent), `LogisticRegression` (with the `lbfgs` solver),
-`KNeighborsClassifier` and `KNeighborsRegressor`, and `Pipeline` chains
-them. The
+`NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`, and
+`Pipeline` chains them. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -248,8 +248,9 @@ cargo test --workspace --doc --locked
 
 - Only `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`,
   `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge`,
-  `Lasso`, `ElasticNet`, `LogisticRegression`, `KNeighborsClassifier` and
-  `KNeighborsRegressor` are implemented among the estimators, and only
+  `Lasso`, `ElasticNet`, `LogisticRegression`, `NearestNeighbors`,
+  `KNeighborsClassifier` and `KNeighborsRegressor` are implemented among
+  the estimators, and only
   `accuracy_score`, `balanced_accuracy_score`, the confusion matrices,
   precision, recall, F-scores, `log_loss` and the regression metrics among
   the metrics.
@@ -257,10 +258,11 @@ cargo test --workspace --doc --locked
   `positive=True`.
 - `Lasso` and `ElasticNet` do not support `precompute=True` or a
   precomputed Gram matrix.
-- `KNeighborsClassifier` and `KNeighborsRegressor` search neighbors by
-  brute force whatever `algorithm`, with the Minkowski, Euclidean,
-  Manhattan and Chebyshev distances only. Neighbors at equal distances may
-  come in another order than with the trees of scikit-learn.
+- `NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`
+  search neighbors by brute force whatever `algorithm`, with the
+  Minkowski, Euclidean, Manhattan and Chebyshev distances only. Neighbors
+  at equal distances may come in another order than with the trees of
+  scikit-learn.
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
