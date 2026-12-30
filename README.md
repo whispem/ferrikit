@@ -293,6 +293,19 @@ cargo test --workspace --doc --locked
 
 ## Versions
 
+### 0.10.0
+
+Nearest neighbors, from Python to Rust.
+
+- `ferrikit::neighbors::NearestNeighbors`, with `kneighbors` and
+  `radius_neighbors`, compared on 9 fits with scikit-learn.
+- Predictions of `KNeighborsClassifier` and `KNeighborsRegressor` for the
+  training samples, as `predict(None)` in scikit-learn.
+- Model files for the three estimators, so that a model fitted with
+  scikit-learn predicts in Rust with the same results.
+
+No breaking changes.
+
 ### 0.9.0
 
 Nearest neighbors.
