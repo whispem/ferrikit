@@ -4,8 +4,8 @@ ferrikit aims to reimplement scikit-learn in Rust, with every result checked
 against scikit-learn itself.
 
 > **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
-> 25 are verified, 36 functionally implemented and 16 in progress; 8 are
-> marked unsupported and 500 are not started. The
+> 25 are verified, 36 functionally implemented and 18 in progress; 8 are
+> marked unsupported and 498 are not started. The
 > [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
 > status of each one.
 
@@ -88,8 +88,9 @@ Fifteen estimators are implemented for dense input: `StandardScaler`,
 `DummyClassifier`, `LinearRegression`, `Ridge` (with the `auto`,
 `cholesky` and `svd` solvers), `Lasso` and `ElasticNet` (by coordinate
 descent), `LogisticRegression` (with the `lbfgs` solver), `GaussianNB`,
-`NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`, and
-`Pipeline` chains them. The
+`NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`;
+`Pipeline` chains them and `ColumnTransformer` applies them to selections
+of columns. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -293,9 +294,12 @@ cargo test --workspace --doc --locked
   except for `LogisticRegression` and `GaussianNB`.
 - The tests do not run on WebAssembly targets; the CI only builds the
   library for them.
+- `ColumnTransformer` selects columns by position, slice or boolean mask
+  only, since ferrikit takes arrays and not dataframes, and its output is
+  always dense.
 - `Pipeline` routes only `sample_weight` to its steps, and does not
   support `memory`, `verbose=True`, `transform_input`, `set_output` or
-  feature names. Slicing a pipeline copies its fitted steps instead of
+  `feature_names_in_`. Slicing a pipeline copies its fitted steps instead of
   sharing them.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own

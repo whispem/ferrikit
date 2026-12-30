@@ -139,6 +139,11 @@ pub mod utils {
     }
 }
 
+/// Column transformers, as `sklearn.compose`.
+pub mod compose {
+    pub use ferrikit_compose::compose::*;
+}
+
 /// Pipelines, as `sklearn.pipeline`.
 pub mod pipeline {
     pub use ferrikit_compose::pipeline::*;

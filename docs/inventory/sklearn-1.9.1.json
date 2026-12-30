@@ -6474,7 +6474,7 @@
     }
    ],
    "module": "sklearn.compose",
-   "notes": "",
+   "notes": "Dense input with columns selected by position, list of positions, slice or boolean mask: transformers, drop and passthrough, remainder as drop, passthrough or an estimator, transformer_weights, verbose_feature_names_out as a bool or a format string, fit, fit_transform, transform, transformers_, output_indices_, get_feature_names_out, n_features_in_, get_params and set_params with nested parameters, in a Pipeline, compared with scikit-learn 1.9.1 in crates/ferrikit/tests/sklearn_column_transformer.rs on 18 fits, float32 and missing values included, with the errors of scikit-learn. sparse_threshold and n_jobs are checked and have no effect: the output is always dense. Unsupported: column names, callables and make_column_selector, which need a dataframe, verbose=True, callable verbose_feature_names_out and sample_weight. Not implemented: sparse input and output, set_output, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": null,
@@ -6522,9 +6522,9 @@
    "properties": [
     "named_transformers_"
    ],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_compose::compose::ColumnTransformer",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Applies transformers to columns of an array or pandas DataFrame.",
    "symbol": "ColumnTransformer"
   },
@@ -6769,7 +6769,7 @@
    "kind": "function",
    "methods": [],
    "module": "sklearn.compose",
-   "notes": "",
+   "notes": "Names the transformers as scikit-learn 1.9.1 does, compared in crates/ferrikit/tests/sklearn_column_transformer.rs. remainder and the other parameters are set on the returned ColumnTransformer.",
    "parameters": [
     {
      "default": null,
@@ -6809,9 +6809,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_compose::compose::make_column_transformer",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Construct a ColumnTransformer from the given transformers.",
    "symbol": "make_column_transformer"
   },

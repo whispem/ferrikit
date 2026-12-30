@@ -8,8 +8,8 @@
 //! - `memory`, `verbose=True` and `transform_input` are not supported:
 //!   fitting returns [`Error::Unsupported`] for the first two and, for
 //!   `transform_input`, the error of scikit-learn without metadata routing,
-//!   which ferrikit does not have. `set_output`, `feature_names_in_` and
-//!   `get_feature_names_out` are not provided.
+//!   which ferrikit does not have. `set_output` and `feature_names_in_` are not
+//!   provided.
 //! - The only fit parameter routed to the steps is `sample_weight`, as
 //!   `<step>__sample_weight`; others fail as an unexpected keyword argument.
 //! - Slicing copies the steps, with their fitted state, where Python shares
@@ -747,7 +747,7 @@ impl Clone for Pipeline {
 /// lowercase class names of their estimators, numbered when several steps
 /// share a name, as `_name_estimators`.
 pub fn make_pipeline(steps: Vec<Step>) -> Pipeline {
-    let mut names: Vec<String> = steps
+    let names: Vec<String> = steps
         .iter()
         .map(|step| match step {
             Step::Passthrough => "passthrough".to_owned(),
@@ -755,6 +755,12 @@ pub fn make_pipeline(steps: Vec<Step>) -> Pipeline {
             other => other.python_name().to_lowercase(),
         })
         .collect();
+    Pipeline::new(name_estimators(names).into_iter().zip(steps).collect())
+}
+
+/// `_name_estimators`: the names numbered `-1`, `-2` and so on where
+/// several are the same.
+pub(crate) fn name_estimators(mut names: Vec<String>) -> Vec<String> {
     let mut counts: Vec<(String, usize)> = Vec::new();
     for name in &names {
         match counts.iter_mut().find(|(n, _)| n == name) {
@@ -769,7 +775,7 @@ pub fn make_pipeline(steps: Vec<Step>) -> Pipeline {
             *count -= 1;
         }
     }
-    Pipeline::new(names.into_iter().zip(steps).collect())
+    names
 }
 
 impl Estimator for Pipeline {
@@ -1063,8 +1069,39 @@ impl DynEstimator for Pipeline {
         Some(self.classes_dyn(output))
     }
 
+    fn dyn_get_feature_names_out(
+        &self,
+        input_features: Option<&[String]>,
+    ) -> Option<Result<Vec<String>>> {
+        Some(self.get_feature_names_out(input_features))
+    }
+
     fn dyn_n_features_in(&self) -> Option<Result<usize>> {
         Some(self.n_features_in())
+    }
+}
+
+impl Pipeline {
+    /// `get_feature_names_out(input_features)`: the names through every
+    /// step that is not skipped.
+    pub fn get_feature_names_out(&self, input_features: Option<&[String]>) -> Result<Vec<String>> {
+        let mut names: Option<Vec<String>> = input_features.map(<[String]>::to_vec);
+        for (name, step) in &self.steps {
+            let Some(estimator) = step.as_estimator() else {
+                continue;
+            };
+            let out = estimator
+                .as_dyn()
+                .and_then(|d| d.dyn_get_feature_names_out(names.as_deref()))
+                .ok_or_else(|| {
+                    Error::attribute(format!(
+                        "Estimator {name} does not provide get_feature_names_out. Did you mean \
+                         to call pipeline[:-1].get_feature_names_out()?"
+                    ))
+                })??;
+            names = Some(out);
+        }
+        Ok(names.unwrap_or_default())
     }
 }
 
