@@ -692,6 +692,7 @@ fn param_json(name: &str, value: &ParamValue) -> Result<Json> {
             None => return Err(unsupported_value(name, estimator.estimator_name())),
         },
         ParamValue::RandomState(_) => return Err(unsupported_value(name, "RandomState")),
+        ParamValue::Slice(..) => return Err(unsupported_value(name, "slice")),
     })
 }
 

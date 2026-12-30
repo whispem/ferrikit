@@ -335,6 +335,15 @@ pub trait DynEstimator: Estimator {
         None
     }
 
+    /// `get_feature_names_out(input_features)`, or `None` when the
+    /// estimator has no such method.
+    fn dyn_get_feature_names_out(
+        &self,
+        _input_features: Option<&[String]>,
+    ) -> Option<Result<Vec<String>>> {
+        None
+    }
+
     /// `n_features_in_`.
     fn dyn_n_features_in(&self) -> Option<Result<usize>> {
         None

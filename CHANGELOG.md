@@ -10,6 +10,18 @@ and this project adheres to
 
 ### Added
 
+- `ColumnTransformer` and `make_column_transformer`, as `sklearn.compose`,
+  in `ferrikit-compose` and re-exported as `ferrikit::compose`: columns by
+  position, slice or boolean mask, `"drop"` and `"passthrough"`,
+  `remainder`, `transformer_weights`, `verbose_feature_names_out`,
+  `transformers_`, `output_indices_` and `get_feature_names_out`, with the
+  errors of scikit-learn. Column names and callables return
+  `Unsupported`.
+- `tools/oracle/column_transformer.py` and a test of 18 fits, a pipeline
+  ending with `LogisticRegression`, 14 errors and the parameters.
+- `Pipeline::get_feature_names_out`,
+  `DynEstimator::dyn_get_feature_names_out` for the scalers and pipelines,
+  and `ParamValue::Slice`.
 - `GaussianNB`, as `sklearn.naive_bayes`, in `ferrikit-linear` and
   re-exported as `ferrikit::naive_bayes`: `fit` and `partial_fit`,
   `priors`, `var_smoothing`, sample weights, `predict`, `predict_proba`,

@@ -37,6 +37,9 @@ pub enum ParamValue {
     /// Copying a parameter value copies the estimator without its fitted
     /// state, as `sklearn.base.clone` does.
     Estimator(Box<dyn Estimator>),
+    /// Python `slice(start, stop, step)`, as the columns of a
+    /// `ColumnTransformer`.
+    Slice(Option<i64>, Option<i64>, Option<i64>),
     /// A `RandomState` instance passed as `random_state`.
     ///
     /// Copying a parameter value copies the generator state into a new
@@ -57,6 +60,7 @@ impl ParamValue {
             Self::List(_) => "list",
             Self::Dict(_) => "dict",
             Self::Estimator(estimator) => estimator.estimator_name(),
+            Self::Slice(..) => "slice",
             Self::RandomState(_) => "RandomState",
         }
     }
@@ -128,6 +132,7 @@ impl Clone for ParamValue {
             Self::List(items) => Self::List(items.clone()),
             Self::Dict(items) => Self::Dict(items.clone()),
             Self::Estimator(estimator) => Self::Estimator(estimator.clone_unfitted()),
+            Self::Slice(start, stop, step) => Self::Slice(*start, *stop, *step),
             Self::RandomState(state) => {
                 let copy = state
                     .lock()
@@ -152,6 +157,7 @@ impl PartialEq for ParamValue {
             (Self::Int(a), Self::Int(b)) => a == b,
             (Self::Float(a), Self::Float(b)) => a == b,
             (Self::Str(a), Self::Str(b)) => a == b,
+            (Self::Slice(a, b, c), Self::Slice(d, e, g)) => (a, b, c) == (d, e, g),
             (Self::Tuple(a), Self::Tuple(b)) | (Self::List(a), Self::List(b)) => a == b,
             (Self::Dict(a), Self::Dict(b)) => {
                 a.len() == b.len() && a.iter().all(|item| b.contains(item))
@@ -199,6 +205,10 @@ impl fmt::Display for ParamValue {
                 write!(f, "{{{items}}}")
             }
             Self::Estimator(estimator) => f.write_str(&estimator.repr()),
+            Self::Slice(start, stop, step) => {
+                let part = |v: &Option<i64>| v.map_or("None".to_owned(), |v| v.to_string());
+                write!(f, "slice({}, {}, {})", part(start), part(stop), part(step))
+            }
             Self::RandomState(_) => f.write_str("RandomState(MT19937)"),
         }
     }

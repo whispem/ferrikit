@@ -68,6 +68,16 @@
   "notes": "Experimental callback API (SLEP023) with a minimal implementation in the reference version. Deferred until the API is stable upstream.",
   "status": "unsupported"
  },
+ "sklearn.compose.ColumnTransformer": {
+  "notes": "Dense input with columns selected by position, list of positions, slice or boolean mask: transformers, drop and passthrough, remainder as drop, passthrough or an estimator, transformer_weights, verbose_feature_names_out as a bool or a format string, fit, fit_transform, transform, transformers_, output_indices_, get_feature_names_out, n_features_in_, get_params and set_params with nested parameters, in a Pipeline, compared with scikit-learn 1.9.1 in crates/ferrikit/tests/sklearn_column_transformer.rs on 18 fits, float32 and missing values included, with the errors of scikit-learn. sparse_threshold and n_jobs are checked and have no effect: the output is always dense. Unsupported: column names, callables and make_column_selector, which need a dataframe, verbose=True, callable verbose_feature_names_out and sample_weight. Not implemented: sparse input and output, set_output, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
+  "rust_equivalent": "ferrikit_compose::compose::ColumnTransformer",
+  "status": "in_progress"
+ },
+ "sklearn.compose.make_column_transformer": {
+  "notes": "Names the transformers as scikit-learn 1.9.1 does, compared in crates/ferrikit/tests/sklearn_column_transformer.rs. remainder and the other parameters are set on the returned ColumnTransformer.",
+  "rust_equivalent": "ferrikit_compose::compose::make_column_transformer",
+  "status": "in_progress"
+ },
  "sklearn.dummy.DummyClassifier": {
   "notes": "most_frequent, prior, stratified, uniform and constant strategies, sample weights, multi-output targets, integer, float, boolean and string labels, predict, predict_proba, predict_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_dummy_classifier.rs, including random draws for integer and shared random states, errors and warnings. Labels have one Rust type per classifier, where scikit-learn accepts any dtype and object arrays. Not implemented: sparse input, feature_names_in_ and metadata routing. Parameters are checked by set_params instead of fit.",
   "rust_equivalent": "ferrikit_linear::dummy::DummyClassifier",

@@ -373,6 +373,13 @@ impl DynEstimator for RobustScaler {
         }))
     }
 
+    fn dyn_get_feature_names_out(
+        &self,
+        input_features: Option<&[String]>,
+    ) -> Option<Result<Vec<String>>> {
+        Some(FeatureNamesOut::get_feature_names_out(self, input_features))
+    }
+
     fn dyn_n_features_in(&self) -> Option<Result<usize>> {
         Some(self.n_features_in())
     }
