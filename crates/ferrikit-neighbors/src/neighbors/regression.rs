@@ -218,6 +218,18 @@ impl<F: Float, T: Float> FitSupervised<F, T> for KNeighborsRegressor {
 impl<F: Float, T: Float> Predict<F, T> for KNeighborsRegressor {
     /// Mean of the targets of the neighbors, weighted by `weights`.
     fn predict(&self, x: ArrayView2<'_, F>) -> Result<ArrayD<T>> {
+        self.predictions(Some(x))
+    }
+}
+
+impl KNeighborsRegressor {
+    /// Predictions for the training samples, each from its neighbors
+    /// without itself, as `predict(None)`.
+    pub fn predict_indexed<T: Float>(&self) -> Result<ArrayD<T>> {
+        self.predictions(None::<ArrayView2<'_, f64>>)
+    }
+
+    fn predictions<F: Float, T: Float>(&self, x: Option<ArrayView2<'_, F>>) -> Result<ArrayD<T>> {
         check_is_fitted(self, None)?;
         let fitted = self.fitted()?;
         let (distances, indices) = kneighbors(
@@ -225,7 +237,7 @@ impl<F: Float, T: Float> Predict<F, T> for KNeighborsRegressor {
             &fitted.index,
             REGRESSOR,
             fitted.n_features_in,
-            Some(x),
+            x,
             None,
         )?;
         let (n_queries, k) = indices.dim();

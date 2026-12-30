@@ -267,21 +267,36 @@ fn check_classifier<F: Float, T: FixtureLabel>(case: &Value) {
     );
     let predicted = Predict::<F, T>::predict(&model, x_test.view()).unwrap();
     assert_eq!(predicted, labels::<T>(&case["predict"]), "{name}: predict");
-    let probabilities = PredictProba::<F>::predict_proba(&model, x_test.view()).unwrap();
-    let expected: Vec<&Value> = match &case["predict_proba"] {
-        Value::Array(outputs) => outputs.iter().collect(),
-        single => vec![single],
-    };
-    let outputs = probabilities.outputs();
-    assert_eq!(outputs.len(), expected.len(), "{name}");
-    for (actual, expected) in outputs.iter().zip(expected) {
-        assert_allclose(
-            actual.view().into_dyn(),
-            float_array(expected).view(),
-            1e-12,
-            1e-15,
-            &format!("{name}: predict_proba"),
-        );
+    assert_eq!(
+        model.predict_indexed().unwrap(),
+        labels::<T>(&case["predict_indexed"]),
+        "{name}: predict(None)"
+    );
+    for (key, probabilities) in [
+        (
+            "predict_proba",
+            PredictProba::<F>::predict_proba(&model, x_test.view()).unwrap(),
+        ),
+        (
+            "predict_proba_indexed",
+            model.predict_proba_indexed().unwrap(),
+        ),
+    ] {
+        let expected: Vec<&Value> = match &case[key] {
+            Value::Array(outputs) => outputs.iter().collect(),
+            single => vec![single],
+        };
+        let outputs = probabilities.outputs();
+        assert_eq!(outputs.len(), expected.len(), "{name}");
+        for (actual, expected) in outputs.iter().zip(expected) {
+            assert_allclose(
+                actual.view().into_dyn(),
+                float_array(expected).view(),
+                1e-12,
+                1e-15,
+                &format!("{name}: {key}"),
+            );
+        }
     }
     if !case["score"].is_null() {
         let y_test = labels::<T>(&case["y_test"]);
@@ -344,6 +359,17 @@ fn check_regressor<F: Float>(case: &Value) {
         ptol,
         1e-12,
         &format!("{name}: predict"),
+    );
+    assert_allclose(
+        model
+            .predict_indexed::<F>()
+            .unwrap()
+            .mapv(Float::as_f64)
+            .view(),
+        float_array(&case["predict_indexed"]).view(),
+        ptol,
+        1e-12,
+        &format!("{name}: predict(None)"),
     );
     let y_test = float_array(&case["y_test"]).mapv(F::from_f64);
     let score = Score::<F, F>::score(&model, x_test.view(), y_test.view(), None).unwrap();
