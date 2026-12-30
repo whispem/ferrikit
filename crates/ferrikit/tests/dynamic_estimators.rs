@@ -17,7 +17,7 @@ use ferrikit::base::{
 use ferrikit::dummy::{DummyClassifier, DummyRegressor};
 use ferrikit::exceptions::Error;
 use ferrikit::linear_model::{ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge};
-use ferrikit::neighbors::{KNeighborsClassifier, KNeighborsRegressor, Weights};
+use ferrikit::neighbors::{KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors, Weights};
 use ferrikit::preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler};
 use ndarray::{Array2, ArrayD, array};
 
@@ -557,5 +557,21 @@ fn pipelines_end_with_nearest_neighbors() {
     assert_eq!(
         pipeline.predict_proba(x.view()).unwrap(),
         typed.predict_proba(scaled.view()).unwrap()
+    );
+}
+
+#[test]
+fn nearest_neighbors_only_expose_their_number_of_features() {
+    let mut dynamic: Box<dyn Estimator> = Box::new(NearestNeighbors::new().n_neighbors(2));
+    let y = labels();
+    // NearestNeighbors.fit ignores y, as in scikit-learn.
+    fit_dyn(dynamic.as_mut(), Some(Target::new(&y)));
+    assert_eq!(
+        methods(dynamic.as_ref(), Target::new(&y)),
+        vec!["n_features_in_"]
+    );
+    assert_eq!(
+        dynamic.python_type(),
+        "<class 'sklearn.neighbors._unsupervised.NearestNeighbors'>"
     );
 }

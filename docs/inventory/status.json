@@ -248,6 +248,11 @@
   "rust_equivalent": "ferrikit_neighbors::neighbors::KNeighborsRegressor",
   "status": "in_progress"
  },
+ "sklearn.neighbors.NearestNeighbors": {
+  "notes": "Exact brute force search for every algorithm value, with the warnings, errors and fit method of scikit-learn for algorithm, leaf_size, n_neighbors, radius, p, metric, metric_params with p, and n_jobs. Metrics: minkowski for any p > 0, euclidean, manhattan, chebyshev and their aliases l2, cityblock, l1 and infinity. kneighbors and radius_neighbors with or without X, with sort_results, effective_metric_, effective_metric_params_ and n_samples_fit_, compared with scikit-learn 1.9.1 in crates/ferrikit-neighbors/tests/sklearn_kneighbors.rs on fits with algorithm auto, brute and ball_tree, float32 and wide inputs. Neighbors at equal distances may come in another order than with the trees; unsorted radius neighbors are in the order of their index, where scikit-learn uses the order of its tree. Unsupported: other metrics, callable metrics, metric='precomputed', metric_params other than p. n_jobs and leaf_size have no effect: computations use one thread and no tree. Not implemented: sparse input, return_distance=False (the distances are always returned), kneighbors_graph, radius_neighbors_graph, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
+  "rust_equivalent": "ferrikit_neighbors::neighbors::NearestNeighbors",
+  "status": "in_progress"
+ },
  "sklearn.pipeline.Pipeline": {
   "notes": "Steps with passthrough and None, _validate_steps, get_params and set_params with <step>__<parameter>, indexing, slicing and named steps, fit, fit_transform, predict, predict_proba, predict_log_proba, decision_function, score, transform, inverse_transform, classes_, n_features_in_ and <step>__sample_weight routing, with the errors of scikit-learn, compared with scikit-learn 1.9.1 in crates/ferrikit/tests/sklearn_pipeline.rs. Not implemented: memory and verbose=True (Unsupported), transform_input and metadata routing, other fit parameters than sample_weight, set_output, fit_predict, score_samples, feature_names_in_, get_feature_names_out. Deviations: parameter types are checked by set_params instead of fit; slicing copies the fitted steps instead of sharing them.",
   "rust_equivalent": "ferrikit_compose::pipeline::Pipeline",

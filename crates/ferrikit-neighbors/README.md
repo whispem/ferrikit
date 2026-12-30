@@ -4,9 +4,10 @@ This crate is the nearest neighbors estimators of ferrikit, a
 reimplementation of scikit-learn in Rust whose results are checked against
 scikit-learn 1.9.1.
 
-It contains `KNeighborsClassifier` and `KNeighborsRegressor` of
-`sklearn.neighbors`, under the `neighbors` module. The other estimators of
-`sklearn.neighbors` and `sklearn.semi_supervised` will join them.
+It contains `NearestNeighbors`, `KNeighborsClassifier` and
+`KNeighborsRegressor` of `sklearn.neighbors`, under the `neighbors` module.
+The other estimators of `sklearn.neighbors` and `sklearn.semi_supervised`
+will join them.
 
 Most users should depend on the [`ferrikit`](https://crates.io/crates/ferrikit)
 crate, which re-exports this one under the module paths of scikit-learn.

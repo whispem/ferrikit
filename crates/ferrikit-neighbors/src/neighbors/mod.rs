@@ -1,4 +1,6 @@
-//! `sklearn.neighbors`: estimators based on the nearest training samples.
+//! `sklearn.neighbors`: estimators based on the nearest training samples:
+//! [`NearestNeighbors`], [`KNeighborsClassifier`] and
+//! [`KNeighborsRegressor`].
 //!
 //! Neighbors are found by an exact brute force search for every value of
 //! `algorithm`. `algorithm` still decides the warnings and errors of
@@ -28,7 +30,9 @@
 mod base;
 mod classification;
 mod regression;
+mod unsupervised;
 
-pub use base::{Algorithm, Weights};
+pub use base::{Algorithm, RadiusNeighbors, Weights};
 pub use classification::KNeighborsClassifier;
 pub use regression::KNeighborsRegressor;
+pub use unsupervised::NearestNeighbors;
