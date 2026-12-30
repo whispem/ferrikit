@@ -289,6 +289,20 @@ cargo test --workspace --doc --locked
 
 ## Versions
 
+### 0.9.0
+
+Nearest neighbors.
+
+- `ferrikit::neighbors::KNeighborsClassifier` and `KNeighborsRegressor`,
+  in the new crate `ferrikit-neighbors`: uniform and distance weights, the
+  Minkowski, Euclidean, Manhattan and Chebyshev metrics, multi-output
+  targets, `kneighbors`, `predict`, `predict_proba` and `score`.
+- 26 fits are compared with scikit-learn for every `algorithm`, with the
+  same neighbors, distances, probabilities, warnings and errors.
+- Both can be used in a `Pipeline`.
+
+No breaking changes.
+
 ### 0.8.0
 
 Lasso and ElasticNet.

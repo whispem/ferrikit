@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-30
+
+The first estimators of `sklearn.neighbors`, in the new crate
+`ferrikit-neighbors`.
+
 ### Added
 
 - The new crate `ferrikit-neighbors`, re-exported as `ferrikit::neighbors`,
@@ -447,7 +452,11 @@ Nothing is published on crates.io.
 - Estimator representations are always on one line.
 - See the compatibility matrix for the status of every symbol.
 
-[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/whispem/ferrikit/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/whispem/ferrikit/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/whispem/ferrikit/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/whispem/ferrikit/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/whispem/ferrikit/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/whispem/ferrikit/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/whispem/ferrikit/compare/v0.3.0...v0.4.0
