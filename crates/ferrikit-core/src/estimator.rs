@@ -82,6 +82,13 @@ pub trait Estimator: fmt::Debug + Send + Sync + 'static {
         None
     }
 
+    /// The model file of the fitted estimator, which
+    /// `python/ferrikit_export.py` loads into scikit-learn, or `None` when
+    /// the estimator cannot be written. A ferrikit extension.
+    fn model_file(&self) -> Option<Result<crate::model_file::ModelFile>> {
+        None
+    }
+
     /// Tags of the estimator, as `__sklearn_tags__`.
     fn tags(&self) -> Tags {
         Tags::base()

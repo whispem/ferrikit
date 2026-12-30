@@ -1,7 +1,7 @@
 //! `sklearn.preprocessing.RobustScaler`.
 
 use ferrikit_core::dynamic::{DynEstimator, FeatureArray, Features, FitParams, Target};
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
     check_n_features,
@@ -185,6 +185,28 @@ fn require<'a>(value: &'a Option<Array1<f64>>, attribute: &str) -> Result<&'a Ar
 }
 
 impl Estimator for RobustScaler {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            ModelFile::of_estimator(
+                self,
+                vec![
+                    (
+                        "center_",
+                        crate::common::vector_attribute(fitted.center.as_ref()),
+                    ),
+                    (
+                        "scale_",
+                        crate::common::vector_attribute(fitted.scale.as_ref()),
+                    ),
+                    (
+                        "n_features_in_",
+                        Attribute::Int(fitted.n_features_in as i64),
+                    ),
+                ],
+            )
+        }))
+    }
+
     fn python_module(&self) -> Option<&'static str> {
         Some("sklearn.preprocessing._data")
     }

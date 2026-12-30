@@ -849,6 +849,28 @@ pub(crate) const MODEL_ATTRIBUTES: [&str; 5] = [
     "_fit_method",
 ];
 
+/// The attributes of [`MODEL_ATTRIBUTES`] for the model file of a fitted
+/// estimator.
+pub(crate) fn index_attributes(
+    index: &Index,
+    n_features_in: usize,
+) -> Vec<(&'static str, ferrikit_core::model_file::Attribute)> {
+    use ferrikit_core::model_file::Attribute;
+    vec![
+        ("_fit_X", Attribute::floats(index.fit_x.clone().into_dyn())),
+        ("n_samples_fit_", Attribute::Int(index.fit_x.nrows() as i64)),
+        ("n_features_in_", Attribute::Int(n_features_in as i64)),
+        (
+            "effective_metric_",
+            Attribute::Str(index.effective_metric.clone()),
+        ),
+        (
+            "_fit_method",
+            Attribute::Str(index.fit_method.as_str().to_owned()),
+        ),
+    ]
+}
+
 /// The training samples of a model file, indexed as `fit` would, with the
 /// number of features. The parameters must have been applied to
 /// `settings`; the metric and fit method found from them must be those of

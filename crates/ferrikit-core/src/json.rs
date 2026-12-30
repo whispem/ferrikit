@@ -1,4 +1,4 @@
-//! A small JSON reader for model files.
+//! A small JSON reader and writer for model files.
 //!
 //! It follows RFC 8259, keeps the order of object keys, rejects duplicate
 //! keys and keeps numbers as their text, so that integers and floats stay
@@ -87,6 +87,40 @@ impl Json {
         }
     }
 
+    /// Appends the value as `json.dumps` of Python writes it: with the
+    /// separators `", "` and `": "`, and with the characters outside ASCII
+    /// escaped.
+    pub(crate) fn write(&self, out: &mut String) {
+        match self {
+            Self::Null => out.push_str("null"),
+            Self::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+            Self::Number(text) => out.push_str(text),
+            Self::String(s) => write_string(s, out),
+            Self::Array(items) => {
+                out.push('[');
+                for (i, item) in items.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(", ");
+                    }
+                    item.write(out);
+                }
+                out.push(']');
+            }
+            Self::Object(entries) => {
+                out.push('{');
+                for (i, (key, value)) in entries.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(", ");
+                    }
+                    write_string(key, out);
+                    out.push_str(": ");
+                    value.write(out);
+                }
+                out.push('}');
+            }
+        }
+    }
+
     /// The value of `key` in an object.
     pub(crate) fn get(&self, key: &str) -> Option<&Json> {
         self.as_object()?
@@ -94,6 +128,29 @@ impl Json {
             .find(|(k, _)| k == key)
             .map(|(_, v)| v)
     }
+}
+
+fn write_string(s: &str, out: &mut String) {
+    out.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\u{8}' => out.push_str("\\b"),
+            '\u{c}' => out.push_str("\\f"),
+            c if (c as u32) < 0x20 || (c as u32) > 0x7e => {
+                let mut units = [0u16; 2];
+                for unit in c.encode_utf16(&mut units) {
+                    out.push_str(&format!("\\u{unit:04x}"));
+                }
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
 }
 
 struct Parser<'a> {
@@ -383,5 +440,23 @@ mod tests {
         }
         let deep = "[".repeat(100) + &"]".repeat(100);
         assert!(Json::parse(&deep).unwrap_err().contains("nesting too deep"));
+    }
+
+    #[test]
+    fn writes_as_python_json_dumps() {
+        let value = Json::Object(vec![
+            (
+                "a".to_owned(),
+                Json::Array(vec![Json::Number("1".to_owned()), Json::Null]),
+            ),
+            (
+                "b".to_owned(),
+                Json::String("\u{e9}\"\n\u{1f600}".to_owned()),
+            ),
+        ]);
+        let mut out = String::new();
+        value.write(&mut out);
+        assert_eq!(out, r#"{"a": [1, null], "b": "\u00e9\"\n\ud83d\ude00"}"#);
+        assert_eq!(Json::parse(&out).unwrap(), value);
     }
 }

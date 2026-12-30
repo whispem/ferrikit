@@ -4,7 +4,7 @@ use ferrikit_core::dynamic::{
     DynEstimator, Features, FitParams, FloatTarget, Output, Target, put_float_predictions,
     requires_y,
 };
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 use ferrikit_core::validation::{CheckOptions, check_is_fitted, check_sample_weight, check_x_y};
 use ferrikit_core::{
     Error, Estimator, FitSupervised, Float, Param, ParamValue, Predict, Result, Score, Seed, Tags,
@@ -542,6 +542,25 @@ fn solve_svd(x: &Array2<f64>, y: &Array2<f64>, alphas: &[f64]) -> Result<Array2<
 }
 
 impl Estimator for Ridge {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let mut attributes = fitted.state.model_attributes();
+            let n_iter = fitted.n_iter.as_ref().map_or(Attribute::None, |counts| {
+                Attribute::Ints(
+                    ndarray::Array1::from_iter(counts.iter().map(|n| *n as i64)).into_dyn(),
+                    "int32",
+                )
+            });
+            attributes.push(("n_iter_", n_iter));
+            attributes.push(("solver_", Attribute::Str(fitted.solver.as_str().to_owned())));
+            attributes.push((
+                "n_features_in_",
+                Attribute::Int(fitted.state.n_features_in as i64),
+            ));
+            ModelFile::of_estimator(self, attributes)
+        }))
+    }
+
     fn python_module(&self) -> Option<&'static str> {
         Some("sklearn.linear_model._ridge")
     }

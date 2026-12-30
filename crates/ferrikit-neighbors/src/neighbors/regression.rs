@@ -12,11 +12,11 @@ use ferrikit_core::{
 use ferrikit_metrics::regressor_score;
 use ndarray::{Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Ix2, IxDyn};
 
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 
 use super::base::{
     Algorithm, Index, MODEL_ATTRIBUTES, Settings, Weights, build_index, distance_weights,
-    index_from_model_file, kneighbors,
+    index_attributes, index_from_model_file, kneighbors,
 };
 
 const REGRESSOR: &str = "KNeighborsRegressor";
@@ -202,6 +202,19 @@ impl KNeighborsRegressor {
 }
 
 impl Estimator for KNeighborsRegressor {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let mut attributes = index_attributes(&fitted.index, fitted.n_features_in);
+            let y = if fitted.y_1d {
+                fitted.y.column(0).to_owned().into_dyn()
+            } else {
+                fitted.y.clone().into_dyn()
+            };
+            attributes.push(("_y", Attribute::floats(y)));
+            ModelFile::of_estimator(self, attributes)
+        }))
+    }
+
     fn estimator_name(&self) -> &'static str {
         REGRESSOR
     }

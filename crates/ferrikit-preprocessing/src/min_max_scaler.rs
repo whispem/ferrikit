@@ -1,7 +1,7 @@
 //! `sklearn.preprocessing.MinMaxScaler`.
 
 use ferrikit_core::dynamic::{DynEstimator, FeatureArray, Features, FitParams, Target};
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
     check_n_features,
@@ -233,6 +233,30 @@ impl MinMaxScaler {
 }
 
 impl Estimator for MinMaxScaler {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let vector = |v: &ndarray::Array1<f64>| Attribute::floats(v.clone().into_dyn());
+            ModelFile::of_estimator(
+                self,
+                vec![
+                    ("min_", vector(&fitted.min)),
+                    ("scale_", vector(&fitted.scale)),
+                    ("data_min_", vector(&fitted.data_min)),
+                    ("data_max_", vector(&fitted.data_max)),
+                    ("data_range_", vector(&fitted.data_range)),
+                    (
+                        "n_samples_seen_",
+                        Attribute::Int(fitted.n_samples_seen as i64),
+                    ),
+                    (
+                        "n_features_in_",
+                        Attribute::Int(fitted.n_features_in as i64),
+                    ),
+                ],
+            )
+        }))
+    }
+
     fn python_module(&self) -> Option<&'static str> {
         Some("sklearn.preprocessing._data")
     }

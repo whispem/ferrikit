@@ -207,6 +207,25 @@ pub(crate) fn model_required_vector(
     Ok(model_vector(file, name, n_features, true)?.expect("present"))
 }
 
+/// A vector attribute of a model file, or `None`.
+pub(crate) fn vector_attribute(
+    values: Option<&ndarray::Array1<f64>>,
+) -> ferrikit_core::model_file::Attribute {
+    values.map_or(ferrikit_core::model_file::Attribute::None, |v| {
+        ferrikit_core::model_file::Attribute::floats(v.clone().into_dyn())
+    })
+}
+
+/// A count of a model file: an `int` when integral, as scikit-learn counts
+/// samples, and a `float` for sums of sample weights.
+pub(crate) fn count_attribute(count: f64) -> ferrikit_core::model_file::Attribute {
+    if count.fract() == 0.0 && count.abs() < 9.0e15 {
+        ferrikit_core::model_file::Attribute::Int(count as i64)
+    } else {
+        ferrikit_core::model_file::Attribute::Float(count)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use ndarray::array;

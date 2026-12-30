@@ -1217,3 +1217,276 @@ fn inconsistent_neighbors_files_are_rejected() {
         "Invalid model file: it holds a KNeighborsRegressor, not a NearestNeighbors."
     );
 }
+
+/// Compares a file written by ferrikit with the file of the exporter: the
+/// same keys and values, except that ferrikit writes float32 arrays as
+/// float64 and may write an integral count as an integer.
+fn same_file(actual: &Value, expected: &Value, path: &str) -> Result<(), String> {
+    match (actual, expected) {
+        (Value::Object(a), Value::Object(e)) => {
+            let mut a_keys: Vec<&String> = a.keys().collect();
+            let mut e_keys: Vec<&String> = e.keys().collect();
+            a_keys.sort();
+            e_keys.sort();
+            if a_keys != e_keys {
+                return Err(format!("{path}: keys {a_keys:?} != {e_keys:?}"));
+            }
+            for (key, value) in e {
+                if key == "dtype" && value == "float32" && a[key] == "float64" {
+                    continue;
+                }
+                same_file(&a[key], value, &format!("{path}.{key}"))?;
+            }
+            Ok(())
+        }
+        (Value::Array(a), Value::Array(e)) => {
+            if a.len() != e.len() {
+                return Err(format!("{path}: {} values != {}", a.len(), e.len()));
+            }
+            for (i, (a, e)) in a.iter().zip(e).enumerate() {
+                same_file(a, e, &format!("{path}[{i}]"))?;
+            }
+            Ok(())
+        }
+        (Value::Number(a), Value::Number(e)) => {
+            if a.as_f64() == e.as_f64() {
+                Ok(())
+            } else {
+                Err(format!("{path}: {a} != {e}"))
+            }
+        }
+        (a, e) if a == e => Ok(()),
+        (a, e) => Err(format!("{path}: {a} != {e}")),
+    }
+}
+
+#[test]
+fn loaded_models_write_the_files_of_the_exporter() {
+    use ferrikit::model_file::load as load_estimator;
+    for case in fixture()["cases"].as_array().unwrap() {
+        let name = case["name"].as_str().unwrap();
+        let file = load(&case["model"]);
+        let loaded = match case["label_kind"].as_str() {
+            Some("str") => load_estimator::<String>(&file),
+            Some("bool") => load_estimator::<bool>(&file),
+            Some("float") => load_estimator::<f64>(&file),
+            _ => load_estimator::<i64>(&file),
+        }
+        .unwrap_or_else(|e| panic!("{name}: {e}"));
+        let written = loaded
+            .model_file()
+            .unwrap_or_else(|| panic!("{name}: no model file"))
+            .unwrap_or_else(|e| panic!("{name}: {e}"));
+        let text = written.to_json();
+        let actual: Value = serde_json::from_str(&text).expect("valid JSON");
+        if let Err(message) = same_file(&actual, &case["model"], name) {
+            panic!("{message}");
+        }
+        // The text is what Python writes: it parses back to the same file.
+        let again = ModelFile::from_json(&text).unwrap().to_json();
+        assert_eq!(again, text, "{name}");
+    }
+}
+
+#[test]
+fn gaussian_nb_matches_scikit_learn() {
+    use ferrikit::naive_bayes::GaussianNB;
+    fn check<T: FixtureLabel>(case: &Value) {
+        let name = case["name"].as_str().unwrap();
+        let model = load_quiet(case, GaussianNB::<T>::from_model_file);
+        let float32 = is_float32(&case["X_test"]);
+        let (rtol, atol) = tolerances(float32);
+        let x = matrix::<f64>(&case["X_test"]);
+        let (predicted, proba) = if float32 {
+            let x = x.mapv(|v| v as f32);
+            (
+                Predict::<f32, T>::predict(&model, x.view()).unwrap(),
+                PredictProba::<f32>::predict_proba(&model, x.view()).unwrap(),
+            )
+        } else {
+            (
+                Predict::<f64, T>::predict(&model, x.view()).unwrap(),
+                PredictProba::<f64>::predict_proba(&model, x.view()).unwrap(),
+            )
+        };
+        assert_eq!(
+            predicted.iter().cloned().collect::<Vec<T>>(),
+            labels::<T>(&case["predict"]),
+            "{name}: predict"
+        );
+        assert_allclose(
+            proba.outputs()[0].clone().into_dyn().view(),
+            float_array(&case["predict_proba"]).view(),
+            rtol,
+            atol,
+            &format!("{name}: predict_proba"),
+        );
+    }
+    for case in cases("GaussianNB") {
+        match case["label_kind"].as_str().unwrap() {
+            "int" => check::<i64>(&case),
+            "str" => check::<String>(&case),
+            other => panic!("unknown label kind {other}"),
+        }
+    }
+}
+
+/// Models fitted by ferrikit, written as model files, with their outputs.
+/// `tools/oracle/model_files.py` loads the files into scikit-learn and
+/// checks that it gives the same outputs.
+fn rust_fitted_cases() -> Value {
+    use ferrikit::base::{Estimator, Fit, FitSupervised};
+    use ferrikit::naive_bayes::GaussianNB;
+    use ferrikit::neighbors::{
+        KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors, Weights,
+    };
+    use ferrikit::pipeline::{Step, make_pipeline};
+    let x = ndarray::Array2::from_shape_fn((30, 3), |(i, j)| {
+        // No ties between distances, so that the neighbors are the same.
+        ((i * 37 + j * 11) as f64 * 0.731).sin() * 2.0 + j as f64 * 0.25
+    });
+    let x_test = ndarray::Array2::from_shape_fn((6, 3), |(i, j)| {
+        ((i * 13 + j * 7) as f64 * 1.37).cos() * 1.5 + 0.1
+    });
+    let classes = ndarray::Array1::from_shape_fn(30, |i| ((i * 7) % 3) as i64).into_dyn();
+    let targets = x
+        .rows()
+        .into_iter()
+        .map(|r| 1.5 * r[0] - 0.5 * r[1] + 0.25 * r[2] + 2.0)
+        .collect::<ndarray::Array1<f64>>()
+        .into_dyn();
+    let encode = |a: ArrayD<f64>| {
+        serde_json::json!({
+            "shape": a.shape(),
+            "dtype": "float64",
+            "data": a.iter().copied().collect::<Vec<f64>>(),
+        })
+    };
+    let mut cases = Vec::new();
+    let mut push = |name: &str, model: &dyn Estimator, outputs: Vec<(&str, Value)>| {
+        let file = model.model_file().unwrap().unwrap();
+        let mut case = serde_json::json!({
+            "name": name,
+            "model": serde_json::from_str::<Value>(&file.to_json()).unwrap(),
+            "X_test": encode(x_test.clone().into_dyn()),
+        });
+        for (key, value) in outputs {
+            case[key] = value;
+        }
+        cases.push(case);
+    };
+    let ints = |a: ArrayD<i64>| serde_json::json!({"shape": a.shape(), "dtype": "int64", "data": a.iter().copied().collect::<Vec<i64>>()});
+    macro_rules! transformer {
+        ($name:expr, $model:expr) => {{
+            let mut model = $model;
+            Fit::<f64>::fit(&mut model, x.view()).unwrap();
+            let transformed = Transform::<f64>::transform(&model, x_test.view()).unwrap();
+            push(
+                $name,
+                &model,
+                vec![("transform", encode(transformed.into_dyn()))],
+            );
+        }};
+    }
+    transformer!("standard_scaler", StandardScaler::new());
+    transformer!("min_max_scaler", MinMaxScaler::new());
+    transformer!("max_abs_scaler", MaxAbsScaler::new());
+    transformer!("robust_scaler", RobustScaler::new());
+    macro_rules! regressor {
+        ($name:expr, $model:expr) => {{
+            let mut model = $model;
+            FitSupervised::<f64, f64>::fit(&mut model, x.view(), targets.view()).unwrap();
+            let predicted = Predict::<f64, f64>::predict(&model, x_test.view()).unwrap();
+            push($name, &model, vec![("predict", encode(predicted))]);
+        }};
+    }
+    regressor!("linear_regression", LinearRegression::new());
+    regressor!(
+        "ridge",
+        Ridge::new().alpha(ferrikit::linear_model::RidgeAlpha::Scalar(0.5))
+    );
+    regressor!("lasso", Lasso::new().alpha(0.05));
+    regressor!("elastic_net", ElasticNet::new().alpha(0.05));
+    regressor!(
+        "knn_regressor",
+        KNeighborsRegressor::new()
+            .n_neighbors(4)
+            .weights(Weights::Distance)
+    );
+    macro_rules! classifier {
+        ($name:expr, $model:expr) => {{
+            let mut model = $model;
+            FitSupervised::<f64, i64>::fit(&mut model, x.view(), classes.view()).unwrap();
+            let predicted = Predict::<f64, i64>::predict(&model, x_test.view()).unwrap();
+            let proba = PredictProba::<f64>::predict_proba(&model, x_test.view()).unwrap();
+            push(
+                $name,
+                &model,
+                vec![
+                    ("predict", ints(predicted)),
+                    (
+                        "predict_proba",
+                        encode(proba.outputs()[0].clone().into_dyn()),
+                    ),
+                ],
+            );
+        }};
+    }
+    classifier!("logistic_regression", LogisticRegression::<i64>::new());
+    classifier!("gaussian_nb", GaussianNB::<i64>::new());
+    classifier!(
+        "knn_classifier",
+        KNeighborsClassifier::<i64>::new().n_neighbors(5)
+    );
+    classifier!(
+        "pipeline",
+        make_pipeline(vec![
+            Step::estimator(StandardScaler::new()),
+            Step::estimator(LogisticRegression::<i64>::new()),
+        ])
+    );
+    let mut nearest = NearestNeighbors::new().n_neighbors(3);
+    Fit::<f64>::fit(&mut nearest, x.view()).unwrap();
+    let (distances, indices) = nearest.kneighbors(Some(x_test.view()), None).unwrap();
+    push(
+        "nearest_neighbors",
+        &nearest,
+        vec![
+            ("kneighbors_distance", encode(distances.into_dyn())),
+            (
+                "kneighbors_index",
+                ints(indices.mapv(|i| i as i64).into_dyn()),
+            ),
+        ],
+    );
+    serde_json::json!({ "cases": cases })
+}
+
+#[test]
+fn ferrikit_writes_the_committed_files() {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/rust_model_files.json"
+    );
+    let actual = rust_fitted_cases();
+    if std::env::var_os("FERRIKIT_WRITE_FIXTURES").is_some() {
+        let mut text = serde_json::to_string_pretty(&actual).unwrap();
+        text.push('\n');
+        std::fs::write(path, text).unwrap();
+    }
+    let committed: Value =
+        serde_json::from_str(&std::fs::read_to_string(path).expect("committed fixture")).unwrap();
+    assert_eq!(
+        actual, committed,
+        "rerun with FERRIKIT_WRITE_FIXTURES=1 to update the fixture"
+    );
+    // Each file loads back into ferrikit with the same outputs.
+    for case in committed["cases"].as_array().unwrap() {
+        let name = case["name"].as_str().unwrap();
+        let loaded = ferrikit::model_file::load::<i64>(&load(&case["model"]))
+            .unwrap_or_else(|e| panic!("{name}: {e}"));
+        let again = loaded.model_file().unwrap().unwrap();
+        let again: Value = serde_json::from_str(&again.to_json()).unwrap();
+        assert_eq!(again, case["model"], "{name}");
+    }
+}

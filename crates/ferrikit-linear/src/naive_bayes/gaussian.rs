@@ -1,6 +1,7 @@
 //! `sklearn.naive_bayes.GaussianNB`.
 
 use ferrikit_core::dynamic::{DynEstimator, Features, FitParams, Output, Target, requires_y};
+use ferrikit_core::model_file::{Attribute, FloatDtype, ModelFile};
 use ferrikit_core::multiclass::{UniqueLabels, unique_labels};
 use ferrikit_core::validation::{
     CheckOptions, assert_all_finite, check_is_fitted, check_n_features, check_sample_weight,
@@ -15,6 +16,17 @@ use ferrikit_numeric::reduce::pairwise_sum;
 use ndarray::{Array1, Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Axis, IxDyn};
 
 const ESTIMATOR: &str = "GaussianNB";
+
+/// The fitted attributes of a model file, in the order of the exporter.
+const MODEL_ATTRIBUTES: [&str; 7] = [
+    "classes_",
+    "theta_",
+    "var_",
+    "class_count_",
+    "class_prior_",
+    "epsilon_",
+    "n_features_in_",
+];
 
 /// The fitted state, with the values of the floating-point type of the
 /// first batch kept as `f64`.
@@ -172,6 +184,77 @@ impl<T: Label> GaussianNB<T> {
     pub fn var_smoothing(mut self, var_smoothing: f64) -> Self {
         self.var_smoothing = var_smoothing;
         self
+    }
+
+    /// Loads a classifier fitted with scikit-learn from a model file written
+    /// by `python/ferrikit_export.py`.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(ESTIMATOR, &MODEL_ATTRIBUTES, &[])?;
+        let mut model = Self::new();
+        file.apply_params(&mut model)?;
+        let invalid =
+            |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
+        let classes: Vec<T> = file.labels("classes_")?;
+        if classes.is_empty()
+            || classes
+                .windows(2)
+                .any(|pair| pair[0].label_cmp(&pair[1]) != std::cmp::Ordering::Less)
+        {
+            return Err(invalid(
+                "`classes_` must be sorted, unique and not empty.".to_owned(),
+            ));
+        }
+        let n_classes = classes.len();
+        let n_features_in = file.usize("n_features_in_")?;
+        let (theta, dtype) = file.float_array("theta_")?;
+        let matrix = |name: &str, values: ArrayD<f64>| {
+            values
+                .into_dimensionality::<ndarray::Ix2>()
+                .ok()
+                .filter(|m| m.dim() == (n_classes, n_features_in))
+                .ok_or_else(|| {
+                    invalid(format!(
+                        "`{name}` must have the shape ({n_classes}, {n_features_in})."
+                    ))
+                })
+        };
+        let theta = matrix("theta_", theta)?;
+        let (var, var_dtype) = file.float_array("var_")?;
+        let var = matrix("var_", var)?;
+        let vector = |name: &str| -> Result<(Vec<f64>, FloatDtype)> {
+            let (values, dtype) = file.float_array(name)?;
+            if values.shape() != [n_classes] {
+                return Err(invalid(format!(
+                    "`{name}` must have the shape ({n_classes},)."
+                )));
+            }
+            Ok((values.iter().copied().collect(), dtype))
+        };
+        let (class_count, count_dtype) = vector("class_count_")?;
+        let (class_prior, prior_dtype) = vector("class_prior_")?;
+        if [var_dtype, count_dtype, prior_dtype]
+            .iter()
+            .any(|d| *d != dtype)
+        {
+            return Err(invalid(
+                "the arrays must all be float64 or all be float32.".to_owned(),
+            ));
+        }
+        let epsilon = file.numeric("epsilon_")?;
+        if epsilon.ndim() != 0 {
+            return Err(invalid("`epsilon_` must be a number.".to_owned()));
+        }
+        model.fitted = Some(Fitted {
+            classes,
+            n_features_in,
+            float32: dtype == FloatDtype::Float32,
+            theta,
+            var,
+            class_count,
+            class_prior,
+            epsilon: epsilon[[]],
+        });
+        Ok(model)
     }
 
     fn fitted(&self) -> Result<&Fitted<T>> {
@@ -568,6 +651,38 @@ fn log_proba<G: Float>(jll: &Array2<G>) -> Array2<G> {
 }
 
 impl<T: Label> Estimator for GaussianNB<T> {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let dtype = if fitted.float32 {
+                FloatDtype::Float32
+            } else {
+                FloatDtype::Float64
+            };
+            let vector = |v: &[f64]| Attribute::Floats(Array1::from(v.to_vec()).into_dyn(), dtype);
+            ModelFile::of_estimator(
+                self,
+                vec![
+                    ("classes_", Attribute::labels(&fitted.classes)),
+                    (
+                        "theta_",
+                        Attribute::Floats(fitted.theta.clone().into_dyn(), dtype),
+                    ),
+                    (
+                        "var_",
+                        Attribute::Floats(fitted.var.clone().into_dyn(), dtype),
+                    ),
+                    ("class_count_", vector(&fitted.class_count)),
+                    ("class_prior_", vector(&fitted.class_prior)),
+                    ("epsilon_", Attribute::Float(fitted.epsilon)),
+                    (
+                        "n_features_in_",
+                        Attribute::Int(fitted.n_features_in as i64),
+                    ),
+                ],
+            )
+        }))
+    }
+
     fn estimator_name(&self) -> &'static str {
         ESTIMATOR
     }

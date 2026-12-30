@@ -1,7 +1,7 @@
 //! `sklearn.linear_model.LogisticRegression`.
 
 use ferrikit_core::dynamic::{DynEstimator, Features, FitParams, Output, Target, requires_y};
-use ferrikit_core::model_file::{FloatDtype, ModelFile};
+use ferrikit_core::model_file::{Attribute, FloatDtype, ModelFile};
 use ferrikit_core::multiclass::{TargetType, type_of_target};
 use ferrikit_core::validation::{
     CheckOptions, check_array, check_is_fitted, check_n_features, check_sample_weight, check_x_y,
@@ -1025,6 +1025,41 @@ impl<T: Label> LogisticRegression<T> {
 }
 
 impl<T: Label> Estimator for LogisticRegression<T> {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let dtype = if fitted.float32 {
+                FloatDtype::Float32
+            } else {
+                FloatDtype::Float64
+            };
+            ModelFile::of_estimator(
+                self,
+                vec![
+                    ("classes_", Attribute::labels(&fitted.classes)),
+                    (
+                        "coef_",
+                        Attribute::Floats(fitted.coef.clone().into_dyn(), dtype),
+                    ),
+                    (
+                        "intercept_",
+                        Attribute::Floats(fitted.intercept.clone().into_dyn(), dtype),
+                    ),
+                    (
+                        "n_iter_",
+                        Attribute::Ints(
+                            ndarray::Array1::from_elem(1, fitted.n_iter as i64).into_dyn(),
+                            "int32",
+                        ),
+                    ),
+                    (
+                        "n_features_in_",
+                        Attribute::Int(fitted.n_features_in as i64),
+                    ),
+                ],
+            )
+        }))
+    }
+
     fn python_module(&self) -> Option<&'static str> {
         Some("sklearn.linear_model._logistic")
     }

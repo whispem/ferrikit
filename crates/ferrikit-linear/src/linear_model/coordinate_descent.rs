@@ -12,7 +12,7 @@ use ferrikit_core::dynamic::{
     DynEstimator, Features, FitParams, FloatTarget, Output, Target, put_float_predictions,
     requires_y,
 };
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 use ferrikit_core::validation::{CheckOptions, check_is_fitted, check_sample_weight, check_x_y};
 use ferrikit_core::{
     Error, Estimator, FitSupervised, Float, Param, ParamValue, Predict, Result, Score, Seed, Tags,
@@ -566,6 +566,36 @@ macro_rules! coordinate_descent_estimator {
         }
 
         impl Estimator for $name {
+            fn model_file(&self) -> Option<Result<ModelFile>> {
+                Some(self.fitted().and_then(|fitted| {
+                    let mut attributes = fitted.state.model_attributes();
+                    let (n_iter, dual_gap) = if fitted.per_target {
+                        (
+                            Attribute::Ints(
+                                ndarray::Array1::from_iter(fitted.n_iter.iter().map(|n| *n as i64))
+                                    .into_dyn(),
+                                "int64",
+                            ),
+                            Attribute::floats(
+                                ndarray::Array1::from(fitted.dual_gap.clone()).into_dyn(),
+                            ),
+                        )
+                    } else {
+                        (
+                            Attribute::Int(fitted.n_iter[0] as i64),
+                            Attribute::Float(fitted.dual_gap[0]),
+                        )
+                    };
+                    attributes.push(("n_iter_", n_iter));
+                    attributes.push(("dual_gap_", dual_gap));
+                    attributes.push((
+                        "n_features_in_",
+                        Attribute::Int(fitted.state.n_features_in as i64),
+                    ));
+                    ModelFile::of_estimator(self, attributes)
+                }))
+            }
+
             fn estimator_name(&self) -> &'static str {
                 $estimator
             }
