@@ -21,6 +21,11 @@ and this project adheres to
   runs that do not converge) and compares the coefficients, the gap, the
   number of iterations and the warnings.
 
+### Changed
+
+- The error for a model file of another estimator writes `an` before a
+  vowel, as in "it holds an ElasticNet, not a Lasso".
+
 ## [0.7.0] - 2026-12-24
 
 `sklearn.pipeline` comes to ferrikit: `Pipeline` and `make_pipeline`, with
