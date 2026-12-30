@@ -773,6 +773,29 @@ pub fn make_pipeline(steps: Vec<Step>) -> Pipeline {
 }
 
 impl Estimator for Pipeline {
+    /// The model file of the fitted pipeline, whose steps hold the model
+    /// files of their estimators.
+    fn model_file(&self) -> Option<Result<ferrikit_core::model_file::ModelFile>> {
+        use ferrikit_core::model_file::{ModelFile, StepRef};
+        if !self.is_fitted() {
+            return Some(Err(Error::not_fitted(NAME)));
+        }
+        let steps: Vec<(String, StepRef<'_>)> = self
+            .steps
+            .iter()
+            .map(|(name, step)| {
+                let step = match step {
+                    Step::Estimator(estimator) => StepRef::Estimator(estimator.as_ref()),
+                    Step::Passthrough => StepRef::Passthrough,
+                    Step::None => StepRef::None,
+                    Step::Other(value) => StepRef::Other(value),
+                };
+                (name.clone(), step)
+            })
+            .collect();
+        Some(ModelFile::of_pipeline(self, "steps", &steps))
+    }
+
     fn estimator_name(&self) -> &'static str {
         NAME
     }

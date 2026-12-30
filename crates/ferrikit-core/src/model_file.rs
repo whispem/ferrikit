@@ -9,7 +9,11 @@
 //! This is a ferrikit extension; scikit-learn has no such format. Estimators
 //! that can be loaded provide a `from_model_file` constructor, which checks
 //! that the file describes an estimator of their type with consistent
-//! attributes.
+//! attributes. Fitted estimators also write their own file with
+//! [`Estimator::model_file`], which `ferrikit_export.load` reads back into a
+//! scikit-learn estimator; such files have the content that the exporter
+//! writes for the same model, except that their float arrays are
+//! `float64`.
 //!
 //! The document has the following keys:
 //!
@@ -548,6 +552,303 @@ impl ModelFile {
                 })
             })
             .collect()
+    }
+}
+
+/// A fitted attribute to write in a model file.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Attribute {
+    /// Python `None`.
+    None,
+    /// A Python `int`.
+    Int(i64),
+    /// A Python `float`.
+    Float(f64),
+    /// A Python `str`.
+    Str(String),
+    /// A float array.
+    Floats(ArrayD<f64>, FloatDtype),
+    /// An integer array, with its NumPy dtype such as `"int64"`.
+    Ints(ArrayD<i64>, &'static str),
+    /// A one-dimensional array of labels, with their NumPy dtype.
+    Labels(Vec<ParamValue>, &'static str),
+}
+
+impl Attribute {
+    /// A `float64` array.
+    pub fn floats(values: ArrayD<f64>) -> Self {
+        Self::Floats(values, FloatDtype::Float64)
+    }
+
+    /// The labels `values` of type `T`, as `classes_`.
+    pub fn labels<T: Label>(values: &[T]) -> Self {
+        Self::Labels(values.iter().map(Label::to_param).collect(), T::DTYPE)
+    }
+
+    fn to_json(&self, name: &str) -> Result<Json> {
+        let float = |v: f64| match non_finite_text(v) {
+            Some(text) => Json::String(text.to_owned()),
+            None => Json::Number(crate::pyfmt::format_float(v)),
+        };
+        let array = |shape: &[usize], dtype: &str, data: Vec<Json>| {
+            Json::Object(vec![
+                (
+                    "shape".to_owned(),
+                    Json::Array(shape.iter().map(|d| Json::Number(d.to_string())).collect()),
+                ),
+                ("dtype".to_owned(), Json::String(dtype.to_owned())),
+                ("data".to_owned(), Json::Array(data)),
+            ])
+        };
+        Ok(match self {
+            Self::None => Json::Null,
+            Self::Int(v) => Json::Number(v.to_string()),
+            Self::Float(v) => float(*v),
+            Self::Str(s) => Json::String(s.clone()),
+            Self::Floats(values, dtype) => {
+                let dtype = match dtype {
+                    FloatDtype::Float64 => "float64",
+                    FloatDtype::Float32 => "float32",
+                };
+                array(
+                    values.shape(),
+                    dtype,
+                    values.iter().map(|v| float(*v)).collect(),
+                )
+            }
+            Self::Ints(values, dtype) => array(
+                values.shape(),
+                dtype,
+                values.iter().map(|v| Json::Number(v.to_string())).collect(),
+            ),
+            Self::Labels(values, dtype) => {
+                let data = values
+                    .iter()
+                    .map(|v| match v {
+                        ParamValue::Bool(b) => Ok(Json::Bool(*b)),
+                        ParamValue::Int(i) => Ok(Json::Number(i.to_string())),
+                        ParamValue::Float(f) => Ok(float(*f)),
+                        ParamValue::Str(s) => Ok(Json::String(s.clone())),
+                        other => Err(Error::invalid_type(format!(
+                            "Cannot export {name}: the label {other} is not supported."
+                        ))),
+                    })
+                    .collect::<Result<_>>()?;
+                array(&[values.len()], dtype, data)
+            }
+        })
+    }
+}
+
+fn non_finite_text(value: f64) -> Option<&'static str> {
+    if value.is_nan() {
+        Some("nan")
+    } else if value == f64::INFINITY {
+        Some("inf")
+    } else if value == f64::NEG_INFINITY {
+        Some("-inf")
+    } else {
+        None
+    }
+}
+
+/// A parameter value as the exporter writes it.
+fn param_json(name: &str, value: &ParamValue) -> Result<Json> {
+    let items = |items: &[ParamValue]| -> Result<Json> {
+        items
+            .iter()
+            .map(|item| param_json(name, item))
+            .collect::<Result<_>>()
+            .map(Json::Array)
+    };
+    let tagged = |kind: &str, inner: Json| Json::Object(vec![(kind.to_owned(), inner)]);
+    Ok(match value {
+        ParamValue::None => Json::Null,
+        ParamValue::Bool(b) => Json::Bool(*b),
+        ParamValue::Int(i) => Json::Number(i.to_string()),
+        ParamValue::Float(f) => match non_finite_text(*f) {
+            Some(text) => tagged("float", Json::String(text.to_owned())),
+            None => Json::Number(crate::pyfmt::format_float(*f)),
+        },
+        ParamValue::Str(s) => Json::String(s.clone()),
+        ParamValue::Tuple(values) => tagged("tuple", items(values)?),
+        ParamValue::List(values) => tagged("list", items(values)?),
+        ParamValue::Dict(pairs) => tagged(
+            "dict",
+            Json::Array(
+                pairs
+                    .iter()
+                    .map(|(k, v)| {
+                        Ok(Json::Array(vec![
+                            param_json(name, k)?,
+                            param_json(name, v)?,
+                        ]))
+                    })
+                    .collect::<Result<_>>()?,
+            ),
+        ),
+        ParamValue::Estimator(estimator) => match estimator.model_file() {
+            Some(file) => tagged("model", file?.document()),
+            None => return Err(unsupported_value(name, estimator.estimator_name())),
+        },
+        ParamValue::RandomState(_) => return Err(unsupported_value(name, "RandomState")),
+    })
+}
+
+fn unsupported_value(name: &str, type_name: &str) -> Error {
+    Error::invalid_type(format!(
+        "Cannot export the parameter '{name}': values of type {type_name} are not supported."
+    ))
+}
+
+/// Whether a parameter value holds an estimator, at any depth.
+fn holds_estimator(value: &ParamValue) -> bool {
+    match value {
+        ParamValue::Estimator(_) => true,
+        ParamValue::Tuple(items) | ParamValue::List(items) => items.iter().any(holds_estimator),
+        ParamValue::Dict(pairs) => pairs
+            .iter()
+            .any(|(k, v)| holds_estimator(k) || holds_estimator(v)),
+        _ => false,
+    }
+}
+
+/// A step of a fitted `Pipeline`, for [`ModelFile::of_pipeline`].
+pub enum StepRef<'a> {
+    /// A fitted estimator.
+    Estimator(&'a dyn Estimator),
+    /// The string `"passthrough"`.
+    Passthrough,
+    /// `None`.
+    None,
+    /// Another value, which cannot be written unless it is a plain value.
+    Other(&'a ParamValue),
+}
+
+impl ModelFile {
+    /// The model file of a fitted `Pipeline`: as
+    /// [`ModelFile::of_estimator`], with the parameter `steps_name` written
+    /// from the fitted `steps`, since `get_params` copies them unfitted.
+    pub fn of_pipeline(
+        estimator: &dyn Estimator,
+        steps_name: &str,
+        steps: &[(String, StepRef<'_>)],
+    ) -> Result<Self> {
+        let mut file = Self::of_estimator_except(estimator, &[steps_name])?;
+        let items = steps
+            .iter()
+            .map(|(name, step)| {
+                let step = match step {
+                    StepRef::Estimator(estimator) => match estimator.model_file() {
+                        Some(model) => Json::Object(vec![("model".to_owned(), model?.document())]),
+                        None => {
+                            return Err(unsupported_value(steps_name, estimator.estimator_name()));
+                        }
+                    },
+                    StepRef::Passthrough => Json::String("passthrough".to_owned()),
+                    StepRef::None => Json::Null,
+                    StepRef::Other(value) => param_json(steps_name, value)?,
+                };
+                Ok(Json::Object(vec![(
+                    "tuple".to_owned(),
+                    Json::Array(vec![Json::String(name.clone()), step]),
+                )]))
+            })
+            .collect::<Result<_>>()?;
+        file.nested.push((
+            steps_name.to_owned(),
+            Json::Object(vec![("list".to_owned(), Json::Array(items))]),
+        ));
+        Ok(file)
+    }
+
+    /// The model file of a fitted estimator: its name, its parameters as
+    /// `get_params(deep=False)` and the fitted `attributes`, for the
+    /// [`Estimator::model_file`] implementations. Parameters that hold
+    /// estimators hold their model files.
+    pub fn of_estimator(
+        estimator: &dyn Estimator,
+        attributes: Vec<(&str, Attribute)>,
+    ) -> Result<Self> {
+        let mut file = Self::of_estimator_except(estimator, &[])?;
+        file.attributes = attributes
+            .into_iter()
+            .map(|(name, value)| Ok((name.to_owned(), value.to_json(name)?)))
+            .collect::<Result<_>>()?;
+        Ok(file)
+    }
+
+    /// The file without attributes, with placeholders for the parameters
+    /// `skipped`, which the caller writes.
+    fn of_estimator_except(estimator: &dyn Estimator, skipped: &[&str]) -> Result<Self> {
+        let mut params = Vec::new();
+        let mut nested = Vec::new();
+        for (name, value) in estimator.get_params(false) {
+            if skipped.contains(&name.as_str()) {
+                params.push((name, ParamValue::None));
+            } else if holds_estimator(&value) {
+                nested.push((name.clone(), param_json(&name, &value)?));
+                params.push((name, ParamValue::None));
+            } else {
+                // Checks that the value can be written.
+                param_json(&name, &value)?;
+                params.push((name, value));
+            }
+        }
+        Ok(Self {
+            estimator: estimator.estimator_name().to_owned(),
+            sklearn_version: SKLEARN_REFERENCE_VERSION.to_owned(),
+            params,
+            nested,
+            attributes: Vec::new(),
+        })
+    }
+
+    fn document(&self) -> Json {
+        let params = self
+            .params
+            .iter()
+            .map(|(name, value)| {
+                let value = match self.nested.iter().find(|(n, _)| n == name) {
+                    Some((_, json)) => json.clone(),
+                    None => param_json(name, value).expect("checked when the file was made"),
+                };
+                (name.clone(), value)
+            })
+            .collect();
+        Json::Object(vec![
+            ("format".to_owned(), Json::String(FORMAT.to_owned())),
+            (
+                "format_version".to_owned(),
+                Json::Number(FORMAT_VERSION.to_string()),
+            ),
+            ("estimator".to_owned(), Json::String(self.estimator.clone())),
+            (
+                "sklearn_version".to_owned(),
+                Json::String(self.sklearn_version.clone()),
+            ),
+            ("params".to_owned(), Json::Object(params)),
+            (
+                "attributes".to_owned(),
+                Json::Object(self.attributes.clone()),
+            ),
+        ])
+    }
+
+    /// The JSON text of the file, as the exporter writes it.
+    pub fn to_json(&self) -> String {
+        let mut out = String::new();
+        self.document().write(&mut out);
+        out
+    }
+
+    /// Writes the file to `path`, with a final newline as the exporter.
+    pub fn write(&self, path: impl AsRef<Path>) -> Result<()> {
+        let path = path.as_ref();
+        let mut text = self.to_json();
+        text.push('\n');
+        std::fs::write(path, text)
+            .map_err(|e| Error::runtime(format!("Cannot write {}: {e}", path.display())))
     }
 }
 

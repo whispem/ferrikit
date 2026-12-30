@@ -4,7 +4,7 @@ use ferrikit_core::dynamic::{
     DynEstimator, Features, FitParams, FloatTarget, Output, Target, put_float_predictions,
     requires_y,
 };
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 use ferrikit_core::validation::{
     CheckOptions, SampleWeightOptions, check_is_fitted, check_sample_weight_with, check_x_y,
 };
@@ -266,6 +266,21 @@ impl LinearRegression {
 }
 
 impl Estimator for LinearRegression {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let mut attributes = fitted.state.model_attributes();
+            attributes.push((
+                "n_features_in_",
+                Attribute::Int(fitted.state.n_features_in as i64),
+            ));
+            if let Some((rank, singular)) = &fitted.decomposition {
+                attributes.push(("rank_", Attribute::Int(*rank as i64)));
+                attributes.push(("singular_", Attribute::floats(singular.clone().into_dyn())));
+            }
+            ModelFile::of_estimator(self, attributes)
+        }))
+    }
+
     fn python_module(&self) -> Option<&'static str> {
         Some("sklearn.linear_model._base")
     }

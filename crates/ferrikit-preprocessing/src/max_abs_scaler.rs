@@ -1,7 +1,7 @@
 //! `sklearn.preprocessing.MaxAbsScaler`.
 
 use ferrikit_core::dynamic::{DynEstimator, FeatureArray, Features, FitParams, Target};
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
     check_n_features,
@@ -160,6 +160,27 @@ impl MaxAbsScaler {
 }
 
 impl Estimator for MaxAbsScaler {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let vector = |v: &ndarray::Array1<f64>| Attribute::floats(v.clone().into_dyn());
+            ModelFile::of_estimator(
+                self,
+                vec![
+                    ("max_abs_", vector(&fitted.max_abs)),
+                    ("scale_", vector(&fitted.scale)),
+                    (
+                        "n_samples_seen_",
+                        Attribute::Int(fitted.n_samples_seen as i64),
+                    ),
+                    (
+                        "n_features_in_",
+                        Attribute::Int(fitted.n_features_in as i64),
+                    ),
+                ],
+            )
+        }))
+    }
+
     fn python_module(&self) -> Option<&'static str> {
         Some("sklearn.preprocessing._data")
     }

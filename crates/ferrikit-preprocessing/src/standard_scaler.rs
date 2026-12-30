@@ -3,7 +3,7 @@
 use ferrikit_core::dynamic::{
     DynEstimator, FeatureArray, Features, FitParams, Target, sample_weight_as,
 };
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 use ferrikit_core::validation::{
     CheckOptions, Finiteness, check_array, check_feature_names_in, check_is_fitted,
     check_n_features, check_sample_weight,
@@ -315,6 +315,40 @@ fn require<'a>(value: &'a Option<Array1<f64>>, attribute: &str) -> Result<&'a Ar
 }
 
 impl Estimator for StandardScaler {
+    /// The model file of the fitted scaler. Integral sample counts are
+    /// written as integers.
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            let counts = &fitted.n_samples_seen;
+            let samples_seen = match counts.first() {
+                Some(first) if counts.iter().all(|c| c == first) => {
+                    crate::common::count_attribute(*first)
+                }
+                // scikit-learn counts per feature in a float64 array.
+                _ => Attribute::floats(counts.clone().into_dyn()),
+            };
+            ModelFile::of_estimator(
+                self,
+                vec![
+                    (
+                        "mean_",
+                        crate::common::vector_attribute(fitted.mean.as_ref()),
+                    ),
+                    ("var_", crate::common::vector_attribute(fitted.var.as_ref())),
+                    (
+                        "scale_",
+                        crate::common::vector_attribute(fitted.scale.as_ref()),
+                    ),
+                    ("n_samples_seen_", samples_seen),
+                    (
+                        "n_features_in_",
+                        Attribute::Int(fitted.n_features_in as i64),
+                    ),
+                ],
+            )
+        }))
+    }
+
     fn python_module(&self) -> Option<&'static str> {
         Some("sklearn.preprocessing._data")
     }

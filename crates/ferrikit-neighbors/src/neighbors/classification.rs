@@ -11,11 +11,12 @@ use ferrikit_core::{
 use ferrikit_metrics::classifier_score;
 use ndarray::{Array1, Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Ix2, IxDyn};
 
-use ferrikit_core::model_file::ModelFile;
+use ferrikit_core::model_file::{Attribute, ModelFile};
 
 use super::base::{
     Algorithm, CLASS_MODE_METRICS, Distance, Index, MODEL_ATTRIBUTES, Settings, Weights,
-    build_index, check_queries, distance_weights, index_from_model_file, kneighbors, search,
+    build_index, check_queries, distance_weights, index_attributes, index_from_model_file,
+    kneighbors, search,
 };
 
 const CLASSIFIER: &str = "KNeighborsClassifier";
@@ -444,6 +445,24 @@ impl<T: Label> KNeighborsClassifier<T> {
 }
 
 impl<T: Label> Estimator for KNeighborsClassifier<T> {
+    /// The model file of a classifier fitted on one output.
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            if fitted.outputs_2d {
+                return Err(Error::invalid_type(
+                    "Cannot export a KNeighborsClassifier fitted on several outputs.",
+                ));
+            }
+            let mut attributes = index_attributes(&fitted.index, fitted.n_features_in);
+            attributes.push((
+                "_y",
+                Attribute::Ints(fitted.y.column(0).mapv(|i| i as i64).into_dyn(), "int64"),
+            ));
+            attributes.push(("classes_", Attribute::labels(&fitted.classes[0])));
+            ModelFile::of_estimator(self, attributes)
+        }))
+    }
+
     fn estimator_name(&self) -> &'static str {
         CLASSIFIER
     }

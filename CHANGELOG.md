@@ -18,6 +18,17 @@ and this project adheres to
 - `tools/oracle/gaussian_nb.py` and a test of 15 fits, including
   `partial_fit` sequences and `float32` models, with the warnings and
   errors of scikit-learn.
+- Model files written by ferrikit: `Estimator::model_file` gives the file
+  of a fitted scaler, linear model, `GaussianNB`, nearest neighbors
+  estimator or `Pipeline` of them, and `ModelFile::to_json` and `write`
+  write it as the exporter does.
+- `ferrikit_export.load`, `loads` and `from_dict` read a model file into a
+  scikit-learn estimator, so that a model fitted in Rust predicts in
+  Python.
+- Model files for `GaussianNB`, in both directions.
+- Tests that ferrikit writes back the files of the exporter, and a fixture
+  of 14 models fitted by ferrikit that `tools/oracle/model_files.py` loads
+  into scikit-learn and checks against the outputs of ferrikit.
 
 ## [0.10.0] - 2026-12-30
 

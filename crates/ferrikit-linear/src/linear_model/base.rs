@@ -171,6 +171,21 @@ impl LinearState {
         })
     }
 
+    /// `coef_` and `intercept_` as attributes of a model file.
+    pub fn model_attributes(&self) -> Vec<(&'static str, ferrikit_core::model_file::Attribute)> {
+        use ferrikit_core::model_file::Attribute;
+        let intercept = self.intercept();
+        let intercept = if intercept.ndim() == 0 {
+            Attribute::Float(intercept[[]])
+        } else {
+            Attribute::floats(intercept)
+        };
+        vec![
+            ("coef_", Attribute::floats(self.coef())),
+            ("intercept_", intercept),
+        ]
+    }
+
     fn coef_is_1d(&self) -> bool {
         self.y_ndim == 1 || (self.ravel_single_target && self.coef.nrows() == 1)
     }

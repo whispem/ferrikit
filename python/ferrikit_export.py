@@ -1,12 +1,15 @@
-"""Export fitted scikit-learn estimators to ferrikit model files.
+"""Export fitted scikit-learn estimators to ferrikit model files, and load
+them back.
 
 A model file is a JSON document with the parameters and the fitted
 attributes of an estimator. ferrikit loads it with the `from_model_file`
 constructor of the estimator, to predict in Rust with a model trained in
-Python. The file holds no code, so unlike a pickle it is safe to load.
+Python. ferrikit also writes model files of the estimators it fits, which
+`load` turns into scikit-learn estimators. The file holds no code, so unlike
+a pickle it is safe to load.
 
-Supported estimators: ElasticNet, KNeighborsClassifier (fitted on one
-output), KNeighborsRegressor, Lasso, LinearRegression, LogisticRegression,
+Supported estimators: ElasticNet, GaussianNB, KNeighborsClassifier (fitted
+on one output), KNeighborsRegressor, Lasso, LinearRegression, LogisticRegression,
 MaxAbsScaler, MinMaxScaler, NearestNeighbors, Ridge, RobustScaler and
 StandardScaler, and Pipeline of them, whose fitted steps are written as
 model files of their own. The files of the nearest neighbors estimators
@@ -17,8 +20,9 @@ columns must be in the order used for fitting.
 
 Usage from Python:
 
-    from ferrikit_export import export
+    from ferrikit_export import export, load
     export(fitted_estimator, "model.json")
+    estimator = load("model.json")
 
 The format is described in the documentation of
 `ferrikit_core::model_file`. This file only needs NumPy and scikit-learn.
@@ -31,12 +35,13 @@ import numbers
 import numpy as np
 import sklearn
 from sklearn.linear_model import ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge
+from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
 from sklearn.utils.validation import check_is_fitted
 
-__all__ = ["FORMAT", "FORMAT_VERSION", "to_dict", "dumps", "export"]
+__all__ = ["FORMAT", "FORMAT_VERSION", "to_dict", "dumps", "export", "from_dict", "loads", "load"]
 
 FORMAT = "ferrikit-sklearn-model"
 FORMAT_VERSION = 1
@@ -48,6 +53,10 @@ _NEIGHBORS = ["_fit_X", "n_samples_fit_", "n_features_in_", "effective_metric_",
 
 SUPPORTED = {
     ElasticNet: (["coef_", "intercept_", "n_iter_", "dual_gap_", "n_features_in_"], []),
+    GaussianNB: (
+        ["classes_", "theta_", "var_", "class_count_", "class_prior_", "epsilon_", "n_features_in_"],
+        [],
+    ),
     KNeighborsClassifier: (_NEIGHBORS + ["_y", "classes_"], []),
     KNeighborsRegressor: (_NEIGHBORS + ["_y"], []),
     NearestNeighbors: (_NEIGHBORS, []),
@@ -183,3 +192,89 @@ def export(estimator, path):
     with open(path, "w", encoding="utf-8") as f:
         f.write(dumps(estimator))
         f.write("\n")
+
+
+_NON_FINITE = {"nan": math.nan, "inf": math.inf, "-inf": -math.inf}
+
+
+def _decode_param(value):
+    if not isinstance(value, dict):
+        return value
+    ((kind, inner),) = value.items()
+    if kind == "float":
+        return float(inner)
+    if kind == "tuple":
+        return tuple(_decode_param(v) for v in inner)
+    if kind == "list":
+        return [_decode_param(v) for v in inner]
+    if kind == "dict":
+        return {_decode_param(k): _decode_param(v) for k, v in inner}
+    if kind == "model":
+        return from_dict(inner)
+    raise ValueError(f"Unknown parameter value of kind {kind!r}.")
+
+
+def _decode_attribute(value):
+    if not isinstance(value, dict):
+        # A number, a non-finite float or a string attribute such as solver_.
+        if isinstance(value, str) and value in _NON_FINITE:
+            return _NON_FINITE[value]
+        return value
+    dtype = value["dtype"]
+    if dtype == "str":
+        array = np.asarray(value["data"], dtype=str)
+    elif dtype == "bool":
+        array = np.asarray(value["data"], dtype=bool)
+    elif dtype.startswith("float"):
+        array = np.asarray([float(v) for v in value["data"]], dtype=np.float64).astype(dtype)
+    else:
+        array = np.asarray(value["data"], dtype=dtype)
+    return array.reshape(value["shape"])
+
+
+_BY_NAME = {cls.__name__: cls for cls in SUPPORTED}
+
+
+def from_dict(document):
+    """The scikit-learn estimator of a model file given as a dictionary.
+
+    Neighbors estimators are refitted on the training samples of the file,
+    which rebuilds their search trees; the others get their fitted
+    attributes.
+    """
+    if document.get("format") != FORMAT:
+        raise ValueError(f"Not a model file: the format must be {FORMAT!r}.")
+    if document.get("format_version") != FORMAT_VERSION:
+        raise ValueError(f"Model file format version {document.get('format_version')!r} is not supported.")
+    name = document["estimator"]
+    cls = _BY_NAME.get(name)
+    if cls is None:
+        raise TypeError(f"Cannot load a {name}.")
+    estimator = cls(**{k: _decode_param(v) for k, v in document["params"].items()})
+    attributes = {k: _decode_attribute(v) for k, v in document["attributes"].items()}
+    expected = SUPPORTED[cls]
+    missing = [a for a in expected[0] if a not in attributes]
+    unknown = [a for a in attributes if a not in expected[0] + expected[1]]
+    if missing or unknown:
+        raise ValueError(f"Invalid model file of a {name}: missing {missing}, unknown {unknown}.")
+    if cls is KNeighborsClassifier:
+        estimator.fit(attributes["_fit_X"], attributes["classes_"][attributes["_y"]])
+    elif cls is KNeighborsRegressor:
+        estimator.fit(attributes["_fit_X"], attributes["_y"])
+    elif cls is NearestNeighbors:
+        estimator.fit(attributes["_fit_X"])
+    else:
+        for key, value in attributes.items():
+            setattr(estimator, key, value)
+    return estimator
+
+
+def loads(text):
+    """The scikit-learn estimator of a model file given as JSON text."""
+    return from_dict(json.loads(text))
+
+
+def load(path):
+    """Reads the model file at `path` into a scikit-learn estimator."""
+    with open(path, encoding="utf-8") as f:
+        return loads(f.read())

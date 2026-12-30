@@ -221,6 +221,7 @@ be loaded, whatever the solver used for fitting:
 - `LinearRegression`, `Ridge`, `Lasso`, `ElasticNet` and
   `LogisticRegression`;
 - `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`;
+- `GaussianNB`;
 - `NearestNeighbors`, `KNeighborsRegressor` and `KNeighborsClassifier`
   fitted on one output, whose files hold their training samples;
 - `Pipeline` of them, nested or not, with `"passthrough"` and `None` steps.
@@ -234,10 +235,27 @@ use ferrikit::model_file::{ModelFile, load_pipeline};
 let model = load_pipeline::<i64>(&ModelFile::read("pipeline.json")?)?;
 ```
 
+The other way works too: a model fitted in Rust writes its file, and
+`ferrikit_export.load` turns it into a scikit-learn estimator.
+
+```rust,ignore
+use ferrikit::base::Estimator;
+
+model.model_file().expect("a supported estimator")?.write("model.json")?;
+```
+
+```python
+from ferrikit_export import load
+
+estimator = load("model.json")
+```
+
 The tests export models fitted with scikit-learn 1.9.1, load them and check
-that ferrikit gives the same outputs; loading a model fitted with another
-version warns. This is a ferrikit extension, with no counterpart in
-scikit-learn.
+that ferrikit gives the same outputs, and that ferrikit writes them back
+with the content of the exporter. Models fitted by ferrikit are loaded into
+scikit-learn, which gives the outputs of ferrikit. Loading a model fitted
+with another version warns. This is a ferrikit extension, with no
+counterpart in scikit-learn.
 
 ## Building and testing
 
@@ -268,10 +286,11 @@ cargo test --workspace --doc --locked
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
-- Model files can be loaded for twelve estimators and pipelines of them
-  only, and ferrikit cannot write them yet. They do not keep
-  `feature_names_in_`: the columns of the data must be in the order used
-  for fitting.
+- Model files can be read and written for thirteen estimators and
+  pipelines of them only. They do not keep `feature_names_in_`: the
+  columns of the data must be in the order used for fitting. ferrikit
+  writes the arrays of models fitted on `float32` data as `float64`,
+  except for `LogisticRegression` and `GaussianNB`.
 - The tests do not run on WebAssembly targets; the CI only builds the
   library for them.
 - `Pipeline` routes only `sample_weight` to its steps, and does not

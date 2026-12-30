@@ -9,7 +9,7 @@ use ndarray::{Array2, ArrayView2};
 use ferrikit_core::model_file::ModelFile;
 
 use super::base::{
-    Algorithm, Index, MODEL_ATTRIBUTES, RadiusNeighbors, Settings, build_index,
+    Algorithm, Index, MODEL_ATTRIBUTES, RadiusNeighbors, Settings, build_index, index_attributes,
     index_from_model_file, kneighbors, radius_neighbors,
 };
 
@@ -165,6 +165,12 @@ impl NearestNeighbors {
 }
 
 impl Estimator for NearestNeighbors {
+    fn model_file(&self) -> Option<Result<ModelFile>> {
+        Some(self.fitted().and_then(|fitted| {
+            ModelFile::of_estimator(self, index_attributes(&fitted.index, fitted.n_features_in))
+        }))
+    }
+
     fn estimator_name(&self) -> &'static str {
         ESTIMATOR
     }

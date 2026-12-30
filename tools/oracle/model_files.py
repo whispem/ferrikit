@@ -24,6 +24,7 @@ import numpy as np
 import sklearn
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge
+from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
@@ -373,6 +374,87 @@ def neighbors_cases():
     ]
 
 
+def gaussian_nb_case(name, params, X, y, X_test, label_kind, fixture_rtol=None):
+    model = GaussianNB(**params).fit(X, y)
+    case = {
+        "name": name,
+        "estimator": "GaussianNB",
+        "label_kind": label_kind,
+        "model": ferrikit_export.to_dict(model),
+        "X_test": encode(X_test),
+        "predict": encode(model.predict(X_test)),
+        "predict_proba": encode(model.predict_proba(X_test)),
+    }
+    if fixture_rtol is not None:
+        case["fixture_rtol"] = fixture_rtol
+        case["fixture_atol"] = fixture_rtol
+    return case
+
+
+def gaussian_nb_cases():
+    X = data(19, 45, 3)
+    X_test = data(20, 7, 3)
+    scores = X @ np.array([1.0, -0.7, 0.4]) + np.random.RandomState(21).randn(45)
+    three = np.digitize(scores, np.quantile(scores, [1 / 3, 2 / 3])).astype(np.int64)
+    names = np.array(["cat", "dog", "emu"])[three]
+    return [
+        gaussian_nb_case("gaussian_nb", {}, X, three, X_test, "int"),
+        gaussian_nb_case("gaussian_nb_priors", {"priors": [0.2, 0.3, 0.5]}, X, names, X_test, "str"),
+        gaussian_nb_case(
+            "gaussian_nb_float32",
+            {"var_smoothing": 1e-3},
+            X.astype(np.float32),
+            three,
+            X_test.astype(np.float32),
+            "int",
+        ),
+    ]
+
+
+def check_loader(cases):
+    """Each exported model loads back into an estimator with the same
+    outputs, and writes the same file."""
+    for case in cases:
+        model = ferrikit_export.from_dict(case["model"])
+        assert ferrikit_export.to_dict(model) == case["model"], case["name"]
+        X_test = np.asarray(case["X_test"]["data"], dtype=case["X_test"]["dtype"]).reshape(case["X_test"]["shape"])
+        for method in ["predict", "predict_proba", "decision_function", "transform", "inverse_transform"]:
+            if method in case:
+                expected = case[method]
+                actual = encode(getattr(model, method)(X_test.copy()))
+                assert actual == expected, (case["name"], method)
+
+
+def check_rust_files(path):
+    """The models that ferrikit fits and writes load into scikit-learn,
+    which gives the outputs of ferrikit."""
+    with open(path) as handle:
+        cases = json.load(handle)["cases"]
+    for case in cases:
+        name = case["name"]
+        model = ferrikit_export.from_dict(case["model"])
+        assert ferrikit_export.to_dict(model) == case["model"], name
+        X_test = np.asarray(case["X_test"]["data"]).reshape(case["X_test"]["shape"])
+        outputs = {
+            "transform": lambda: model.transform(X_test),
+            "predict": lambda: model.predict(X_test),
+            "predict_proba": lambda: model.predict_proba(X_test),
+            "kneighbors_distance": lambda: model.kneighbors(X_test)[0],
+            "kneighbors_index": lambda: model.kneighbors(X_test)[1],
+        }
+        for key, compute in outputs.items():
+            if key not in case:
+                continue
+            expected = np.asarray(case[key]["data"]).reshape(case[key]["shape"])
+            actual = compute()
+            if case[key]["dtype"] == "int64":
+                assert np.array_equal(actual, expected), (name, key)
+            else:
+                # The sums of BLAS and of ferrikit are ordered differently.
+                assert np.allclose(actual, expected, rtol=1e-12, atol=1e-12), (name, key)
+    return len(cases)
+
+
 def pipeline_case(name, pipeline, X, y, X_test, label_kind, fixture_rtol=FLOAT64_FIT_RTOL):
     pipeline.fit(X, y)
     case = {
@@ -479,7 +561,7 @@ def check_exporter_errors():
         lambda: ferrikit_export.to_dict(DummyRegressor().fit(X, y)),
         TypeError,
         "Cannot export a DummyRegressor: the supported estimators are "
-        "ElasticNet, KNeighborsClassifier, KNeighborsRegressor, Lasso, LinearRegression, "
+        "ElasticNet, GaussianNB, KNeighborsClassifier, KNeighborsRegressor, Lasso, LinearRegression, "
         "LogisticRegression, MaxAbsScaler, MinMaxScaler, NearestNeighbors, Pipeline, Ridge, "
         "RobustScaler, StandardScaler.",
     )
@@ -534,8 +616,12 @@ def main():
         + logistic_cases()
         + regressor_cases()
         + neighbors_cases()
+        + gaussian_nb_cases()
         + pipeline_cases(),
     }
+    check_loader(output["cases"])
+    rust_files = os.path.join(os.path.dirname(sys.argv[1]), "rust_model_files.json")
+    assert check_rust_files(rust_files) == 14
     with open(sys.argv[1], "w") as handle:
         json.dump(output, handle, indent=1, allow_nan=False)
         handle.write("\n")
