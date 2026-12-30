@@ -283,6 +283,21 @@ cargo test --workspace --doc --locked
 
 ## Versions
 
+### 0.8.0
+
+Lasso and ElasticNet.
+
+- `ferrikit::linear_model::Lasso` and `ElasticNet`, fitted by coordinate
+  descent in the precision of `X`, with `l1_ratio`, sample weights,
+  multi-output targets, `positive`, `warm_start` and random `selection`.
+  26 fits are compared with scikit-learn, with the same numbers of
+  iterations.
+- The coordinate descent is a port of the Cython code of scikit-learn,
+  compared on 23 problems with the original function.
+- Both can be loaded from model files and used in a `Pipeline`.
+
+No breaking changes.
+
 ### 0.7.0
 
 Pipelines, in Rust and from Python.

@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-30
+
+`Lasso` and `ElasticNet` come to ferrikit, with the coordinate descent of
+scikit-learn ported iteration for iteration.
+
 ### Added
 
 - `ElasticNet` and `Lasso`, fitted by coordinate descent for dense input
