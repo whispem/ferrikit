@@ -4,6 +4,25 @@
 //! with Python `repr`. These functions reproduce that formatting so that
 //! ferrikit messages match the reference.
 
+/// Formats a float as Python `format(value, f".{precision}e")` does: one
+/// digit before the point, `precision` after it, and an exponent with a sign
+/// and at least two digits, as in `1.234560e-05`.
+pub fn format_exp(value: f64, precision: usize) -> String {
+    if value.is_nan() {
+        return "nan".to_owned();
+    }
+    if value.is_infinite() {
+        return if value > 0.0 { "inf" } else { "-inf" }.to_owned();
+    }
+    let formatted = format!("{value:.precision$e}");
+    let (mantissa, exponent) = formatted
+        .split_once('e')
+        .expect("scientific notation always contains an exponent");
+    let exponent: i32 = exponent.parse().expect("exponent is an integer");
+    let sign = if exponent < 0 { '-' } else { '+' };
+    format!("{mantissa}e{sign}{:02}", exponent.abs())
+}
+
 /// Formats a float as Python `repr(float)` does.
 ///
 /// The shortest digit string that round-trips is used. Fixed notation is
@@ -167,5 +186,15 @@ mod tests {
     fn booleans() {
         assert_eq!(format_bool(true), "True");
         assert_eq!(format_bool(false), "False");
+    }
+
+    #[test]
+    fn formats_exponents_as_python() {
+        assert_eq!(format_exp(1.23456e-5, 6), "1.234560e-05");
+        assert_eq!(format_exp(0.0, 3), "0.000e+00");
+        assert_eq!(format_exp(-2.5e123, 3), "-2.500e+123");
+        assert_eq!(format_exp(9.9996, 3), "1.000e+01");
+        assert_eq!(format_exp(f64::NAN, 6), "nan");
+        assert_eq!(format_exp(f64::NEG_INFINITY, 6), "-inf");
     }
 }

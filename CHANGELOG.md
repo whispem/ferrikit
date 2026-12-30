@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `ferrikit_core::pyfmt::format_exp`, for Python's `.6e` formatting.
+
 ## [0.7.0] - 2026-12-24
 
 `sklearn.pipeline` comes to ferrikit: `Pipeline` and `make_pipeline`, with
