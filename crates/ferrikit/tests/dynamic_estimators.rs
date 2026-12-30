@@ -17,6 +17,7 @@ use ferrikit::base::{
 use ferrikit::dummy::{DummyClassifier, DummyRegressor};
 use ferrikit::exceptions::Error;
 use ferrikit::linear_model::{ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge};
+use ferrikit::neighbors::{KNeighborsClassifier, KNeighborsRegressor, Weights};
 use ferrikit::preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler};
 use ndarray::{Array2, ArrayD, array};
 
@@ -289,6 +290,8 @@ fn regressors_predict_as_their_typed_methods() {
     check_regressor(DummyRegressor::new());
     check_regressor(ElasticNet::new().alpha(0.1));
     check_regressor(Lasso::new().alpha(0.1));
+    check_regressor(KNeighborsRegressor::new().n_neighbors(3));
+    check_regressor(KNeighborsRegressor::new().weights(Weights::Distance));
 }
 
 #[test]
@@ -383,9 +386,67 @@ fn dummy_classifier_predicts_as_its_typed_methods() {
 }
 
 #[test]
+fn kneighbors_classifier_predicts_as_its_typed_methods() {
+    let mut typed = KNeighborsClassifier::<i64>::new().n_neighbors(3);
+    let mut dynamic = typed.clone_unfitted();
+    let y = labels();
+    typed.fit(x().view(), y.view()).unwrap();
+    fit_dyn(dynamic.as_mut(), Some(Target::new(&y)));
+    let x = x();
+    let features = Features::F64(x.view());
+    let estimator = dynamic.as_dyn().unwrap();
+    assert_eq!(
+        estimator.dyn_predict_proba(features).unwrap().unwrap(),
+        typed.predict_proba(x.view()).unwrap()
+    );
+    let mut slot: Option<ArrayD<i64>> = None;
+    estimator
+        .dyn_predict(features, Output::new(&mut slot))
+        .unwrap()
+        .unwrap();
+    assert_eq!(slot.unwrap(), typed.predict(x.view()).unwrap());
+    assert_eq!(
+        methods(dynamic.as_ref(), Target::new(&y)),
+        vec![
+            "predict",
+            "predict_proba",
+            "score",
+            "classes_",
+            "n_features_in_"
+        ]
+    );
+    let weights = array![1.0, 2.0, 0.5, 1.0, 3.0, 1.0];
+    let error = dynamic
+        .as_dyn_mut()
+        .unwrap()
+        .dyn_fit(
+            features,
+            Some(Target::new(&y)),
+            &FitParams {
+                sample_weight: Some(weights.view()),
+            },
+        )
+        .unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "KNeighborsClassifier.fit() got an unexpected keyword argument 'sample_weight'"
+    );
+}
+
+#[test]
 fn supervised_estimators_require_a_target() {
     let x = x();
-    let cases: [(Box<dyn Estimator>, &str); 5] = [
+    let cases: [(Box<dyn Estimator>, &str); 7] = [
+        (
+            Box::new(KNeighborsClassifier::<i64>::new()),
+            "This KNeighborsClassifier estimator requires y to be passed, but the target y is \
+             None.",
+        ),
+        (
+            Box::new(KNeighborsRegressor::new()),
+            "This KNeighborsRegressor estimator requires y to be passed, but the target y is \
+             None.",
+        ),
         (
             Box::new(LinearRegression::new()),
             "This LinearRegression estimator requires y to be passed, but the target y is None.",
@@ -474,4 +535,27 @@ fn features_reborrow_with_a_shorter_lifetime() {
     let features = Features::F64(x.view());
     assert_eq!(features.reborrow().ncols(), 2);
     assert_eq!(features.reborrow().nrows(), 6);
+}
+
+#[test]
+fn pipelines_end_with_nearest_neighbors() {
+    use ferrikit::base::FitTransform;
+    use ferrikit::pipeline::{Step, make_pipeline};
+    let x = x();
+    let y = labels();
+    let mut pipeline = make_pipeline(vec![
+        Step::estimator(StandardScaler::new()),
+        Step::estimator(KNeighborsClassifier::<i64>::new().n_neighbors(3)),
+    ]);
+    FitSupervised::<f64, i64>::fit(&mut pipeline, x.view(), y.view()).unwrap();
+    let mut scaler = StandardScaler::new();
+    let scaled = scaler.fit_transform(x.view()).unwrap();
+    let mut typed = KNeighborsClassifier::<i64>::new().n_neighbors(3);
+    typed.fit(scaled.view(), y.view()).unwrap();
+    let predicted: ArrayD<i64> = Predict::<f64, i64>::predict(&pipeline, x.view()).unwrap();
+    assert_eq!(predicted, typed.predict(scaled.view()).unwrap());
+    assert_eq!(
+        pipeline.predict_proba(x.view()).unwrap(),
+        typed.predict_proba(scaled.view()).unwrap()
+    );
 }

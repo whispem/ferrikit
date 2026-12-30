@@ -6,6 +6,7 @@ members = [
     "crates/ferrikit-core",
     "crates/ferrikit-linear",
     "crates/ferrikit-metrics",
+    "crates/ferrikit-neighbors",
     "crates/ferrikit-numeric",
     "crates/ferrikit-preprocessing",
     "crates/ferrikit-testing",
@@ -30,6 +31,7 @@ ferrikit-compose = { path = "crates/ferrikit-compose", version = "0.8.0" }
 ferrikit-core = { path = "crates/ferrikit-core", version = "0.8.0" }
 ferrikit-linear = { path = "crates/ferrikit-linear", version = "0.8.0" }
 ferrikit-metrics = { path = "crates/ferrikit-metrics", version = "0.8.0" }
+ferrikit-neighbors = { path = "crates/ferrikit-neighbors", version = "0.8.0" }
 ferrikit-numeric = { path = "crates/ferrikit-numeric", version = "0.8.0" }
 ferrikit-preprocessing = { path = "crates/ferrikit-preprocessing", version = "0.8.0" }
 ferrikit-testing = { path = "crates/ferrikit-testing" }

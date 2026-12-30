@@ -159,6 +159,11 @@ pub mod linear_model {
     pub use ferrikit_linear::linear_model::*;
 }
 
+/// Nearest neighbors estimators, as `sklearn.neighbors`.
+pub mod neighbors {
+    pub use ferrikit_neighbors::neighbors::*;
+}
+
 pub mod model_file;
 
 /// Baseline estimators, as `sklearn.dummy`.
