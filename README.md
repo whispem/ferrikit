@@ -4,8 +4,8 @@ ferrikit aims to reimplement scikit-learn in Rust, with every result checked
 against scikit-learn itself.
 
 > **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
-> 25 are verified, 36 functionally implemented and 10 in progress; 8 are
-> marked unsupported and 506 are not started. The
+> 25 are verified, 36 functionally implemented and 12 in progress; 8 are
+> marked unsupported and 504 are not started. The
 > [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
 > status of each one.
 
@@ -83,11 +83,12 @@ flowchart TB
 
 ## Status
 
-Nine estimators are implemented for dense input: `StandardScaler`,
+Eleven estimators are implemented for dense input: `StandardScaler`,
 `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`, `DummyRegressor`,
 `DummyClassifier`, `LinearRegression`, `Ridge` (with the `auto`,
-`cholesky` and `svd` solvers) and `LogisticRegression` (with the `lbfgs`
-solver). The
+`cholesky` and `svd` solvers), `Lasso` and `ElasticNet` (by coordinate
+descent) and `LogisticRegression` (with the `lbfgs` solver), and
+`Pipeline` chains them. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -216,7 +217,8 @@ The file is JSON with the parameters and fitted attributes of the model. It
 holds no code, so unlike a pickle it is safe to load. These estimators can
 be loaded, whatever the solver used for fitting:
 
-- `LinearRegression`, `Ridge` and `LogisticRegression`;
+- `LinearRegression`, `Ridge`, `Lasso`, `ElasticNet` and
+  `LogisticRegression`;
 - `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`;
 - `Pipeline` of them, nested or not, with `"passthrough"` and `None` steps.
 
@@ -244,16 +246,19 @@ cargo test --workspace --doc --locked
 ## Known limitations
 
 - Only `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`,
-  `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge` and
-  `LogisticRegression` are implemented among the estimators, and only `accuracy_score`,
+  `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge`,
+  `Lasso`, `ElasticNet` and `LogisticRegression` are implemented among the
+  estimators, and only `accuracy_score`,
   `balanced_accuracy_score`, the confusion matrices, precision, recall,
   F-scores, `log_loss` and the regression metrics among the metrics.
 - `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
   `positive=True`.
+- `Lasso` and `ElasticNet` do not support `precompute=True` or a
+  precomputed Gram matrix.
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
-- Model files can be loaded for seven estimators and pipelines of them
+- Model files can be loaded for nine estimators and pipelines of them
   only, and ferrikit cannot write them yet. They do not keep
   `feature_names_in_`: the columns of the data must be in the order used
   for fitting.

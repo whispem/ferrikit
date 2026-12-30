@@ -23,7 +23,7 @@ import sys
 import numpy as np
 import sklearn
 from sklearn.dummy import DummyRegressor
-from sklearn.linear_model import LinearRegression, LogisticRegression, Ridge
+from sklearn.linear_model import ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
 
@@ -220,6 +220,20 @@ def regressor_cases():
             "ridge_lbfgs_positive", Ridge, {"solver": "lbfgs", "positive": True}, X, y1, X_test, FLOAT64_FIT_RTOL
         ),
         regressor_case("ridge_float32", Ridge, {}, X32, y1.astype(np.float32), X32_test, FLOAT32_FIT_RTOL),
+        regressor_case("lasso", Lasso, {"alpha": 0.1}, X, y1, X_test, FLOAT64_FIT_RTOL),
+        regressor_case("lasso_column", Lasso, {"alpha": 0.1}, X, column, X_test, FLOAT64_FIT_RTOL),
+        regressor_case(
+            "elastic_net_two_targets",
+            ElasticNet,
+            {"alpha": 0.05, "l1_ratio": 0.3, "fit_intercept": False},
+            X,
+            y,
+            X_test,
+            FLOAT64_FIT_RTOL,
+        ),
+        regressor_case(
+            "elastic_net_float32", ElasticNet, {"alpha": 0.1}, X32, y1.astype(np.float32), X32_test, FLOAT32_FIT_RTOL
+        ),
     ]
 
 
@@ -371,8 +385,8 @@ def check_exporter_errors():
         lambda: ferrikit_export.to_dict(DummyRegressor().fit(X, y)),
         TypeError,
         "Cannot export a DummyRegressor: the supported estimators are "
-        "LinearRegression, LogisticRegression, MaxAbsScaler, MinMaxScaler, Pipeline, "
-        "Ridge, RobustScaler, StandardScaler.",
+        "ElasticNet, Lasso, LinearRegression, LogisticRegression, MaxAbsScaler, "
+        "MinMaxScaler, Pipeline, Ridge, RobustScaler, StandardScaler.",
     )
 
     class Subclass(StandardScaler):

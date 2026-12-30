@@ -16,7 +16,7 @@ use ferrikit::base::{
 };
 use ferrikit::dummy::{DummyClassifier, DummyRegressor};
 use ferrikit::exceptions::Error;
-use ferrikit::linear_model::{LinearRegression, LogisticRegression, Ridge};
+use ferrikit::linear_model::{ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge};
 use ferrikit::preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler};
 use ndarray::{Array2, ArrayD, array};
 
@@ -287,6 +287,8 @@ fn regressors_predict_as_their_typed_methods() {
     check_regressor(LinearRegression::new());
     check_regressor(Ridge::new());
     check_regressor(DummyRegressor::new());
+    check_regressor(ElasticNet::new().alpha(0.1));
+    check_regressor(Lasso::new().alpha(0.1));
 }
 
 #[test]

@@ -123,6 +123,16 @@
   "rust_equivalent": "ferrikit_core::Warning::UndefinedMetric",
   "status": "functionally_implemented"
  },
+ "sklearn.linear_model.ElasticNet": {
+  "notes": "Fitted by coordinate descent for dense input, in the precision of X: alpha, l1_ratio, fit_intercept, sample weights, multi-output and column targets, positive, warm_start, cyclic and random selection, coef_, intercept_, n_iter_, dual_gap_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_elastic_net.rs with the same numbers of iterations, convergence warnings and errors. The coordinate descent is compared with the Cython enet_coordinate_descent in crates/ferrikit-numeric/tests/sklearn_enet_coordinate_descent.rs. Unsupported: precompute=True and a precomputed Gram matrix. copy_X has no effect: inputs are never modified. Not implemented: sparse input and sparse_coef_, the path static method, check_input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
+  "rust_equivalent": "ferrikit_linear::linear_model::ElasticNet",
+  "status": "in_progress"
+ },
+ "sklearn.linear_model.Lasso": {
+  "notes": "Fitted by coordinate descent for dense input, in the precision of X: alpha, fit_intercept, sample weights, multi-output and column targets, positive, warm_start, cyclic and random selection, coef_, intercept_, n_iter_, dual_gap_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_elastic_net.rs with the same numbers of iterations, convergence warnings and errors. The coordinate descent is compared with the Cython enet_coordinate_descent in crates/ferrikit-numeric/tests/sklearn_enet_coordinate_descent.rs. Unsupported: precompute=True and a precomputed Gram matrix. copy_X has no effect: inputs are never modified. Not implemented: sparse input and sparse_coef_, the path static method, check_input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
+  "rust_equivalent": "ferrikit_linear::linear_model::Lasso",
+  "status": "in_progress"
+ },
  "sklearn.linear_model.LinearRegression": {
   "notes": "fit_intercept, tol, positive, sample weights, multi-output targets, coef_, intercept_, rank_, singular_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_linear_regression.rs, including rank-deficient and wide inputs, errors and warnings. The solvers are compared with SciPy 1.18.1: scipy.linalg.lstsq in crates/ferrikit-numeric/tests/scipy_lstsq.rs and scipy.optimize.nnls, for positive=True, in crates/ferrikit-numeric/tests/scipy_nnls.rs. copy_X and n_jobs have no effect: inputs are never modified and computations use one thread. float32 inputs are solved in f64. Not implemented: sparse input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
   "rust_equivalent": "ferrikit_linear::linear_model::LinearRegression",

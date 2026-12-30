@@ -8,7 +8,9 @@ pub use ferrikit_core::model_file::*;
 
 use ferrikit_compose::pipeline::{Pipeline, Step};
 use ferrikit_core::{Error, Estimator, Label, Result};
-use ferrikit_linear::linear_model::{LinearRegression, LogisticRegression, Ridge};
+use ferrikit_linear::linear_model::{
+    ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge,
+};
 use ferrikit_preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler};
 
 /// Loads the estimator of a model file, whatever its class: a scaler, a
@@ -23,6 +25,8 @@ pub fn load<T: Label>(file: &ModelFile) -> Result<Box<dyn Estimator>> {
         "RobustScaler" => Box::new(RobustScaler::from_model_file(file)?),
         "LinearRegression" => Box::new(LinearRegression::from_model_file(file)?),
         "Ridge" => Box::new(Ridge::from_model_file(file)?),
+        "ElasticNet" => Box::new(ElasticNet::from_model_file(file)?),
+        "Lasso" => Box::new(Lasso::from_model_file(file)?),
         "LogisticRegression" => Box::new(LogisticRegression::<T>::from_model_file(file)?),
         "Pipeline" => Box::new(load_pipeline::<T>(file)?),
         other => {
