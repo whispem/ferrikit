@@ -219,6 +219,48 @@ pub fn unique_labels<T: Label>(ys: &[ArrayViewD<'_, T>]) -> Result<UniqueLabels<
     }
 }
 
+/// Checks that a target holds classes, as
+/// `sklearn.utils.multiclass.check_classification_targets`.
+///
+/// Binary, multiclass, multiclass-multioutput and multilabel-indicator
+/// targets pass; multiclass targets of more than 20 samples warn when more
+/// than half of their values are distinct.
+pub fn check_classification_targets<T: Label, D: Dimension>(
+    y: ArrayView<'_, T, D>,
+) -> Result<TargetType> {
+    let target_type = type_of_target(y.view(), "y", false)?;
+    if !matches!(
+        target_type,
+        TargetType::Binary
+            | TargetType::Multiclass
+            | TargetType::MulticlassMultioutput
+            | TargetType::MultilabelIndicator
+    ) {
+        return Err(Error::invalid_input(format!(
+            "Unknown label type: {}. Maybe you are trying to fit a classifier, which expects \
+             discrete classes on a regression target with continuous values.",
+            target_type.as_str()
+        )));
+    }
+    if matches!(
+        target_type,
+        TargetType::Multiclass | TargetType::MulticlassMultioutput
+    ) {
+        let n_samples = y.shape().first().copied().unwrap_or(0);
+        if n_samples > 20
+            && unique_sorted(y.iter()).len() as f64 > (0.5 * n_samples as f64).round_ties_even()
+        {
+            warn(Warning::User {
+                message: "The number of unique classes is greater than 50% of the number of \
+                          samples. `y` could represent a regression problem, not a \
+                          classification problem."
+                    .to_owned(),
+            });
+        }
+    }
+    Ok(target_type)
+}
+
 #[cfg(test)]
 mod tests {
     use ndarray::array;
@@ -247,5 +289,24 @@ mod tests {
             unique_labels(&[a.view(), b.view()]),
             Ok(UniqueLabels::Labels(vec![1, 2, 3, 4]))
         );
+    }
+
+    #[test]
+    fn classification_targets_reject_continuous_values() {
+        let error = check_classification_targets(array![0.5, 1.5].view()).unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .starts_with("Unknown label type: continuous.")
+        );
+        let y = ndarray::Array1::from_iter(0..21_i64);
+        let (result, warnings) =
+            crate::warning::capture_warnings(|| check_classification_targets(y.view()));
+        assert_eq!(result.unwrap(), TargetType::Multiclass);
+        assert_eq!(warnings.len(), 1);
+        let y = ndarray::Array1::from_iter((0..21_i64).map(|i| i % 10));
+        let (_, warnings) =
+            crate::warning::capture_warnings(|| check_classification_targets(y.view()));
+        assert!(warnings.is_empty());
     }
 }
