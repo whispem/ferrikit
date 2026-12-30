@@ -8,6 +8,25 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- The new crate `ferrikit-neighbors`, re-exported as `ferrikit::neighbors`,
+  with `KNeighborsClassifier` and `KNeighborsRegressor` for dense input:
+  `n_neighbors`, uniform and distance `weights`, the Minkowski metric for
+  any `p > 0` and the Euclidean, Manhattan and Chebyshev metrics with their
+  aliases, `p` in `metric_params`, `kneighbors` with or without `X`,
+  multi-output targets, `predict`, `predict_proba` and `score`, with the
+  warnings and errors of scikit-learn for every `algorithm`. Neighbors are
+  found by an exact brute force search; other metrics and callables
+  return `Unsupported`.
+- `tools/oracle/kneighbors.py` and a test of 26 fits that compares the
+  neighbors, distances, predictions, probabilities, scores, fitted
+  attributes, warnings and errors, and the class mode reduction that
+  scikit-learn uses for uniform votes by brute force.
+- Both estimators in the dynamic layer, so a `Pipeline` can end with them.
+- `ferrikit_core::multiclass::check_classification_targets` and
+  `Warning::Syntax`, for `SyntaxWarning`.
+
 ## [0.8.0] - 2026-12-30
 
 `Lasso` and `ElasticNet` come to ferrikit, with the coordinate descent of
