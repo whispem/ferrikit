@@ -255,14 +255,19 @@ impl<T: Label> KNeighborsClassifier<T> {
             .ok_or_else(|| Error::unsupported(format!("{CLASSIFIER}(metric='{metric}')")))
     }
 
-    /// Neighbors of the rows of `x` and their weights.
+    /// Neighbors of the rows of `x`, or of the training samples without
+    /// themselves, and their weights.
     fn neighbors<F: Float>(
         &self,
         fitted: &ClassifierFitted<T>,
-        x: ArrayView2<'_, F>,
+        x: Option<ArrayView2<'_, F>>,
         class_mode: bool,
     ) -> Result<(Array2<usize>, Array2<f64>)> {
-        if class_mode && let Some(distance) = self.class_mode_distance(fitted)? {
+        // scikit-learn takes the class mode reduction only for an array X.
+        if class_mode
+            && let Some(x) = x
+            && let Some(distance) = self.class_mode_distance(fitted)?
+        {
             let queries = check_queries(CLASSIFIER, fitted.n_features_in, x)?;
             let k = self.settings.n_neighbors.ok_or_else(|| {
                 Error::unsupported("KNeighborsClassifier(n_neighbors=None) with uniform weights")
@@ -287,7 +292,7 @@ impl<T: Label> KNeighborsClassifier<T> {
             &fitted.index,
             CLASSIFIER,
             fitted.n_features_in,
-            Some(x),
+            x,
             None,
         )?;
         let weights = match self.settings.weights {
@@ -311,6 +316,77 @@ impl<T: Label> KNeighborsClassifier<T> {
             }
         }
         votes
+    }
+}
+
+impl<T: Label> KNeighborsClassifier<T> {
+    /// Class probabilities of the training samples, each voted by its
+    /// neighbors without itself, as `predict_proba(None)`.
+    pub fn predict_proba_indexed(&self) -> Result<Probabilities> {
+        self.probabilities(None::<ArrayView2<'_, f64>>)
+    }
+
+    /// Classes of the training samples, each voted by its neighbors without
+    /// itself, as `predict(None)`.
+    pub fn predict_indexed(&self) -> Result<ArrayD<T>> {
+        self.labels(None::<ArrayView2<'_, f64>>)
+    }
+
+    fn probabilities<F: Float>(&self, x: Option<ArrayView2<'_, F>>) -> Result<Probabilities> {
+        check_is_fitted(self, None)?;
+        let fitted = self.fitted()?;
+        let (indices, weights) = self.neighbors(fitted, x, true)?;
+        let mut outputs: Vec<Array2<f64>> = (0..fitted.classes.len())
+            .map(|k| {
+                let mut votes = Self::votes(fitted, k, &indices, &weights);
+                for mut row in votes.rows_mut() {
+                    let total: f64 = row.sum();
+                    row /= total;
+                }
+                votes
+            })
+            .collect();
+        Ok(if fitted.outputs_2d {
+            Probabilities::PerOutput(outputs)
+        } else {
+            Probabilities::Single(outputs.pop().expect("one output"))
+        })
+    }
+
+    fn labels<F: Float>(&self, x: Option<ArrayView2<'_, F>>) -> Result<ArrayD<T>> {
+        check_is_fitted(self, None)?;
+        let fitted = self.fitted()?;
+        let n_outputs = fitted.classes.len();
+        let class_mode = x.is_some()
+            && self.settings.weights == Some(Weights::Uniform)
+            && fitted.index.fit_method == Algorithm::Brute
+            && CLASS_MODE_METRICS.contains(&self.settings.metric.as_str());
+        let votes: Vec<Array2<f64>> = if class_mode {
+            self.probabilities(x)?
+                .outputs()
+                .into_iter()
+                .cloned()
+                .collect()
+        } else {
+            let (indices, weights) = self.neighbors(fitted, x, false)?;
+            (0..n_outputs)
+                .map(|k| Self::votes(fitted, k, &indices, &weights))
+                .collect()
+        };
+        let n_queries = votes[0].nrows();
+        let mut predicted = Vec::with_capacity(n_queries * n_outputs);
+        for q in 0..n_queries {
+            for (k, votes) in votes.iter().enumerate() {
+                let best = argmax(votes.row(q).iter().copied());
+                predicted.push(fitted.classes[k][best].clone());
+            }
+        }
+        let shape = if fitted.outputs_2d {
+            vec![n_queries, n_outputs]
+        } else {
+            vec![n_queries]
+        };
+        Ok(ArrayD::from_shape_vec(IxDyn(&shape), predicted).expect("one label per query"))
     }
 }
 
@@ -374,62 +450,14 @@ impl<F: Float, T: Label> FitSupervised<F, T> for KNeighborsClassifier<T> {
 impl<F: Float, T: Label> PredictProba<F> for KNeighborsClassifier<T> {
     /// Weighted share of each class among the neighbors.
     fn predict_proba(&self, x: ArrayView2<'_, F>) -> Result<Probabilities> {
-        check_is_fitted(self, None)?;
-        let fitted = self.fitted()?;
-        let (indices, weights) = self.neighbors(fitted, x, true)?;
-        let mut outputs: Vec<Array2<f64>> = (0..fitted.classes.len())
-            .map(|k| {
-                let mut votes = Self::votes(fitted, k, &indices, &weights);
-                for mut row in votes.rows_mut() {
-                    let total: f64 = row.sum();
-                    row /= total;
-                }
-                votes
-            })
-            .collect();
-        Ok(if fitted.outputs_2d {
-            Probabilities::PerOutput(outputs)
-        } else {
-            Probabilities::Single(outputs.pop().expect("one output"))
-        })
+        self.probabilities(Some(x))
     }
 }
 
 impl<F: Float, T: Label> Predict<F, T> for KNeighborsClassifier<T> {
     /// The class with the largest weighted vote among the neighbors.
     fn predict(&self, x: ArrayView2<'_, F>) -> Result<ArrayD<T>> {
-        check_is_fitted(self, None)?;
-        let fitted = self.fitted()?;
-        let n_queries = x.nrows();
-        let n_outputs = fitted.classes.len();
-        let class_mode = self.settings.weights == Some(Weights::Uniform)
-            && fitted.index.fit_method == Algorithm::Brute
-            && CLASS_MODE_METRICS.contains(&self.settings.metric.as_str());
-        let votes: Vec<Array2<f64>> = if class_mode {
-            PredictProba::<F>::predict_proba(self, x)?
-                .outputs()
-                .into_iter()
-                .cloned()
-                .collect()
-        } else {
-            let (indices, weights) = self.neighbors(fitted, x, false)?;
-            (0..n_outputs)
-                .map(|k| Self::votes(fitted, k, &indices, &weights))
-                .collect()
-        };
-        let mut predicted = Vec::with_capacity(n_queries * n_outputs);
-        for q in 0..n_queries {
-            for (k, votes) in votes.iter().enumerate() {
-                let best = argmax(votes.row(q).iter().copied());
-                predicted.push(fitted.classes[k][best].clone());
-            }
-        }
-        let shape = if fitted.outputs_2d {
-            vec![n_queries, n_outputs]
-        } else {
-            vec![n_queries]
-        };
-        Ok(ArrayD::from_shape_vec(IxDyn(&shape), predicted).expect("one label per query"))
+        self.labels(Some(x))
     }
 }
 

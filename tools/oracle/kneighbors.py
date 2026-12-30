@@ -72,7 +72,9 @@ def fit_case(name, estimator, params, X, y, X_test, y_test, kind):
         train_dist, train_ind = model.kneighbors()
         two_ind = model.kneighbors(X_test, n_neighbors=2, return_distance=False)
         predicted = model.predict(X_test)
+        indexed = model.predict(None)
         proba = model.predict_proba(X_test) if hasattr(model, "predict_proba") else None
+        indexed_proba = model.predict_proba(None) if hasattr(model, "predict_proba") else None
         # accuracy_score rejects multiclass-multioutput targets.
         multi = estimator == "KNeighborsClassifier" and np.ndim(y_test) == 2
         score = None if multi else model.score(X_test, y_test)
@@ -94,6 +96,7 @@ def fit_case(name, estimator, params, X, y, X_test, y_test, kind):
         "train_index": encode(train_ind),
         "kneighbors_2_index": encode(two_ind),
         "predict": encode(predicted),
+        "predict_indexed": encode(indexed),
         "score": score,
         "effective_metric_": model.effective_metric_,
         "effective_metric_params_": {k: (None if v is None else scalar(float(v))) for k, v in model.effective_metric_params_.items()},
@@ -103,6 +106,9 @@ def fit_case(name, estimator, params, X, y, X_test, y_test, kind):
     }
     if proba is not None:
         case["predict_proba"] = [encode(p) for p in proba] if isinstance(proba, list) else encode(proba)
+        case["predict_proba_indexed"] = (
+            [encode(p) for p in indexed_proba] if isinstance(indexed_proba, list) else encode(indexed_proba)
+        )
     if hasattr(model, "classes_"):
         classes = model.classes_
         case["classes_"] = [encode(c) for c in classes] if isinstance(classes, list) else encode(classes)

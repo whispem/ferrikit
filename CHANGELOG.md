@@ -15,6 +15,10 @@ and this project adheres to
   `radius` parameter, with the warnings and errors of scikit-learn. Unsorted
   radius neighbors are in the order of their index.
 - 9 fits of `NearestNeighbors` and 5 errors in `tools/oracle/kneighbors.py`.
+- `predict_indexed` and `predict_proba_indexed` of `KNeighborsClassifier`
+  and `predict_indexed` of `KNeighborsRegressor`: the predictions for the
+  training samples, each without itself, as `predict(None)` in
+  scikit-learn, compared on the 26 fits.
 
 ## [0.9.0] - 2026-12-30
 
