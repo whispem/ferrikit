@@ -92,6 +92,14 @@ fn holds_model(value: &Json) -> bool {
     }
 }
 
+/// `a` or `an`, as English writes it before `word`.
+fn article(word: &str) -> &'static str {
+    match word.chars().next() {
+        Some('A' | 'E' | 'I' | 'O' | 'U') => "an",
+        _ => "a",
+    }
+}
+
 fn invalid(message: impl Into<String>) -> Error {
     Error::invalid_input(format!("Invalid model file: {}", message.into()))
 }
@@ -316,8 +324,10 @@ impl ModelFile {
     pub fn expect(&self, name: &str, required: &[&str], optional: &[&str]) -> Result<()> {
         if self.estimator != name {
             return Err(invalid(format!(
-                "it holds a {}, not a {name}.",
-                self.estimator
+                "it holds {} {}, not {} {name}.",
+                article(&self.estimator),
+                self.estimator,
+                article(name)
             )));
         }
         for (key, _) in &self.attributes {
@@ -656,7 +666,7 @@ mod tests {
         assert!(file.expect("Thing", &["a_"], &[]).is_ok());
         assert!(file.expect("Thing", &[], &["a_", "b_"]).is_ok());
         let error = file.expect("Other", &["a_"], &[]).unwrap_err().to_string();
-        assert!(error.contains("it holds a Thing, not a Other"), "{error}");
+        assert!(error.contains("it holds a Thing, not an Other"), "{error}");
         let error = file.expect("Thing", &[], &[]).unwrap_err().to_string();
         assert!(error.contains("no supported attribute `a_`"), "{error}");
         let error = file
