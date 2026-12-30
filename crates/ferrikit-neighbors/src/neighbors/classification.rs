@@ -11,9 +11,11 @@ use ferrikit_core::{
 use ferrikit_metrics::classifier_score;
 use ndarray::{Array1, Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Ix2, IxDyn};
 
+use ferrikit_core::model_file::ModelFile;
+
 use super::base::{
-    Algorithm, CLASS_MODE_METRICS, Distance, Index, Settings, Weights, build_index, check_queries,
-    distance_weights, kneighbors, search,
+    Algorithm, CLASS_MODE_METRICS, Distance, Index, MODEL_ATTRIBUTES, Settings, Weights,
+    build_index, check_queries, distance_weights, index_from_model_file, kneighbors, search,
 };
 
 const CLASSIFIER: &str = "KNeighborsClassifier";
@@ -96,6 +98,57 @@ impl<T: Label> KNeighborsClassifier<T> {
     pub fn metric(mut self, metric: &str) -> Self {
         self.settings.metric = metric.to_owned();
         self
+    }
+
+    /// Loads a classifier fitted with scikit-learn on one output from a
+    /// model file written by `python/ferrikit_export.py`. The file holds
+    /// the training samples and the index of their classes.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        let mut attributes = MODEL_ATTRIBUTES.to_vec();
+        attributes.extend(["_y", "classes_"]);
+        file.expect(CLASSIFIER, &attributes, &[])?;
+        let mut model = Self::new();
+        file.apply_params(&mut model)?;
+        let (index, n_features_in) = index_from_model_file(&model.settings, CLASSIFIER, file)?;
+        let invalid =
+            |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
+        let classes: Vec<T> = file.labels("classes_")?;
+        if classes.is_empty()
+            || classes
+                .windows(2)
+                .any(|pair| pair[0].label_cmp(&pair[1]) != std::cmp::Ordering::Less)
+        {
+            return Err(invalid(
+                "`classes_` must be sorted, unique and not empty.".to_owned(),
+            ));
+        }
+        let y = file.numeric("_y")?;
+        let n_samples = index.fit_x.nrows();
+        if y.ndim() != 1 || y.len() != n_samples {
+            return Err(invalid(format!(
+                "`_y` must hold one class index for each of the {n_samples} samples."
+            )));
+        }
+        let encoded = y
+            .iter()
+            .map(|v| {
+                (v.fract() == 0.0 && *v >= 0.0 && *v < classes.len() as f64).then_some(*v as usize)
+            })
+            .collect::<Option<Vec<usize>>>()
+            .ok_or_else(|| {
+                invalid(format!(
+                    "`_y` must hold indices of `classes_`, from 0 to {}.",
+                    classes.len() - 1
+                ))
+            })?;
+        model.fitted = Some(ClassifierFitted {
+            index,
+            n_features_in,
+            classes: vec![classes],
+            y: Array2::from_shape_vec((n_samples, 1), encoded).expect("one index per sample"),
+            outputs_2d: false,
+        });
+        Ok(model)
     }
 
     fn fitted(&self) -> Result<&ClassifierFitted<T>> {

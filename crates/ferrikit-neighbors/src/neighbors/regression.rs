@@ -12,7 +12,12 @@ use ferrikit_core::{
 use ferrikit_metrics::regressor_score;
 use ndarray::{Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Ix2, IxDyn};
 
-use super::base::{Algorithm, Index, Settings, Weights, build_index, distance_weights, kneighbors};
+use ferrikit_core::model_file::ModelFile;
+
+use super::base::{
+    Algorithm, Index, MODEL_ATTRIBUTES, Settings, Weights, build_index, distance_weights,
+    index_from_model_file, kneighbors,
+};
 
 const REGRESSOR: &str = "KNeighborsRegressor";
 
@@ -75,6 +80,40 @@ impl KNeighborsRegressor {
     pub fn metric(mut self, metric: &str) -> Self {
         self.settings.metric = metric.to_owned();
         self
+    }
+
+    /// Loads a regressor fitted with scikit-learn from a model file written
+    /// by `python/ferrikit_export.py`. The file holds the training samples
+    /// and their targets.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        let mut attributes = MODEL_ATTRIBUTES.to_vec();
+        attributes.push("_y");
+        file.expect(REGRESSOR, &attributes, &[])?;
+        let mut model = Self::new();
+        file.apply_params(&mut model)?;
+        let (index, n_features_in) = index_from_model_file(&model.settings, REGRESSOR, file)?;
+        let y = file.numeric("_y")?;
+        let y_1d = y.ndim() == 1;
+        let n_samples = index.fit_x.nrows();
+        let y = match y.ndim() {
+            1 => y.into_shape_with_order((n_samples, 1)).ok(),
+            2 => y.into_dimensionality::<Ix2>().ok(),
+            _ => None,
+        }
+        .filter(|y| y.nrows() == n_samples && y.ncols() > 0)
+        .ok_or_else(|| {
+            Error::invalid_input(format!(
+                "Invalid model file: `_y` must hold one or more targets for each of the \
+                 {n_samples} samples."
+            ))
+        })?;
+        model.fitted = Some(RegressorFitted {
+            index,
+            n_features_in,
+            y,
+            y_1d,
+        });
+        Ok(model)
     }
 
     fn fitted(&self) -> Result<&RegressorFitted> {

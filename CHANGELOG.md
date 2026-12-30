@@ -19,6 +19,10 @@ and this project adheres to
   and `predict_indexed` of `KNeighborsRegressor`: the predictions for the
   training samples, each without itself, as `predict(None)` in
   scikit-learn, compared on the 26 fits.
+- Model files for `NearestNeighbors`, `KNeighborsRegressor` and
+  `KNeighborsClassifier` fitted on one output, which hold the training
+  samples, and the three in `ferrikit::model_file::load`. Loading checks
+  that the parameters give the metric and fit method of the file.
 
 ## [0.9.0] - 2026-12-30
 

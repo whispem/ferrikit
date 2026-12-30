@@ -24,6 +24,7 @@ import numpy as np
 import sklearn
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
 
@@ -287,6 +288,91 @@ def logistic_cases():
     ]
 
 
+def neighbors_case(name, cls, params, X, y, X_test, label_kind="float"):
+    model = cls(**params)
+    model.fit(X) if y is None else model.fit(X, y)
+    # predict_proba writes p into metric_params: the model is exported first.
+    case = {
+        "name": name,
+        "estimator": cls.__name__,
+        "label_kind": label_kind,
+        # Brute force Euclidean distances go through BLAS.
+        "fixture_rtol": 1e-9,
+        "fixture_atol": 1e-12,
+        "model": ferrikit_export.to_dict(model),
+        "X_test": encode(X_test),
+    }
+    dist, ind = model.kneighbors(X_test)
+    case["kneighbors_distance"] = encode(dist)
+    case["kneighbors_index"] = encode(ind)
+    if hasattr(model, "predict"):
+        case["predict"] = encode(model.predict(X_test))
+    if hasattr(model, "predict_proba"):
+        case["predict_proba"] = encode(model.predict_proba(X_test))
+    return case
+
+
+def neighbors_cases():
+    X = data(15, 40, 3)
+    X_test = data(16, 8, 3)
+    scores = X @ np.array([1.0, -0.7, 0.4]) + np.random.RandomState(17).randn(40)
+    three = np.digitize(scores, np.quantile(scores, [1 / 3, 2 / 3])).astype(np.int64)
+    names = np.array(["cat", "dog", "emu"])[three]
+    targets = X @ np.array([2.0, -1.0, 0.5]) + np.random.RandomState(18).randn(40) * 0.2
+    two = np.column_stack([targets, np.sin(targets)])
+    return [
+        neighbors_case("knn_classifier", KNeighborsClassifier, {"n_neighbors": 4}, X, three, X_test, "int"),
+        neighbors_case(
+            "knn_classifier_strings_distance",
+            KNeighborsClassifier,
+            {"weights": "distance", "p": 1},
+            X,
+            names,
+            X_test,
+            "str",
+        ),
+        neighbors_case(
+            "knn_classifier_class_mode",
+            KNeighborsClassifier,
+            {"algorithm": "brute", "metric": "manhattan", "n_neighbors": 6},
+            X,
+            three,
+            X_test,
+            "int",
+        ),
+        neighbors_case(
+            "knn_classifier_metric_params",
+            KNeighborsClassifier,
+            {"metric_params": {"p": 3}, "p": None},
+            X,
+            three,
+            X_test,
+            "int",
+        ),
+        neighbors_case("knn_regressor", KNeighborsRegressor, {}, X, targets, X_test),
+        neighbors_case(
+            "knn_regressor_two_targets", KNeighborsRegressor, {"weights": "distance", "n_neighbors": 3}, X, two, X_test
+        ),
+        neighbors_case(
+            "knn_regressor_float32",
+            KNeighborsRegressor,
+            {"metric": "chebyshev"},
+            X.astype(np.float32),
+            targets.astype(np.float32),
+            X_test.astype(np.float32),
+        ),
+        neighbors_case("nearest_neighbors", NearestNeighbors, {"n_neighbors": 3, "radius": 0.8}, X, None, X_test),
+        neighbors_case(
+            "nearest_neighbors_ball_tree",
+            NearestNeighbors,
+            {"algorithm": "ball_tree", "p": 2.5},
+            X,
+            None,
+            X_test,
+        ),
+    ]
+
+
 def pipeline_case(name, pipeline, X, y, X_test, label_kind, fixture_rtol=FLOAT64_FIT_RTOL):
     pipeline.fit(X, y)
     case = {
@@ -358,6 +444,14 @@ def pipeline_cases():
             "float",
         ),
         pipeline_case(
+            "pipeline_scaler_kneighbors",
+            make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=3)),
+            X,
+            names,
+            X_test,
+            "str",
+        ),
+        pipeline_case(
             "pipeline_float32",
             make_pipeline(StandardScaler(), LogisticRegression()),
             X.astype(np.float32),
@@ -385,8 +479,9 @@ def check_exporter_errors():
         lambda: ferrikit_export.to_dict(DummyRegressor().fit(X, y)),
         TypeError,
         "Cannot export a DummyRegressor: the supported estimators are "
-        "ElasticNet, Lasso, LinearRegression, LogisticRegression, MaxAbsScaler, "
-        "MinMaxScaler, Pipeline, Ridge, RobustScaler, StandardScaler.",
+        "ElasticNet, KNeighborsClassifier, KNeighborsRegressor, Lasso, LinearRegression, "
+        "LogisticRegression, MaxAbsScaler, MinMaxScaler, NearestNeighbors, Pipeline, Ridge, "
+        "RobustScaler, StandardScaler.",
     )
 
     class Subclass(StandardScaler):
@@ -419,6 +514,11 @@ def check_exporter_errors():
         TypeError,
         "Cannot export the parameter 'steps': values of type DummyRegressor are not supported.",
     )
+    expect_error(
+        lambda: ferrikit_export.to_dict(KNeighborsClassifier(n_neighbors=2).fit(X, np.column_stack([y, y]))),
+        TypeError,
+        "Cannot export a KNeighborsClassifier fitted on several outputs.",
+    )
     text = ferrikit_export.dumps(StandardScaler().fit(X))
     assert json.loads(text)["sklearn_version"] == REFERENCE_VERSION
 
@@ -430,7 +530,11 @@ def main():
     output = {
         "sklearn_version": sklearn.__version__,
         "numpy_version": np.__version__,
-        "cases": scaler_cases() + logistic_cases() + regressor_cases() + pipeline_cases(),
+        "cases": scaler_cases()
+        + logistic_cases()
+        + regressor_cases()
+        + neighbors_cases()
+        + pipeline_cases(),
     }
     with open(sys.argv[1], "w") as handle:
         json.dump(output, handle, indent=1, allow_nan=False)

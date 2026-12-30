@@ -6,8 +6,11 @@ use ferrikit_core::with_features;
 use ferrikit_core::{Error, Estimator, Fit, Float, Param, ParamValue, Result, Tags};
 use ndarray::{Array2, ArrayView2};
 
+use ferrikit_core::model_file::ModelFile;
+
 use super::base::{
-    Algorithm, Index, RadiusNeighbors, Settings, build_index, kneighbors, radius_neighbors,
+    Algorithm, Index, MODEL_ATTRIBUTES, RadiusNeighbors, Settings, build_index,
+    index_from_model_file, kneighbors, radius_neighbors,
 };
 
 const ESTIMATOR: &str = "NearestNeighbors";
@@ -65,6 +68,20 @@ impl NearestNeighbors {
     pub fn metric(mut self, metric: &str) -> Self {
         self.settings.metric = metric.to_owned();
         self
+    }
+
+    /// Loads a search fitted with scikit-learn from a model file written by
+    /// `python/ferrikit_export.py`. The file holds the training samples.
+    pub fn from_model_file(file: &ModelFile) -> Result<Self> {
+        file.expect(ESTIMATOR, &MODEL_ATTRIBUTES, &[])?;
+        let mut model = Self::new();
+        file.apply_params(&mut model)?;
+        let (index, n_features_in) = index_from_model_file(&model.settings, ESTIMATOR, file)?;
+        model.fitted = Some(Fitted {
+            index,
+            n_features_in,
+        });
+        Ok(model)
     }
 
     fn fitted(&self) -> Result<&Fitted> {
