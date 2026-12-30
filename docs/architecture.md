@@ -35,7 +35,7 @@ created in advance.
 | `ferrikit-model-selection` | `model_selection` |
 | `ferrikit-compose` | `pipeline`, `compose`, `multiclass`, `multioutput`, `frozen` |
 | `ferrikit-preprocessing` | `preprocessing`, `impute`, `feature_selection`, `feature_extraction` |
-| `ferrikit-linear` | `linear_model`, `svm`, `kernel_ridge`, `discriminant_analysis`, `isotonic`, `dummy`, `calibration` |
+| `ferrikit-linear` | `linear_model`, `svm`, `kernel_ridge`, `discriminant_analysis`, `naive_bayes`, `isotonic`, `dummy`, `calibration` |
 | `ferrikit-tree` | `tree`, `ensemble` |
 | `ferrikit-neighbors` | `neighbors`, `semi_supervised` |
 | `ferrikit-cluster` | `cluster`, `mixture`, `covariance` |

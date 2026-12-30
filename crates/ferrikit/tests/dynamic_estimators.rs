@@ -17,6 +17,7 @@ use ferrikit::base::{
 use ferrikit::dummy::{DummyClassifier, DummyRegressor};
 use ferrikit::exceptions::Error;
 use ferrikit::linear_model::{ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge};
+use ferrikit::naive_bayes::GaussianNB;
 use ferrikit::neighbors::{KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors, Weights};
 use ferrikit::preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler};
 use ndarray::{Array2, ArrayD, array};
@@ -573,5 +574,32 @@ fn nearest_neighbors_only_expose_their_number_of_features() {
     assert_eq!(
         dynamic.python_type(),
         "<class 'sklearn.neighbors._unsupervised.NearestNeighbors'>"
+    );
+}
+
+#[test]
+fn gaussian_nb_predicts_as_its_typed_methods() {
+    let mut typed = GaussianNB::<i64>::new();
+    let mut dynamic = typed.clone_unfitted();
+    let y = labels();
+    typed.fit(x().view(), y.view()).unwrap();
+    fit_dyn(dynamic.as_mut(), Some(Target::new(&y)));
+    let x = x();
+    let features = Features::F64(x.view());
+    let estimator = dynamic.as_dyn().unwrap();
+    assert_eq!(
+        estimator.dyn_predict_proba(features).unwrap().unwrap(),
+        typed.predict_proba(x.view()).unwrap()
+    );
+    assert_eq!(
+        methods(dynamic.as_ref(), Target::new(&y)),
+        vec![
+            "predict",
+            "predict_proba",
+            "predict_log_proba",
+            "score",
+            "classes_",
+            "n_features_in_"
+        ]
     );
 }

@@ -1,6 +1,6 @@
 [package]
 name = "ferrikit-linear"
-description = "Linear and baseline estimators of ferrikit: linear_model, svm, kernel_ridge, discriminant_analysis, isotonic, dummy and calibration."
+description = "Linear and baseline estimators of ferrikit: linear_model, svm, kernel_ridge, discriminant_analysis, naive_bayes, isotonic, dummy and calibration."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
