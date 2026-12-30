@@ -8,7 +8,7 @@ use ferrikit::base::{
     InverseTransform, PartialFit, Predict, PredictProba, Probabilities, Transform,
 };
 use ferrikit::exceptions::{Error, Warning, capture_warnings};
-use ferrikit::linear_model::{LinearRegression, LogisticRegression, Ridge};
+use ferrikit::linear_model::{ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge};
 use ferrikit::model_file::ModelFile;
 use ferrikit::preprocessing::{
     MaxAbsScaler, MinMaxScaler, RobustScaler, SamplesSeen, StandardScaler,
@@ -742,6 +742,80 @@ fn ridge_matches_scikit_learn() {
             check_prediction::<f64, _>(&model, &case, name);
         }
     }
+}
+
+/// `n_iter_` or `dual_gap_` of a file: a number or an array.
+fn numbers(value: &Value) -> ArrayD<f64> {
+    if value.is_number() {
+        ArrayD::from_elem(vec![], value.as_f64().unwrap())
+    } else {
+        float_array(value)
+    }
+}
+
+macro_rules! coordinate_descent_test {
+    ($test:ident, $estimator:ident, $name:literal) => {
+        #[test]
+        fn $test() {
+            for case in cases($name) {
+                let name = case["name"].as_str().unwrap();
+                let attributes = &case["model"]["attributes"];
+                let model = load_quiet(&case, $estimator::from_model_file);
+                assert_eq!(
+                    model.coef().unwrap(),
+                    float_array(&attributes["coef_"]),
+                    "{name}: coef_"
+                );
+                assert_eq!(
+                    model.intercept().unwrap(),
+                    expected_intercept(&attributes["intercept_"]),
+                    "{name}: intercept_"
+                );
+                assert_eq!(
+                    model.n_iter().unwrap().mapv(|n| n as f64),
+                    numbers(&attributes["n_iter_"]),
+                    "{name}: n_iter_"
+                );
+                assert_eq!(
+                    model.dual_gap().unwrap(),
+                    numbers(&attributes["dual_gap_"]),
+                    "{name}: dual_gap_"
+                );
+                if is_float32(&case["X_test"]) {
+                    check_prediction::<f32, _>(&model, &case, name);
+                } else {
+                    check_prediction::<f64, _>(&model, &case, name);
+                }
+            }
+        }
+    };
+}
+
+coordinate_descent_test!(lasso_matches_scikit_learn, Lasso, "Lasso");
+coordinate_descent_test!(elastic_net_matches_scikit_learn, ElasticNet, "ElasticNet");
+
+#[test]
+fn inconsistent_coordinate_descent_files_are_rejected() {
+    let mut model = case("elastic_net_two_targets");
+    model["attributes"]["n_iter_"] = 5.into();
+    let error = ElasticNet::from_model_file(&load(&model)).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "Invalid model file: `n_iter_` must hold one non-negative integer per target, 2."
+    );
+    let mut model = case("lasso");
+    model["attributes"]["dual_gap_"] =
+        serde_json::json!({"shape": [2], "dtype": "float64", "data": [0.0, 0.0]});
+    let error = Lasso::from_model_file(&load(&model)).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "Invalid model file: `dual_gap_` must hold one value per target, 1."
+    );
+    let error = Lasso::from_model_file(&load(&case("elastic_net_two_targets"))).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "Invalid model file: it holds an ElasticNet, not a Lasso."
+    );
 }
 
 fn first_error(model: &Value, load: fn(&ModelFile) -> Option<Error>) -> String {

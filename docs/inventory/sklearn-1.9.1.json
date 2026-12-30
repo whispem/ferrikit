@@ -37080,7 +37080,7 @@
     }
    ],
    "module": "sklearn.linear_model",
-   "notes": "",
+   "notes": "Fitted by coordinate descent for dense input, in the precision of X: alpha, l1_ratio, fit_intercept, sample weights, multi-output and column targets, positive, warm_start, cyclic and random selection, coef_, intercept_, n_iter_, dual_gap_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_elastic_net.rs with the same numbers of iterations, convergence warnings and errors. The coordinate descent is compared with the Cython enet_coordinate_descent in crates/ferrikit-numeric/tests/sklearn_enet_coordinate_descent.rs. Unsupported: precompute=True and a precomputed Gram matrix. copy_X has no effect: inputs are never modified. Not implemented: sparse input and sparse_coef_, the path static method, check_input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "1.0",
@@ -37152,9 +37152,9 @@
    "properties": [
     "sparse_coef_"
    ],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::linear_model::ElasticNet",
    "section": "Regressors with variable selection",
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Linear regression with combined L1 and L2 priors as regularizer.",
    "symbol": "ElasticNet"
   },
@@ -38243,7 +38243,7 @@
     }
    ],
    "module": "sklearn.linear_model",
-   "notes": "",
+   "notes": "Fitted by coordinate descent for dense input, in the precision of X: alpha, fit_intercept, sample weights, multi-output and column targets, positive, warm_start, cyclic and random selection, coef_, intercept_, n_iter_, dual_gap_, predict and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_elastic_net.rs with the same numbers of iterations, convergence warnings and errors. The coordinate descent is compared with the Cython enet_coordinate_descent in crates/ferrikit-numeric/tests/sklearn_enet_coordinate_descent.rs. Unsupported: precompute=True and a precomputed Gram matrix. copy_X has no effect: inputs are never modified. Not implemented: sparse input and sparse_coef_, the path static method, check_input, feature_names_in_ and metadata routing. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "1.0",
@@ -38309,9 +38309,9 @@
    "properties": [
     "sparse_coef_"
    ],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::linear_model::Lasso",
    "section": "Regressors with variable selection",
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Linear Model trained with L1 prior as regularizer (aka the Lasso).",
    "symbol": "Lasso"
   },

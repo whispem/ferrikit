@@ -10,6 +10,18 @@ and this project adheres to
 
 ### Added
 
+- `ElasticNet` and `Lasso`, fitted by coordinate descent for dense input
+  in the precision of `X`, as `sklearn.linear_model`: `alpha`, `l1_ratio`,
+  `fit_intercept`, sample weights, multi-output and column targets,
+  `positive`, `warm_start`, cyclic and random `selection`, `coef_`,
+  `intercept_`, `n_iter_`, `dual_gap_`, `predict` and `score`, with the
+  warnings and errors of scikit-learn. `precompute=True` returns
+  `Unsupported`.
+- `tools/oracle/elastic_net.py` and a test of 26 fits that compares the
+  numbers of iterations exactly, and the coefficients, intercepts, gaps,
+  predictions, scores, warnings and errors.
+- Model files for `ElasticNet` and `Lasso`, and both in
+  `ferrikit::model_file::load` and the dynamic layer.
 - `ferrikit_numeric::optimize::enet_coordinate_descent`, a port of the
   coordinate descent for the elastic net of scikit-learn 1.9.1 on dense
   data, with its duality gap, Gap Safe screening rules, random coordinate
