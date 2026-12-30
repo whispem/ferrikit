@@ -5,9 +5,12 @@ attributes of an estimator. ferrikit loads it with the `from_model_file`
 constructor of the estimator, to predict in Rust with a model trained in
 Python. The file holds no code, so unlike a pickle it is safe to load.
 
-Supported estimators: ElasticNet, Lasso, LinearRegression,
-LogisticRegression, MaxAbsScaler, MinMaxScaler, Ridge, RobustScaler and
-StandardScaler, and Pipeline of them, whose fitted steps are written as model files of their own.
+Supported estimators: ElasticNet, KNeighborsClassifier (fitted on one
+output), KNeighborsRegressor, Lasso, LinearRegression, LogisticRegression,
+MaxAbsScaler, MinMaxScaler, NearestNeighbors, Ridge, RobustScaler and
+StandardScaler, and Pipeline of them, whose fitted steps are written as
+model files of their own. The files of the nearest neighbors estimators
+hold their training samples.
 
 The file does not keep `feature_names_in_`: ferrikit takes arrays, whose
 columns must be in the order used for fitting.
@@ -28,6 +31,7 @@ import numbers
 import numpy as np
 import sklearn
 from sklearn.linear_model import ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
 from sklearn.utils.validation import check_is_fitted
@@ -40,8 +44,13 @@ FORMAT_VERSION = 1
 # The attributes exported for each estimator: those that every fit sets,
 # then those that only some fits set, such as rank_ of LinearRegression,
 # which positive=True leaves unset.
+_NEIGHBORS = ["_fit_X", "n_samples_fit_", "n_features_in_", "effective_metric_", "_fit_method"]
+
 SUPPORTED = {
     ElasticNet: (["coef_", "intercept_", "n_iter_", "dual_gap_", "n_features_in_"], []),
+    KNeighborsClassifier: (_NEIGHBORS + ["_y", "classes_"], []),
+    KNeighborsRegressor: (_NEIGHBORS + ["_y"], []),
+    NearestNeighbors: (_NEIGHBORS, []),
     Lasso: (["coef_", "intercept_", "n_iter_", "dual_gap_", "n_features_in_"], []),
     LinearRegression: (["coef_", "intercept_", "n_features_in_"], ["rank_", "singular_"]),
     LogisticRegression: (["classes_", "coef_", "intercept_", "n_iter_", "n_features_in_"], []),
@@ -146,6 +155,8 @@ def to_dict(estimator):
             f"are {supported}."
         )
     check_is_fitted(estimator)
+    if isinstance(estimator, KNeighborsClassifier) and estimator.outputs_2d_:
+        raise TypeError("Cannot export a KNeighborsClassifier fitted on several outputs.")
     return {
         "format": FORMAT,
         "format_version": FORMAT_VERSION,

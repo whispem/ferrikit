@@ -1067,3 +1067,153 @@ fn inconsistent_pipeline_files_are_rejected() {
         "Invalid model file: it holds a StandardScaler, not a Pipeline."
     );
 }
+
+fn matrix<F: Float>(value: &Value) -> ndarray::Array2<F> {
+    float_array(value)
+        .into_dimensionality::<Ix2>()
+        .unwrap()
+        .mapv(F::from_f64)
+}
+
+/// Neighbors of the test samples, which have no ties among their
+/// neighbors.
+fn check_kneighbors(
+    found: (ndarray::Array2<f64>, ndarray::Array2<usize>),
+    case: &Value,
+    name: &str,
+) {
+    // Brute force Euclidean distances of scikit-learn go through BLAS.
+    assert_allclose(
+        found.0.into_dyn().view(),
+        float_array(&case["kneighbors_distance"]).view(),
+        1e-9,
+        1e-12,
+        &format!("{name}: kneighbors distances"),
+    );
+    assert_eq!(
+        found.1.into_dyn().mapv(|i| i as f64),
+        float_array(&case["kneighbors_index"]),
+        "{name}: kneighbors indices"
+    );
+}
+
+fn check_knn_classifier<T: FixtureLabel>(case: &Value) {
+    use ferrikit::neighbors::KNeighborsClassifier;
+    let name = case["name"].as_str().unwrap();
+    let (model, warnings) =
+        capture_warnings(|| KNeighborsClassifier::<T>::from_model_file(&load(&case["model"])));
+    let model = model.unwrap_or_else(|e| panic!("{name}: {e}"));
+    assert!(warnings.is_empty(), "{name}: {warnings:?}");
+    let x = matrix::<f64>(&case["X_test"]);
+    check_kneighbors(model.kneighbors(Some(x.view()), None).unwrap(), case, name);
+    let predicted: ArrayD<T> = Predict::<f64, T>::predict(&model, x.view()).unwrap();
+    assert_eq!(
+        predicted.iter().cloned().collect::<Vec<T>>(),
+        labels::<T>(&case["predict"]),
+        "{name}: predict"
+    );
+    let Probabilities::Single(proba) =
+        PredictProba::<f64>::predict_proba(&model, x.view()).unwrap()
+    else {
+        panic!("{name}: one output");
+    };
+    assert_allclose(
+        proba.into_dyn().view(),
+        float_array(&case["predict_proba"]).view(),
+        F64_RTOL,
+        F64_ATOL,
+        &format!("{name}: predict_proba"),
+    );
+}
+
+#[test]
+fn nearest_neighbors_estimators_match_scikit_learn() {
+    use ferrikit::neighbors::{KNeighborsRegressor, NearestNeighbors};
+    for case in cases("KNeighborsClassifier") {
+        match case["label_kind"].as_str().unwrap() {
+            "int" => check_knn_classifier::<i64>(&case),
+            "str" => check_knn_classifier::<String>(&case),
+            other => panic!("unknown label kind {other}"),
+        }
+    }
+    for case in cases("KNeighborsRegressor") {
+        let name = case["name"].as_str().unwrap();
+        let model = load_quiet(&case, KNeighborsRegressor::from_model_file);
+        if is_float32(&case["X_test"]) {
+            let x = matrix::<f32>(&case["X_test"]);
+            check_kneighbors(model.kneighbors(Some(x.view()), None).unwrap(), &case, name);
+            check_prediction::<f32, _>(&model, &case, name);
+        } else {
+            let x = matrix::<f64>(&case["X_test"]);
+            check_kneighbors(model.kneighbors(Some(x.view()), None).unwrap(), &case, name);
+            check_prediction::<f64, _>(&model, &case, name);
+        }
+    }
+    for case in cases("NearestNeighbors") {
+        let name = case["name"].as_str().unwrap();
+        let model = load_quiet(&case, NearestNeighbors::from_model_file);
+        let x = matrix::<f64>(&case["X_test"]);
+        check_kneighbors(model.kneighbors(Some(x.view()), None).unwrap(), &case, name);
+    }
+}
+
+#[test]
+fn inconsistent_neighbors_files_are_rejected() {
+    use ferrikit::neighbors::{KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors};
+    let classifier = |model: &Value| {
+        KNeighborsClassifier::<i64>::from_model_file(&load(model))
+            .unwrap_err()
+            .to_string()
+    };
+    let mut model = case("knn_classifier");
+    model["attributes"]["_fit_method"] = "brute".into();
+    assert_eq!(
+        classifier(&model),
+        "Invalid model file: `_fit_method` is 'brute', but the parameters give 'kd_tree'."
+    );
+    let mut model = case("knn_classifier");
+    model["params"]["p"] = 1.into();
+    assert_eq!(
+        classifier(&model),
+        "Invalid model file: `effective_metric_` is 'euclidean', but the parameters give \
+         'manhattan'."
+    );
+    let mut model = case("knn_classifier");
+    model["attributes"]["_y"]["data"][0] = 3.into();
+    assert_eq!(
+        classifier(&model),
+        "Invalid model file: `_y` must hold indices of `classes_`, from 0 to 2."
+    );
+    let mut model = case("knn_classifier");
+    model["attributes"]["n_samples_fit_"] = 39.into();
+    assert_eq!(
+        classifier(&model),
+        "Invalid model file: `_fit_X` has 40 samples, but `n_samples_fit_` is 39."
+    );
+    let mut model = case("knn_classifier");
+    model["attributes"]["n_features_in_"] = 2.into();
+    assert_eq!(
+        classifier(&model),
+        "Invalid model file: `_fit_X` has 3 features, but `n_features_in_` is 2."
+    );
+    let model = case("knn_classifier_strings_distance");
+    assert_eq!(
+        classifier(&model),
+        "The labels of the model file have the dtype str, which cannot be loaded as int64."
+    );
+    let mut model = case("knn_regressor");
+    model["attributes"]["_y"]["shape"] = serde_json::json!([20, 2]);
+    assert_eq!(
+        KNeighborsRegressor::from_model_file(&load(&model))
+            .unwrap_err()
+            .to_string(),
+        "Invalid model file: `_y` must hold one or more targets for each of the 40 samples."
+    );
+    let model = case("knn_regressor");
+    assert_eq!(
+        NearestNeighbors::from_model_file(&load(&model))
+            .unwrap_err()
+            .to_string(),
+        "Invalid model file: it holds a KNeighborsRegressor, not a NearestNeighbors."
+    );
+}

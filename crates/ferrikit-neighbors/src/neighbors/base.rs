@@ -1,9 +1,12 @@
 //! Parameters, metrics and neighbor search shared by the estimators, as
 //! `sklearn.neighbors._base`.
 
+use ferrikit_core::model_file::ModelFile;
 use ferrikit_core::validation::{CheckOptions, check_array, check_n_features};
-use ferrikit_core::{Error, Float, Param, ParamValue, Result, Warning, pyfmt, warn};
-use ndarray::{Array2, ArrayView2};
+use ferrikit_core::{
+    Error, Float, Param, ParamValue, Result, Warning, capture_warnings, pyfmt, warn,
+};
+use ndarray::{Array2, ArrayView2, Ix2};
 
 /// The metrics accepted by the parameter validation of scikit-learn: the
 /// union of `VALID_METRICS`, sorted.
@@ -834,6 +837,67 @@ pub struct RadiusNeighbors {
     pub distances: Vec<Vec<f64>>,
     /// Indices of the neighbors of each query, in the training samples.
     pub indices: Vec<Vec<usize>>,
+}
+
+/// The fitted attributes that every model file of a neighbors estimator
+/// holds.
+pub(crate) const MODEL_ATTRIBUTES: [&str; 5] = [
+    "_fit_X",
+    "n_samples_fit_",
+    "n_features_in_",
+    "effective_metric_",
+    "_fit_method",
+];
+
+/// The training samples of a model file, indexed as `fit` would, with the
+/// number of features. The parameters must have been applied to
+/// `settings`; the metric and fit method found from them must be those of
+/// the file.
+pub(crate) fn index_from_model_file(
+    settings: &Settings,
+    estimator: &str,
+    file: &ModelFile,
+) -> Result<(Index, usize)> {
+    let invalid = |message: String| Error::invalid_input(format!("Invalid model file: {message}"));
+    let (fit_x, _) = file.float_array("_fit_X")?;
+    let fit_x = fit_x
+        .into_dimensionality::<Ix2>()
+        .map_err(|_| invalid("`_fit_X` must be two-dimensional.".to_owned()))?;
+    let n_features_in = file.usize("n_features_in_")?;
+    if fit_x.ncols() != n_features_in {
+        return Err(invalid(format!(
+            "`_fit_X` has {} features, but `n_features_in_` is {n_features_in}.",
+            fit_x.ncols()
+        )));
+    }
+    let n_samples_fit = file.usize("n_samples_fit_")?;
+    if fit_x.nrows() != n_samples_fit {
+        return Err(invalid(format!(
+            "`_fit_X` has {} samples, but `n_samples_fit_` is {n_samples_fit}.",
+            fit_x.nrows()
+        )));
+    }
+    if fit_x.iter().any(|v| !v.is_finite()) {
+        return Err(invalid("`_fit_X` must hold finite values.".to_owned()));
+    }
+    // The warnings of fit were already shown when the model was fitted.
+    let (index, _) = capture_warnings(|| build_index(settings, estimator, fit_x.view()));
+    let index = index?;
+    let metric = file.string("effective_metric_")?;
+    if metric != index.effective_metric {
+        return Err(invalid(format!(
+            "`effective_metric_` is '{metric}', but the parameters give '{}'.",
+            index.effective_metric
+        )));
+    }
+    let fit_method = file.string("_fit_method")?;
+    if fit_method != index.fit_method.as_str() {
+        return Err(invalid(format!(
+            "`_fit_method` is '{fit_method}', but the parameters give '{}'.",
+            index.fit_method.as_str()
+        )));
+    }
+    Ok((index, n_features_in))
 }
 
 /// `_get_weights` for `weights="distance"`: the inverse of the distances,

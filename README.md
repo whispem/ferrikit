@@ -221,6 +221,8 @@ be loaded, whatever the solver used for fitting:
 - `LinearRegression`, `Ridge`, `Lasso`, `ElasticNet` and
   `LogisticRegression`;
 - `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`;
+- `NearestNeighbors`, `KNeighborsRegressor` and `KNeighborsClassifier`
+  fitted on one output, whose files hold their training samples;
 - `Pipeline` of them, nested or not, with `"passthrough"` and `None` steps.
 
 `ferrikit::model_file::load` loads any of them as a `Box<dyn Estimator>`,
@@ -266,7 +268,7 @@ cargo test --workspace --doc --locked
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
-- Model files can be loaded for nine estimators and pipelines of them
+- Model files can be loaded for twelve estimators and pipelines of them
   only, and ferrikit cannot write them yet. They do not keep
   `feature_names_in_`: the columns of the data must be in the order used
   for fitting.

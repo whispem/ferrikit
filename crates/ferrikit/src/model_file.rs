@@ -11,10 +11,11 @@ use ferrikit_core::{Error, Estimator, Label, Result};
 use ferrikit_linear::linear_model::{
     ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge,
 };
+use ferrikit_neighbors::neighbors::{KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors};
 use ferrikit_preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler};
 
 /// Loads the estimator of a model file, whatever its class: a scaler, a
-/// linear model or a `Pipeline` of them. Classifiers take labels of type
+/// linear model, a nearest neighbors estimator or a `Pipeline` of them. Classifiers take labels of type
 /// `T`, which must have the kind of the labels of the file; regressors and
 /// transformers ignore it.
 pub fn load<T: Label>(file: &ModelFile) -> Result<Box<dyn Estimator>> {
@@ -28,6 +29,9 @@ pub fn load<T: Label>(file: &ModelFile) -> Result<Box<dyn Estimator>> {
         "ElasticNet" => Box::new(ElasticNet::from_model_file(file)?),
         "Lasso" => Box::new(Lasso::from_model_file(file)?),
         "LogisticRegression" => Box::new(LogisticRegression::<T>::from_model_file(file)?),
+        "NearestNeighbors" => Box::new(NearestNeighbors::from_model_file(file)?),
+        "KNeighborsClassifier" => Box::new(KNeighborsClassifier::<T>::from_model_file(file)?),
+        "KNeighborsRegressor" => Box::new(KNeighborsRegressor::from_model_file(file)?),
         "Pipeline" => Box::new(load_pipeline::<T>(file)?),
         other => {
             return Err(Error::unsupported(format!(
