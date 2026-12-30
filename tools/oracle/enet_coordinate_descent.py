@@ -61,6 +61,15 @@ def data(seed, n_samples, n_features, dtype=np.float64, sparse_truth=True):
     return np.asfortranarray(X, dtype=dtype), np.ascontiguousarray(y, dtype=dtype)
 
 
+def message(text, dtype):
+    """The message of a warning. In float32, the gap that it prints differs
+    in its last digit from one CPU to another, so the message is kept up to
+    the gap."""
+    if dtype == np.float32:
+        return text[: text.index("Duality gap")]
+    return text
+
+
 def case(
     name,
     X,
@@ -112,7 +121,7 @@ def case(
         "gap": float(gap),
         "tol_out": float(tol_out),
         "n_iter": int(n_iter),
-        "warnings": [str(w.message) for w in caught],
+        "warnings": [message(str(w.message), dtype) for w in caught],
         "fixture_rtol": rtol,
         "fixture_atol": rtol,
     }

@@ -19221,7 +19221,7 @@
    "tol_out": 0.0424606092274189,
    "n_iter": 2,
    "warnings": [
-    "Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.158597e+00, tolerance: 4.246e-02"
+    "Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. "
    ],
    "fixture_rtol": 0.0001,
    "fixture_atol": 0.0001
