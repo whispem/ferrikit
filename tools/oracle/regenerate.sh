@@ -29,3 +29,4 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/logistic_regression.py crates/ferrikit-linear/tests/fixtures/logistic_regression.json
 "$python" tools/oracle/model_files.py crates/ferrikit/tests/fixtures/model_files.json
 "$python" tools/oracle/pipeline.py crates/ferrikit/tests/fixtures/pipeline.json
+"$python" tools/oracle/enet_coordinate_descent.py crates/ferrikit-numeric/tests/fixtures/enet_coordinate_descent.json

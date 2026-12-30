@@ -10,7 +10,16 @@ and this project adheres to
 
 ### Added
 
+- `ferrikit_numeric::optimize::enet_coordinate_descent`, a port of the
+  coordinate descent for the elastic net of scikit-learn 1.9.1 on dense
+  data, with its duality gap, Gap Safe screening rules, random coordinate
+  order and convergence warning, in the precision of the data.
 - `ferrikit_core::pyfmt::format_exp`, for Python's `.6e` formatting.
+- `tools/oracle/enet_coordinate_descent.py` and a test that calls the
+  Cython function of scikit-learn on 23 problems (lasso, elastic net,
+  ridge and least squares, positive, random order, warm starts, float32,
+  runs that do not converge) and compares the coefficients, the gap, the
+  number of iterations and the warnings.
 
 ## [0.7.0] - 2026-12-24
 
