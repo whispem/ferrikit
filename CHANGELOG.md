@@ -8,6 +8,17 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `GaussianNB`, as `sklearn.naive_bayes`, in `ferrikit-linear` and
+  re-exported as `ferrikit::naive_bayes`: `fit` and `partial_fit`,
+  `priors`, `var_smoothing`, sample weights, `predict`, `predict_proba`,
+  `predict_log_proba`, `predict_joint_log_proba` and `score`, computed in
+  the precision of the data in the order of NumPy.
+- `tools/oracle/gaussian_nb.py` and a test of 15 fits, including
+  `partial_fit` sequences and `float32` models, with the warnings and
+  errors of scikit-learn.
+
 ## [0.10.0] - 2026-12-30
 
 `NearestNeighbors`, and models of the nearest neighbors estimators trained

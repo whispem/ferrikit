@@ -32,3 +32,4 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/enet_coordinate_descent.py crates/ferrikit-numeric/tests/fixtures/enet_coordinate_descent.json
 "$python" tools/oracle/elastic_net.py crates/ferrikit-linear/tests/fixtures/elastic_net.json
 "$python" tools/oracle/kneighbors.py crates/ferrikit-neighbors/tests/fixtures/kneighbors.json
+"$python" tools/oracle/gaussian_nb.py crates/ferrikit-linear/tests/fixtures/gaussian_nb.json

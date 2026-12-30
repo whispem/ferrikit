@@ -159,6 +159,11 @@ pub mod linear_model {
     pub use ferrikit_linear::linear_model::*;
 }
 
+/// Naive Bayes classifiers, as `sklearn.naive_bayes`.
+pub mod naive_bayes {
+    pub use ferrikit_linear::naive_bayes::*;
+}
+
 /// Nearest neighbors estimators, as `sklearn.neighbors`.
 pub mod neighbors {
     pub use ferrikit_neighbors::neighbors::*;

@@ -4,8 +4,8 @@ ferrikit aims to reimplement scikit-learn in Rust, with every result checked
 against scikit-learn itself.
 
 > **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
-> 25 are verified, 36 functionally implemented and 15 in progress; 8 are
-> marked unsupported and 501 are not started. The
+> 25 are verified, 36 functionally implemented and 16 in progress; 8 are
+> marked unsupported and 500 are not started. The
 > [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
 > status of each one.
 
@@ -83,11 +83,11 @@ flowchart TB
 
 ## Status
 
-Fourteen estimators are implemented for dense input: `StandardScaler`,
+Fifteen estimators are implemented for dense input: `StandardScaler`,
 `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`, `DummyRegressor`,
 `DummyClassifier`, `LinearRegression`, `Ridge` (with the `auto`,
 `cholesky` and `svd` solvers), `Lasso` and `ElasticNet` (by coordinate
-descent), `LogisticRegression` (with the `lbfgs` solver),
+descent), `LogisticRegression` (with the `lbfgs` solver), `GaussianNB`,
 `NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`, and
 `Pipeline` chains them. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
@@ -250,9 +250,9 @@ cargo test --workspace --doc --locked
 
 - Only `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`,
   `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge`,
-  `Lasso`, `ElasticNet`, `LogisticRegression`, `NearestNeighbors`,
-  `KNeighborsClassifier` and `KNeighborsRegressor` are implemented among
-  the estimators, and only
+  `Lasso`, `ElasticNet`, `LogisticRegression`, `GaussianNB`,
+  `NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor` are
+  implemented among the estimators, and only
   `accuracy_score`, `balanced_accuracy_score`, the confusion matrices,
   precision, recall, F-scores, `log_loss` and the regression metrics among
   the metrics.
