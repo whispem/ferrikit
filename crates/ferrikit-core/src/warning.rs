@@ -92,6 +92,12 @@ pub enum Warning {
         /// Warning message.
         message: String,
     },
+    /// Corresponds to the built-in `SyntaxWarning`, which scikit-learn
+    /// emits for some conflicting parameters.
+    Syntax {
+        /// Warning message.
+        message: String,
+    },
     /// Corresponds to `scipy.linalg.LinAlgWarning`, a subclass of
     /// `RuntimeWarning` emitted by the solvers of SciPy.
     LinAlg {
@@ -116,6 +122,7 @@ impl Warning {
             Self::User { .. } => "UserWarning",
             Self::Runtime { .. } => "RuntimeWarning",
             Self::Future { .. } => "FutureWarning",
+            Self::Syntax { .. } => "SyntaxWarning",
             Self::LinAlg { .. } => "LinAlgWarning",
         }
     }
@@ -134,6 +141,7 @@ impl fmt::Display for Warning {
             | Self::User { message }
             | Self::Runtime { message }
             | Self::Future { message }
+            | Self::Syntax { message }
             | Self::LinAlg { message } => f.write_str(message),
             Self::InconsistentVersion {
                 estimator_name,
