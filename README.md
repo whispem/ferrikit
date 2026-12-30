@@ -316,6 +316,22 @@ cargo test --workspace --doc --locked
 
 ## Versions
 
+### 0.11.0
+
+Naive Bayes, column transformers, and model files both ways.
+
+- `ferrikit::naive_bayes::GaussianNB`, with `fit` and `partial_fit`,
+  computed in the precision of the data in the order of NumPy; 15 fits are
+  compared with scikit-learn.
+- `ferrikit::compose::ColumnTransformer` and `make_column_transformer`,
+  with columns by position, slice or mask, `remainder`, weights and output
+  feature names; 18 fits are compared with scikit-learn.
+- Models fitted by ferrikit write model files, and
+  `ferrikit_export.load` turns them into scikit-learn estimators with the
+  same outputs.
+
+No breaking changes.
+
 ### 0.10.0
 
 Nearest neighbors, from Python to Rust.
