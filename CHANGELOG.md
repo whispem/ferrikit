@@ -18,6 +18,9 @@ and this project adheres to
   `predict_proba`, `predict_log_proba`, `predict_joint_log_proba` and
   `score`.
 - `tools/oracle/discrete_nb.py` and a test of 46 fits and 41 errors.
+- Benchmarks of ferrikit against scikit-learn on eleven workloads:
+  `crates/ferrikit/examples/benchmark.rs`, `tools/bench/sklearn_bench.py`,
+  `tools/bench/run.sh`, and the measured results in `docs/benchmarks.md`.
 
 ## [0.11.0] - 2026-12-30
 
