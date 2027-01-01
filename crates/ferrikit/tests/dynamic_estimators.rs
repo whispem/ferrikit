@@ -17,7 +17,7 @@ use ferrikit::base::{
 use ferrikit::dummy::{DummyClassifier, DummyRegressor};
 use ferrikit::exceptions::Error;
 use ferrikit::linear_model::{ElasticNet, Lasso, LinearRegression, LogisticRegression, Ridge};
-use ferrikit::naive_bayes::GaussianNB;
+use ferrikit::naive_bayes::{BernoulliNB, CategoricalNB, ComplementNB, GaussianNB, MultinomialNB};
 use ferrikit::neighbors::{KNeighborsClassifier, KNeighborsRegressor, NearestNeighbors, Weights};
 use ferrikit::preprocessing::{MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler};
 use ndarray::{Array2, ArrayD, array};
@@ -602,4 +602,40 @@ fn gaussian_nb_predicts_as_its_typed_methods() {
             "n_features_in_"
         ]
     );
+}
+
+#[test]
+fn discrete_naive_bayes_expose_the_methods_of_scikit_learn() {
+    let y = labels();
+    let counts = x().mapv(|v| (v * 3.0).abs().round());
+    let cases: [Box<dyn Estimator>; 4] = [
+        Box::new(MultinomialNB::<i64>::new()),
+        Box::new(ComplementNB::<i64>::new()),
+        Box::new(BernoulliNB::<i64>::new()),
+        Box::new(CategoricalNB::<i64>::new()),
+    ];
+    for mut model in cases {
+        model
+            .as_dyn_mut()
+            .unwrap()
+            .dyn_fit(
+                Features::F64(counts.view()),
+                Some(Target::new(&y)),
+                &FitParams::default(),
+            )
+            .unwrap();
+        assert_eq!(
+            methods(model.as_ref(), Target::new(&y)),
+            vec![
+                "predict",
+                "predict_proba",
+                "predict_log_proba",
+                "score",
+                "classes_",
+                "n_features_in_"
+            ],
+            "{}",
+            model.estimator_name()
+        );
+    }
 }

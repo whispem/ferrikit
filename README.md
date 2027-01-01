@@ -4,8 +4,8 @@ ferrikit aims to reimplement scikit-learn in Rust, with every result checked
 against scikit-learn itself.
 
 > **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
-> 25 are verified, 36 functionally implemented and 18 in progress; 8 are
-> marked unsupported and 498 are not started. The
+> 25 are verified, 36 functionally implemented and 22 in progress; 8 are
+> marked unsupported and 494 are not started. The
 > [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
 > status of each one.
 
@@ -83,14 +83,15 @@ flowchart TB
 
 ## Status
 
-Fifteen estimators are implemented for dense input: `StandardScaler`,
+Nineteen estimators are implemented for dense input: `StandardScaler`,
 `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`, `DummyRegressor`,
 `DummyClassifier`, `LinearRegression`, `Ridge` (with the `auto`,
 `cholesky` and `svd` solvers), `Lasso` and `ElasticNet` (by coordinate
-descent), `LogisticRegression` (with the `lbfgs` solver), `GaussianNB`,
-`NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`;
-`Pipeline` chains them and `ColumnTransformer` applies them to selections
-of columns. The
+descent), `LogisticRegression` (with the `lbfgs` solver), the five naive
+Bayes classifiers (`GaussianNB`, `MultinomialNB`, `ComplementNB`,
+`BernoulliNB` and `CategoricalNB`), `NearestNeighbors`,
+`KNeighborsClassifier` and `KNeighborsRegressor`; `Pipeline` chains them
+and `ColumnTransformer` applies them to selections of columns. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -269,9 +270,9 @@ cargo test --workspace --doc --locked
 
 - Only `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`,
   `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge`,
-  `Lasso`, `ElasticNet`, `LogisticRegression`, `GaussianNB`,
-  `NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor` are
-  implemented among the estimators, and only
+  `Lasso`, `ElasticNet`, `LogisticRegression`, the five naive Bayes
+  classifiers, `NearestNeighbors`, `KNeighborsClassifier` and
+  `KNeighborsRegressor` are implemented among the estimators, and only
   `accuracy_score`, `balanced_accuracy_score`, the confusion matrices,
   precision, recall, F-scores, `log_loss` and the regression metrics among
   the metrics.

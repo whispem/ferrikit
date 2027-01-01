@@ -13,6 +13,8 @@ use ferrikit_core::{
 };
 use ferrikit_metrics::classifier_score;
 use ferrikit_numeric::reduce::pairwise_sum;
+
+use super::common::{argmax_rows, column_sums, log_proba};
 use ndarray::{Array1, Array2, ArrayD, ArrayView1, ArrayView2, ArrayViewD, Axis, IxDyn};
 
 const ESTIMATOR: &str = "GaussianNB";
@@ -66,23 +68,6 @@ impl<T: Label> Default for GaussianNB<T> {
             fitted: None,
         }
     }
-}
-
-/// Sums of the columns of a C-ordered matrix, as `numpy.sum(axis=0)`:
-/// sequential down each column, or pairwise for a single column, which
-/// NumPy reads as one contiguous run.
-fn column_sums<F: Float>(a: &Array2<F>) -> Vec<F> {
-    if a.ncols() == 1 {
-        let column: Vec<F> = a.column(0).to_vec();
-        return vec![pairwise_sum(&column)];
-    }
-    let mut sums = vec![F::zero(); a.ncols()];
-    for row in a.rows() {
-        for (sum, value) in sums.iter_mut().zip(row) {
-            *sum = *sum + *value;
-        }
-    }
-    sums
 }
 
 /// `numpy.mean(a, axis=0)` and `numpy.var(a, axis=0)`.
@@ -620,36 +605,6 @@ enum Jll {
     F64(Array2<f64>),
 }
 
-/// `jll - _logsumexp(jll, axis=1)`, row by row.
-fn log_proba<G: Float>(jll: &Array2<G>) -> Array2<G> {
-    let mut out = jll.clone();
-    for mut row in out.rows_mut() {
-        let max = row
-            .iter()
-            .copied()
-            .fold(G::neg_infinity(), |a: G, b| if b > a { b } else { a });
-        let m = G::from_f64(row.iter().filter(|v| **v == max).count() as f64);
-        let shift = if max.is_finite() { max } else { G::zero() };
-        let exps: Vec<G> = row
-            .iter()
-            .map(|v| {
-                if *v == max {
-                    G::zero()
-                } else {
-                    (*v - shift).exp()
-                }
-            })
-            .collect();
-        let mut s = pairwise_sum(&exps);
-        if s != G::zero() {
-            s = s / m;
-        }
-        let lse = s.ln_1p() + m.ln() + max;
-        row.mapv_inplace(|v| v - lse);
-    }
-    out
-}
-
 impl<T: Label> Estimator for GaussianNB<T> {
     fn model_file(&self) -> Option<Result<ModelFile>> {
         Some(self.fitted().and_then(|fitted| {
@@ -797,23 +752,9 @@ impl<F: Float, T: Label> Predict<F, T> for GaussianNB<T> {
     fn predict(&self, x: ArrayView2<'_, F>) -> Result<ArrayD<T>> {
         let jll = self.predict_joint_log_proba(x)?;
         let classes = &self.fitted()?.classes;
-        let labels: Vec<T> = jll
-            .rows()
+        let labels: Vec<T> = argmax_rows(&jll)
             .into_iter()
-            .map(|row| {
-                // argmax: the first largest value, or the first NaN.
-                let mut best = 0;
-                for (j, v) in row.iter().enumerate() {
-                    if v.is_nan() {
-                        best = j;
-                        break;
-                    }
-                    if *v > row[best] {
-                        best = j;
-                    }
-                }
-                classes[best].clone()
-            })
+            .map(|best| classes[best].clone())
             .collect();
         Ok(ArrayD::from_shape_vec(IxDyn(&[labels.len()]), labels).expect("one label per row"))
     }

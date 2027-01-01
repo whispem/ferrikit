@@ -58582,7 +58582,7 @@
     }
    ],
    "module": "sklearn.naive_bayes",
-   "notes": "",
+   "notes": "fit and partial_fit with classes, alpha, force_alpha with its warning, fit_prior, class_prior, sample weights, string and binary targets, a single class, binarize as a threshold or None, float32 data, classes_, class_count_, class_log_prior_, feature_count_, feature_log_prob_, predict, predict_proba, predict_log_proba, predict_joint_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_discrete_nb.rs, with warnings and errors. Counts and probabilities are float64 as in scikit-learn; the matrix products, which scikit-learn hands to BLAS, are summed in order. Messages that print arrays in scikit-learn describe them instead. Unsupported: one alpha per feature, which scikit-learn adds to the class counts. Not implemented: sparse input, feature_names_in_, metadata routing and model files. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "1.0",
@@ -58616,9 +58616,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::naive_bayes::BernoulliNB",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Naive Bayes classifier for multivariate Bernoulli models.",
    "symbol": "BernoulliNB"
   },
@@ -58865,7 +58865,7 @@
     }
    ],
    "module": "sklearn.naive_bayes",
-   "notes": "",
+   "notes": "fit and partial_fit with classes, alpha, force_alpha with its warning, fit_prior, class_prior, sample weights, string and binary targets, a single class, min_categories as None, an int or a list, classes_, class_count_, class_log_prior_, category_count_, feature_log_prob_, n_categories_, predict, predict_proba, predict_log_proba, predict_joint_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_discrete_nb.rs, with warnings and errors. Counts and probabilities are float64 as in scikit-learn; the matrix products, which scikit-learn hands to BLAS, are summed in order. Messages that print arrays in scikit-learn describe them instead. Values are truncated to integers, as scikit-learn converts them; non-finite values are rejected, where scikit-learn converts them to arbitrary integers. Not implemented: sparse input, feature_names_in_, metadata routing and model files. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "1.0",
@@ -58899,9 +58899,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::naive_bayes::CategoricalNB",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Naive Bayes classifier for categorical features.",
    "symbol": "CategoricalNB"
   },
@@ -59149,7 +59149,7 @@
     }
    ],
    "module": "sklearn.naive_bayes",
-   "notes": "",
+   "notes": "fit and partial_fit with classes, alpha as a number or one value per feature, force_alpha with its warning, fit_prior, class_prior, sample weights, string and binary targets, a single class, norm, float32 and fractional counts, classes_, class_count_, class_log_prior_, feature_count_, feature_all_, feature_log_prob_, predict, predict_proba, predict_log_proba, predict_joint_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_discrete_nb.rs, with warnings and errors. Counts and probabilities are float64 as in scikit-learn; the matrix products, which scikit-learn hands to BLAS, are summed in order. Messages that print arrays in scikit-learn describe them instead. Not implemented: sparse input, feature_names_in_, metadata routing and model files. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "1.0",
@@ -59183,9 +59183,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::naive_bayes::ComplementNB",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "The Complement Naive Bayes classifier described in Rennie et al. (2003).",
    "symbol": "ComplementNB"
   },
@@ -59696,7 +59696,7 @@
     }
    ],
    "module": "sklearn.naive_bayes",
-   "notes": "",
+   "notes": "fit and partial_fit with classes, alpha as a number or one value per feature, force_alpha with its warning, fit_prior, class_prior, sample weights, string and binary targets, a single class, float32 and fractional counts, classes_, class_count_, class_log_prior_, feature_count_, feature_log_prob_, predict, predict_proba, predict_log_proba, predict_joint_log_proba and score, compared with scikit-learn 1.9.1 in crates/ferrikit-linear/tests/sklearn_discrete_nb.rs, with warnings and errors. Counts and probabilities are float64 as in scikit-learn; the matrix products, which scikit-learn hands to BLAS, are summed in order. Messages that print arrays in scikit-learn describe them instead. Not implemented: sparse input, feature_names_in_, metadata routing and model files. Parameter types are checked by set_params instead of fit.",
    "parameters": [
     {
      "default": "1.0",
@@ -59724,9 +59724,9 @@
     }
    ],
    "properties": [],
-   "rust_equivalent": null,
+   "rust_equivalent": "ferrikit_linear::naive_bayes::MultinomialNB",
    "section": null,
-   "status": "not_started",
+   "status": "in_progress",
    "summary": "Naive Bayes classifier for multinomial models.",
    "symbol": "MultinomialNB"
   },
