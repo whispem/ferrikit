@@ -39,8 +39,9 @@ numbers must agree with scikit-learn.
 [linfa](https://github.com/rust-ml/linfa) is the established machine
 learning toolkit of Rust, with its own API and algorithms, and other crates
 follow the API of scikit-learn. ferrikit has a narrower contract: giving the
-results of scikit-learn, and proving it with tests. Speed is not the goal;
-there are no performance benchmarks yet.
+results of scikit-learn, and proving it with tests. Speed is not the goal
+yet: [the benchmarks](docs/benchmarks.md) measure ferrikit against
+scikit-learn on eleven workloads, as a baseline.
 
 ## How results are verified
 
@@ -116,6 +117,7 @@ of reference version is a documented migration.
 - [Architecture](docs/architecture.md)
 - [Parity criteria](docs/parity-criteria.md)
 - [Compatibility inventory](docs/inventory/README.md)
+- [Benchmarks](docs/benchmarks.md)
 - [Changelog](CHANGELOG.md)
 
 ## Requirements
@@ -265,6 +267,9 @@ counterpart in scikit-learn.
 cargo test --workspace --all-targets --locked
 cargo test --workspace --doc --locked
 ```
+
+`tools/bench/run.sh` times ferrikit and scikit-learn on this machine and
+rewrites [docs/benchmarks.md](docs/benchmarks.md).
 
 ## Known limitations
 
