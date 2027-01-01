@@ -322,6 +322,18 @@ rewrites [docs/benchmarks.md](docs/benchmarks.md).
 
 ## Versions
 
+### 0.12.0
+
+The rest of naive Bayes, and benchmarks.
+
+- `ferrikit::naive_bayes::MultinomialNB`, `ComplementNB`, `BernoulliNB`
+  and `CategoricalNB`, with `fit` and `partial_fit`, smoothing per feature,
+  priors and sample weights; 46 fits are compared with scikit-learn.
+- `docs/benchmarks.md` measures ferrikit against scikit-learn on eleven
+  workloads, and `tools/bench/run.sh` measures them again on any machine.
+
+No breaking changes.
+
 ### 0.11.0
 
 Naive Bayes, column transformers, and model files both ways.
