@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.12.0] - 2027-01-01
+
+The four discrete naive Bayes classifiers, and a first measure of speed
+against scikit-learn.
+
 ### Added
 
 - `MultinomialNB`, `ComplementNB`, `BernoulliNB` and `CategoricalNB`, as
@@ -526,7 +531,8 @@ Nothing is published on crates.io.
 - Estimator representations are always on one line.
 - See the compatibility matrix for the status of every symbol.
 
-[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/whispem/ferrikit/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/whispem/ferrikit/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/whispem/ferrikit/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/whispem/ferrikit/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/whispem/ferrikit/compare/v0.8.0...v0.9.0
