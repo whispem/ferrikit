@@ -8,6 +8,17 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `MultinomialNB`, `ComplementNB`, `BernoulliNB` and `CategoricalNB`, as
+  `sklearn.naive_bayes`, in `ferrikit-linear` and re-exported as
+  `ferrikit::naive_bayes`: `fit` and `partial_fit`, `alpha` as a number or
+  one value per feature, `force_alpha`, `fit_prior`, `class_prior`,
+  sample weights, `norm`, `binarize` and `min_categories`, with `predict`,
+  `predict_proba`, `predict_log_proba`, `predict_joint_log_proba` and
+  `score`.
+- `tools/oracle/discrete_nb.py` and a test of 46 fits and 41 errors.
+
 ## [0.11.0] - 2026-12-30
 
 `GaussianNB`, `ColumnTransformer`, and model files in both directions:

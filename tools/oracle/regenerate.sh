@@ -34,3 +34,4 @@ cd "$(dirname "$0")/../.."
 "$python" tools/oracle/kneighbors.py crates/ferrikit-neighbors/tests/fixtures/kneighbors.json
 "$python" tools/oracle/gaussian_nb.py crates/ferrikit-linear/tests/fixtures/gaussian_nb.json
 "$python" tools/oracle/column_transformer.py crates/ferrikit/tests/fixtures/column_transformer.json
+"$python" tools/oracle/discrete_nb.py crates/ferrikit-linear/tests/fixtures/discrete_nb.json
