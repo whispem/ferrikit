@@ -8,6 +8,21 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- Faster finiteness checks for every estimator, with a vectorizable first
+  pass.
+- Faster `MinMaxScaler` and `MaxAbsScaler`: the columns are reduced in one
+  pass over the rows, and per-feature operations of all scalers run on
+  contiguous rows. `MinMaxScaler` fit and transform goes from 3.9 to 1.05
+  times the time of scikit-learn in `docs/benchmarks.md`.
+- Faster discrete naive Bayes classifiers: feature counts and joint log
+  likelihoods are matrix products of ndarray. `MultinomialNB` fit and
+  predict goes from 4.2 to 1.3 times the time of scikit-learn; the results
+  stay within the tolerances of the tests.
+- The benchmark example takes a part of a workload name to run only the
+  matching workloads.
+
 ## [0.12.0] - 2027-01-01
 
 The four discrete naive Bayes classifiers, and a first measure of speed

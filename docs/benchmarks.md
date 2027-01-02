@@ -12,24 +12,25 @@ thread, then with its default number of threads. The ratio divides the
 time of ferrikit by the time of scikit-learn on one thread: below 1,
 ferrikit is faster.
 
-ferrikit reproduces the computations of scikit-learn in their order, to
-give the same results, and has not been optimized yet: the numbers below
-are a baseline, not a claim. KNeighborsClassifier is searched by brute
-force in ferrikit and with a k-d tree in scikit-learn.
+ferrikit reproduces the computations of scikit-learn to give the same
+results. Its optimizations keep every result within the tolerances of
+the tests against scikit-learn; most computations are still written
+for exactness first. KNeighborsClassifier is searched by brute force in
+ferrikit and with a k-d tree in scikit-learn.
 
 | Workload | ferrikit | scikit-learn, 1 thread | scikit-learn, default threads | Ratio |
 | --- | ---: | ---: | ---: | ---: |
-| StandardScaler fit + transform (200000 x 20) | 60.3 ms | 53.8 ms | 61.5 ms | 1.12 |
-| MinMaxScaler fit + transform (200000 x 20) | 131.7 ms | 33.5 ms | 37.9 ms | 3.93 |
-| LinearRegression fit (100000 x 20) | 71.3 ms | 44.1 ms | 52.9 ms | 1.62 |
-| Ridge fit (100000 x 20) | 27.1 ms | 14.7 ms | 16.5 ms | 1.85 |
-| Lasso fit (20000 x 50) | 495.5 ms | 310.1 ms | 304.2 ms | 1.60 |
-| ElasticNet fit (20000 x 50) | 824.3 ms | 566.1 ms | 619.9 ms | 1.46 |
-| LogisticRegression fit (20000 x 20, 3 classes) | 220.2 ms | 273.4 ms | 263.2 ms | 0.81 |
-| Pipeline StandardScaler + LogisticRegression fit (20000 x 20) | 239.7 ms | 276.1 ms | 281.2 ms | 0.87 |
-| GaussianNB fit + predict (200000 x 20) | 170.4 ms | 165.3 ms | 137.8 ms | 1.03 |
-| MultinomialNB fit + predict (100000 x 50) | 176.0 ms | 42.4 ms | 30.6 ms | 4.16 |
-| KNeighborsClassifier fit + predict (5000 x 10, 1000 queries) | 38.7 ms | 12.7 ms | 11.0 ms | 3.05 |
+| StandardScaler fit + transform (200000 x 20) | 46.0 ms | 59.0 ms | 69.1 ms | 0.78 |
+| MinMaxScaler fit + transform (200000 x 20) | 34.7 ms | 33.1 ms | 31.8 ms | 1.05 |
+| LinearRegression fit (100000 x 20) | 66.1 ms | 48.2 ms | 44.7 ms | 1.37 |
+| Ridge fit (100000 x 20) | 21.8 ms | 14.5 ms | 17.3 ms | 1.50 |
+| Lasso fit (20000 x 50) | 537.3 ms | 238.8 ms | 250.4 ms | 2.25 |
+| ElasticNet fit (20000 x 50) | 778.0 ms | 463.6 ms | 404.7 ms | 1.68 |
+| LogisticRegression fit (20000 x 20, 3 classes) | 208.6 ms | 277.7 ms | 251.8 ms | 0.75 |
+| Pipeline StandardScaler + LogisticRegression fit (20000 x 20) | 209.7 ms | 284.5 ms | 317.6 ms | 0.74 |
+| GaussianNB fit + predict (200000 x 20) | 154.3 ms | 165.6 ms | 200.3 ms | 0.93 |
+| MultinomialNB fit + predict (100000 x 50) | 53.5 ms | 42.3 ms | 36.6 ms | 1.26 |
+| KNeighborsClassifier fit + predict (5000 x 10, 1000 queries) | 43.0 ms | 13.4 ms | 11.4 ms | 3.22 |
 
 ## Machine
 
@@ -37,7 +38,7 @@ force in ferrikit and with a k-d tree in scikit-learn.
 - System: Linux 6.18.44-fc-v5796
 - Rust: rustc 1.97.0 (2d8144b78 2026-07-07)
 - Python 3.12.3, NumPy 2.5.5, scikit-learn 1.9.1
-- BLAS: openblas 0.3.34.237.2, openblas 0.3.31.dev
+- BLAS: openblas 0.3.31.dev, openblas 0.3.34.237.2
 
 This machine is a shared virtual machine: from one run to the next, a
 time can move by about 30 percent, so ratios close to 1 are ties.
