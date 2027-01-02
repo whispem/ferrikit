@@ -14,8 +14,8 @@ use ferrikit_core::{transform_features, with_features};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2};
 
 use crate::common::{
-    AllNanWarning, apply_per_feature, clip, combine_nan_propagating, handle_zeros_in_scale,
-    model_required_vector, nan_reduce_columns, parse_range, range_param,
+    apply_per_feature, clip, combine_nan_propagating, handle_zeros_in_scale, min_max_columns,
+    model_required_vector, parse_range, range_param, warn_all_nan,
 };
 
 const NAME: &str = "MinMaxScaler";
@@ -186,12 +186,22 @@ impl MinMaxScaler {
         if let Some(previous) = &self.fitted {
             check_n_features(NAME, previous.n_features_in, x.ncols())?;
         }
-        let mut data_min = nan_reduce_columns(x, AllNanWarning::OncePerCall, |v| {
-            v.iter().copied().fold(f64::INFINITY, f64::min)
-        });
-        let mut data_max = nan_reduce_columns(x, AllNanWarning::OncePerCall, |v| {
-            v.iter().copied().fold(f64::NEG_INFINITY, f64::max)
-        });
+        // `numpy.nanmin` and `numpy.nanmax` in one pass; each warns once
+        // when a column has only NaN values.
+        let (column_min, column_max, present) = min_max_columns(x);
+        let keep = |values: Vec<f64>| -> Array1<f64> {
+            values
+                .into_iter()
+                .zip(&present)
+                .map(|(v, seen)| if *seen { v } else { f64::NAN })
+                .collect()
+        };
+        let mut data_min = keep(column_min);
+        let mut data_max = keep(column_max);
+        if present.contains(&false) {
+            warn_all_nan();
+            warn_all_nan();
+        }
         let mut n_samples_seen = x.nrows();
         if let Some(previous) = &self.fitted {
             data_min = combine_nan_propagating(&previous.data_min, &data_min, f64::min);
