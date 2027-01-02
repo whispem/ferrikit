@@ -8,7 +8,7 @@
 //! `partial_fit`, then smoothed by `alpha`. Their counts and probabilities
 //! are `float64` whatever the type of the data, as in scikit-learn. Sums
 //! follow the order of NumPy; the matrix products, which scikit-learn hands
-//! to BLAS, are summed in order, so their last bits may differ.
+//! to BLAS, are matrix products of ndarray, so their last bits may differ.
 //!
 //! ```
 //! use ferrikit_core::{FitSupervised, Predict};

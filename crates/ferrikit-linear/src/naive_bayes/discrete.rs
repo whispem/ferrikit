@@ -6,8 +6,8 @@
 //! sample weights, updated by `fit` and `partial_fit`, then smoothed by
 //! `alpha`. Counts and probabilities are `float64` whatever the type of the
 //! data, as in scikit-learn. Sums follow the order of NumPy; the matrix
-//! products, which scikit-learn hands to BLAS, are summed in order, so
-//! their last bits may differ.
+//! products, which scikit-learn hands to BLAS, are matrix products of
+//! ndarray, so their last bits may differ.
 
 use ferrikit_core::dynamic::{DynEstimator, Features, FitParams, Output, Target, requires_y};
 use ferrikit_core::multiclass::{TargetType, UniqueLabels, type_of_target, unique_labels};
@@ -516,15 +516,9 @@ impl<T: Label> Core<T> {
                 feature_all,
                 ..
             } => {
-                for c in 0..n_classes {
-                    for j in 0..n_features {
-                        let mut sum = 0.0;
-                        for i in 0..x.nrows() {
-                            sum += indicator[[i, c]] * x[[i, j]];
-                        }
-                        feature_count[[c, j]] += sum;
-                    }
-                }
+                // `indicator.T @ X`, as the matrix product of NumPy; its
+                // order of summation is not specified.
+                *feature_count += &indicator.t().dot(&x);
                 if matches!(self.kind, Kind::Complement { .. }) {
                     *feature_all = Some(Array1::from(column_sums(feature_count)));
                 }
@@ -738,15 +732,7 @@ impl<T: Label> Core<T> {
     fn joint_log_likelihood<F: Float>(&self, x: ArrayView2<'_, F>) -> Result<Array2<f64>> {
         let (fitted, x) = self.checked(x)?;
         let n_classes = fitted.classes.len();
-        let dot = |flp: &Array2<f64>| {
-            Array2::from_shape_fn((x.nrows(), n_classes), |(q, c)| {
-                let mut sum = 0.0;
-                for j in 0..x.ncols() {
-                    sum += x[[q, j]] * flp[[c, j]];
-                }
-                sum
-            })
-        };
+        let dot = |flp: &Array2<f64>| x.dot(&flp.t());
         let prior = &fitted.class_log_prior;
         Ok(match (&self.kind, &fitted.counts) {
             (
