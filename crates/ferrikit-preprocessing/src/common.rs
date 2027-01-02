@@ -29,9 +29,19 @@ pub(crate) fn apply_per_feature<F: Float>(
     let factors: Vec<F> = (0..columns)
         .map(|j| F::from_f64(vector[if length == 1 { 0 } else { j }]))
         .collect();
-    for mut row in x.rows_mut() {
+    let apply = |row: &mut [F]| {
         for (value, factor) in row.iter_mut().zip(&factors) {
             *value = operation(*value, *factor);
+        }
+    };
+    match x.as_slice_mut() {
+        Some(data) if columns > 0 => data.chunks_exact_mut(columns).for_each(apply),
+        _ => {
+            for mut row in x.rows_mut() {
+                for (value, factor) in row.iter_mut().zip(&factors) {
+                    *value = operation(*value, *factor);
+                }
+            }
         }
     }
     Ok(())
@@ -88,6 +98,100 @@ pub(crate) fn nan_reduce_columns<F: Float>(
         warn_all_nan();
     }
     values
+}
+
+/// Folds the non-NaN values of each column from `init`, over its values in
+/// row order, with the rows read one after the other. Also tells, for each
+/// column, whether it had a non-NaN value.
+///
+/// `step` is given NaN values too, and must then return the accumulator
+/// unchanged, as `f64::min` and `f64::max` do: the loop has no branch and
+/// can be vectorized.
+pub(crate) fn fold_present_columns<F: Float, A: Copy>(
+    x: ArrayView2<'_, F>,
+    init: A,
+    step: impl Fn(A, f64) -> A,
+) -> (Vec<A>, Vec<bool>) {
+    let n_features = x.ncols();
+    let mut values = vec![init; n_features];
+    let mut present = vec![false; n_features];
+    let mut visit = |row: &[F]| {
+        let (values, present) = (&mut values[..n_features], &mut present[..n_features]);
+        for (j, v) in row[..n_features].iter().enumerate() {
+            let v = v.as_f64();
+            values[j] = step(values[j], v);
+            present[j] |= !v.is_nan();
+        }
+    };
+    match x.as_slice() {
+        Some(data) if n_features > 0 => data.chunks_exact(n_features).for_each(&mut visit),
+        _ => {
+            for row in x.rows() {
+                visit(&row.to_vec());
+            }
+        }
+    }
+    (values, present)
+}
+
+/// `numpy.nanmin` and `numpy.nanmax` along `axis=0` in one pass, without
+/// the warnings: the smallest and largest non-NaN value of each column,
+/// infinite for a column of NaN values, and whether each column had a
+/// non-NaN value. The minimum and maximum of a set of values do not depend
+/// on the order in which they are read.
+pub(crate) fn min_max_columns<F: Float>(x: ArrayView2<'_, F>) -> (Vec<f64>, Vec<f64>, Vec<bool>) {
+    let n = x.ncols();
+    let mut low = vec![f64::INFINITY; n];
+    let mut high = vec![f64::NEG_INFINITY; n];
+    let mut nan = vec![true; n];
+    let mut visit = |row: &[F]| {
+        let (low, high, nan) = (&mut low[..n], &mut high[..n], &mut nan[..n]);
+        for (j, v) in row[..n].iter().enumerate() {
+            let v = v.as_f64();
+            low[j] = low[j].min(v);
+            high[j] = high[j].max(v);
+            nan[j] &= v.is_nan();
+        }
+    };
+    match x.as_slice() {
+        Some(data) if n > 0 => data.chunks_exact(n).for_each(&mut visit),
+        _ => {
+            for row in x.rows() {
+                visit(&row.to_vec());
+            }
+        }
+    }
+    let present = nan.iter().map(|all_nan| !all_nan).collect();
+    (low, high, present)
+}
+
+/// Folds the non-NaN values of each column, as `numpy.nanmax` and similar
+/// reductions along `axis=0`, with [`fold_present_columns`] and the same
+/// requirement on `step`. Columns with
+/// only NaN values give NaN with the warning of NumPy, as
+/// [`nan_reduce_columns`].
+pub(crate) fn nan_fold_columns<F: Float>(
+    x: ArrayView2<'_, F>,
+    warning: AllNanWarning,
+    init: f64,
+    step: impl Fn(f64, f64) -> f64,
+) -> Array1<f64> {
+    let (mut values, present) = fold_present_columns(x, init, step);
+    let mut all_nan = 0;
+    for (value, seen) in values.iter_mut().zip(&present) {
+        if !seen {
+            all_nan += 1;
+            *value = f64::NAN;
+        }
+    }
+    let warnings = match warning {
+        AllNanWarning::OncePerCall => all_nan.min(1),
+        AllNanWarning::PerColumn => all_nan,
+    };
+    for _ in 0..warnings {
+        warn_all_nan();
+    }
+    Array1::from(values)
 }
 
 /// The warning of the NaN functions of NumPy for a slice of NaN values.
@@ -231,6 +335,38 @@ mod tests {
     use ndarray::array;
 
     use super::*;
+
+    #[test]
+    fn column_passes_agree_for_any_layout() {
+        let x = array![
+            [1.0, f64::NAN, -2.0],
+            [-3.0, f64::NAN, 5.0],
+            [0.5, f64::NAN, f64::NAN]
+        ];
+        let transposed = x.t().to_owned();
+        for view in [x.view(), transposed.t()] {
+            let (low, high, present) = min_max_columns(view);
+            assert_eq!(low[0], -3.0);
+            assert_eq!(high[2], 5.0);
+            assert_eq!(present, vec![true, false, true]);
+            let max_abs =
+                nan_fold_columns(view, AllNanWarning::OncePerCall, 0.0, |m, v| m.max(v.abs()));
+            assert_eq!(max_abs[0], 3.0);
+            assert!(max_abs[1].is_nan());
+        }
+        let mut y = x.clone();
+        let mut z = transposed.t().to_owned();
+        let factors = array![2.0, 1.0, -1.0];
+        apply_per_feature(&mut y, &factors, |v, f| v * f).unwrap();
+        apply_per_feature(&mut z, &factors, |v, f| v * f).unwrap();
+        assert_eq!(y[[1, 0]], -6.0);
+        assert_eq!(y[[1, 2]], -5.0);
+        assert!(
+            y.iter()
+                .zip(&z)
+                .all(|(a, b)| a == b || (a.is_nan() && b.is_nan()))
+        );
+    }
 
     #[test]
     fn near_zero_scales_use_the_precision_of_the_dtype() {

@@ -15,7 +15,7 @@ use ndarray::{Array1, Array2, ArrayView1, ArrayView2};
 
 use crate::common::{
     AllNanWarning, apply_per_feature, clip, combine_nan_propagating, handle_zeros_in_scale,
-    model_required_vector, nan_reduce_columns,
+    model_required_vector, nan_fold_columns,
 };
 
 const NAME: &str = "MaxAbsScaler";
@@ -138,10 +138,12 @@ impl MaxAbsScaler {
         if let Some(previous) = &self.fitted {
             check_n_features(NAME, previous.n_features_in, x.ncols())?;
         }
-        let mut max_abs = nan_reduce_columns(x, AllNanWarning::OncePerCall, |v| {
-            v.iter()
-                .fold(f64::NEG_INFINITY, |m, value| m.max(value.abs()))
-        });
+        let mut max_abs = nan_fold_columns(
+            x,
+            AllNanWarning::OncePerCall,
+            f64::NEG_INFINITY,
+            |m, value| m.max(value.abs()),
+        );
         let mut n_samples_seen = x.nrows();
         if let Some(previous) = &self.fitted {
             max_abs = combine_nan_propagating(&previous.max_abs, &max_abs, f64::max);
