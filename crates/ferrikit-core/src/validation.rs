@@ -95,6 +95,9 @@ pub fn assert_all_finite<T: Label, D: Dimension>(
     if T::KIND != LabelKind::Float {
         return Ok(());
     }
+    if all_finite(x.view()) {
+        return Ok(());
+    }
     let mut has_nan = false;
     let mut has_inf = false;
     for value in x.iter().filter_map(Label::float_value) {
@@ -125,6 +128,26 @@ pub fn assert_all_finite<T: Label, D: Dimension>(
         message.push_str(NAN_HELP);
     }
     Err(Error::invalid_input(message))
+}
+
+/// Whether every value of a float array is finite: a quick pass before
+/// the detailed scan of [`assert_all_finite`]. `v * 0` is zero for a finite
+/// value and NaN otherwise, so sums of these products, over eight lanes
+/// that the compiler can vectorize, stay zero exactly when every value is
+/// finite.
+fn all_finite<T: Label, D: Dimension>(x: ArrayView<'_, T, D>) -> bool {
+    let zero = |v: &T| v.float_value().map_or(f64::NAN, |v| v * 0.0);
+    let Some(values) = x.as_slice_memory_order() else {
+        return x.iter().all(|v| zero(v) == 0.0);
+    };
+    let mut lanes = [0.0_f64; 8];
+    let mut blocks = values.chunks_exact(8);
+    for block in &mut blocks {
+        for (lane, v) in lanes.iter_mut().zip(block) {
+            *lane += zero(v);
+        }
+    }
+    lanes.iter().all(|lane| *lane == 0.0) && blocks.remainder().iter().all(|v| zero(v) == 0.0)
 }
 
 /// Validates a two-dimensional feature array, as
@@ -565,10 +588,26 @@ pub fn check_feature_names_in(
 
 #[cfg(test)]
 mod tests {
-    use ndarray::{Array3, array};
+    use ndarray::{Array1, Array3, array};
 
     use super::*;
     use crate::warning::capture_warnings;
+
+    #[test]
+    fn the_quick_pass_sees_every_value() {
+        // Nine values: eight in a block of lanes and one in the remainder.
+        for position in 0..9 {
+            for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+                let mut values = vec![f64::MAX; 9];
+                values[position] = bad;
+                assert!(!all_finite(Array1::from(values).view()));
+            }
+        }
+        assert!(all_finite(Array1::from(vec![f64::MAX; 9]).view()));
+        let x = array![[1.0_f32, f32::INFINITY], [2.0, 3.0]];
+        assert!(!all_finite(x.t()));
+        assert!(all_finite(x.column(0)));
+    }
 
     #[test]
     fn non_float_arrays_are_always_finite() {
